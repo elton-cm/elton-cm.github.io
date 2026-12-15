@@ -1,0 +1,15 @@
+{
+  "name": "elton-cm-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Portfólio de Elton C. Muthombene (recriação do design do Canva)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4"
+  }
+}

@@ -1,0 +1,141 @@
+/*
+ * tokens.css — variáveis do design (extraídas de design/Portfolio.pdf, Canva)
+ * Todo o CSS do site usa estas variáveis; nunca valores soltos.
+ * Detalhe de cada valor e onde se usa: ver DESIGN.md.
+ *
+ * Unidade "rem fluido" (--rem):
+ *   - computador (>= 1024px): --rem = 16px a partir de 1366px de largura (igual ao Canva) e
+ *     encolhe em proporção abaixo disso, para o design caber sem mudar a composição;
+ *   - telemóvel/tablet (< 1024px): --rem = 1rem, com tamanhos próprios (ver o fim do ficheiro).
+ *   Os tamanhos escrevem-se como "N rem" multiplicados por --rem, por exemplo 3.1667 * --rem = 50,67px no design.
+ */
+
+:root {
+  /* ───────────── Cores (ordenadas por frequência de uso no PDF) ───────────── */
+  --cor-texto-principal: #000000;   /* quase todos os textos */
+  --cor-fundo-cabecalho: #000000;   /* barra do cabeçalho */
+  --cor-botao-escuro: #000000;      /* botões dos trabalhos (pílulas pretas) */
+  --cor-texto-claro: #FFFFFF;       /* menu e texto dos botões pretos */
+  --cor-fundo-sobre: #FFFFFF;       /* secção Sobre mim; faixa branca no fim dos Trabalhos */
+  --cor-botao: #FDB254;             /* botões "Cv - Pdf" e "ligue-me" */
+  --cor-fundo-hero: #FFBD59;        /* fundo do hero */
+  --cor-fundo-contacto: #D9D9D9;    /* fundo da secção Contacto + rodapé */
+  --cor-efeito-ciano: #00FFFF;      /* camada ciano do efeito em "MARKETING" */
+  --cor-efeito-laranja: #FDB254;    /* camada laranja do efeito em "MARKETING" */
+  --cor-foco-escuro: #000000;       /* contorno de foco (teclado) em fundos claros */
+  --cor-foco-claro: #FFFFFF;        /* contorno de foco (teclado) no cabeçalho preto */
+
+  /* ───────────── Tipos de letra ───────────── */
+  /* Substitutas aprovadas para as fontes do Canva que não existem no Google Fonts: */
+  --fonte-display: "Playfair Display", serif;         /* em vez de Brasika Display: MARKETING, RELAÇÕES PÚBLICAS, TRABALHOS */
+  --peso-display: 800;
+  --fonte-decorativa: "Germania One", serif;          /* em vez de ALITIDE: Cv - Pdf, ligue-me, Comunicar para … */
+  --fonte-texto-sobre: "Albert Sans", sans-serif;     /* em vez de Canva Sans: Olá, sou Elton… e parágrafo de Sobre mim */
+  /* Iguais às do Canva (Google Fonts): */
+  --fonte-titulo-seccao: "Bricolage Grotesque", sans-serif; /* Sobre mim, Tem uma oportunidade? */
+  --opsz-titulo-seccao: 14;                           /* tamanho óptico usado pelo Canva */
+  --fonte-menu: "Caudex", serif;                      /* Sobre, Trabalho, Contacto */
+  --fonte-subtitulo-hero: "Alice", serif;             /* subtítulos do hero */
+  --fonte-texto: "Alike", serif;                      /* Trabalhos (negrito sintetizado) e Contacto */
+  --fonte-rodape: "Inter", sans-serif;                /* rodapé */
+  --opsz-rodape: 18;                                  /* "Inter 18pt" */
+
+  --peso-normal: 400;
+  --peso-negrito: 700;
+
+  /* "CAGenerated" do PDF = Alike com o contorno alargado 0,025em de cada lado (negrito gerado pelo Canva,
+     mesmas larguras de letra). Reproduz-se com a Alike normal e um traço de 0,05em centrado no contorno. */
+  --contorno-negrito-alike: 0.05em;
+
+  /* Calibração da Germania One: espaçamento entre letras para cada texto ocupar a mesma largura que a ALITIDE */
+  --espacamento-comunicar: -0.015em;   /* "Comunicar": 81,2px → 78,4px */
+  --espacamento-mercado: -0.033em;     /* "para o Mercado": 120,7px → 111,5px */
+  --espacamento-pessoas: -0.042em;     /* "para Pessoas": 102,7px → 92,5px, a largura do texto no design (sem isto sai da pílula) */
+  --espacamento-cv: -0.021em;          /* "Cv - Pdf": 128,5px → 121,7px ("ligue-me" já tem a mesma largura) */
+  /* Nos botões de Sobre mim a linha de base da ALITIDE fica 12,5px abaixo do centro; a da Germania One
+     centrada ficaria 13,6px abaixo: esta folga em baixo sobe o texto 1,1px */
+  --ajuste-linha-base-botao: 0.055em;
+
+  /* ───────────── Entrelinhas (medidas entre linhas de base no PDF) ───────────── */
+  --entrelinha-subtitulo-hero: 1.368;      /* 31px / 22,67px */
+  --entrelinha-paragrafo-sobre: 1.398;     /* 41px / 29,33px */
+  --entrelinha-paragrafo-contacto: 1.388;  /* 37px / 26,67px */
+  --entrelinha-caixa: 1.4;                 /* 28px / 20px */
+
+  /* ───────────── Efeitos e transições ───────────── */
+  /* Efeito "glitch" do Canva em MARKETING: cópia ciano (−0,2px; −0,2px) e laranja (+0,3px; +0,1px) por baixo do preto */
+  --efeito-marketing: -0.2px -0.2px 0 var(--cor-efeito-ciano), 0.3px 0.1px 0 var(--cor-efeito-laranja);
+  --transicao-botao: 150ms ease;           /* única animação permitida: transições curtas nos botões */
+
+  /* ───────────── Telemóvel e tablet (< 1024px) ───────────── */
+  --rem: 1rem;
+  --margem-movel: calc(1.25 * var(--rem));   /* 20px de margem lateral */
+  --altura-cabecalho: calc(6.75 * var(--rem));
+
+  --tamanho-titulo-trabalhos: calc(2.75 * var(--rem));     /* 44px */
+  --tamanho-titulo-sobre: calc(2.75 * var(--rem));         /* 44px */
+  --tamanho-titulo-contacto: calc(2.125 * var(--rem));     /* 34px */
+  --tamanho-marketing: calc(2.25 * var(--rem));            /* 36px */
+  --tamanho-relacoes: calc(1.8375 * var(--rem));           /* 29,4px (mesma proporção do design) */
+  --tamanho-ola: calc(1.625 * var(--rem));                 /* 26px */
+  --tamanho-subtitulo-trabalhos: calc(1.875 * var(--rem)); /* 30px */
+  --tamanho-botao-sobre: calc(1.75 * var(--rem));          /* 28px */
+  --tamanho-paragrafo-sobre: calc(1.125 * var(--rem));     /* 18px */
+  --tamanho-email: calc(1.125 * var(--rem));               /* 18px */
+  --tamanho-paragrafo-contacto: calc(1.0625 * var(--rem)); /* 17px */
+  --tamanho-menu: calc(1.125 * var(--rem));                /* 18px */
+  --tamanho-botao-trabalho: calc(1.125 * var(--rem));      /* 18px */
+  --tamanho-subtitulo-hero: calc(1 * var(--rem));          /* 16px */
+  --tamanho-texto-caixa: calc(1 * var(--rem));             /* 16px */
+  --tamanho-pilula: calc(1.25 * var(--rem));               /* 20px (a pílula mantém o tamanho do design) */
+  --tamanho-rodape: calc(0.8125 * var(--rem));             /* 13px */
+
+  /* ───────────── Larguras, alturas e raios (valores do design × --rem) ───────────── */
+  --largura-design: calc(85.375 * var(--rem));       /* 1366px */
+  --altura-seccao: calc(48 * var(--rem));            /* 768px — hero, Sobre mim, Trabalhos */
+  --altura-contacto: calc(40 * var(--rem));          /* 640px — Contacto (y 2304–2944 do design) */
+  --altura-rodape: calc(8 * var(--rem));             /* 128px — rodapé (y 2944–3072 do design) */
+  --faixa-branca-trabalhos: calc(1.4 * var(--rem));  /* 22,4px no fim da secção Trabalhos */
+  --desvio-texto-ligue: calc(0.9875 * var(--rem));   /* "ligue-me" está 7,9px à direita do centro do botão */
+
+  --raio-cabecalho: calc(0.4375 * var(--rem));       /* 7px — cantos de baixo da barra */
+  --raio-logo: calc(1.4 * var(--rem));               /* 22,4px — recorte do logótipo */
+  --raio-pilula-hero: calc(1.6875 * var(--rem));     /* 27px — pílula "Comunicar para Pessoas" */
+  --raio-botao-cv: calc(2.05 * var(--rem));          /* 32,8px — "Cv - Pdf" (pílula) */
+  --raio-botao-ligue: calc(2.25 * var(--rem));       /* 36px — "ligue-me" */
+  --raio-botao-trabalho: calc(2.9438 * var(--rem));  /* 47,1px — pílulas pretas */
+  --raio-caixa-competencias: calc(1.75 * var(--rem));/* 28px */
+  --raio-gmail: calc(1.1688 * var(--rem));           /* 18,7px */
+
+  /* Entalhe em V na ponta direita da barra do cabeçalho (só computador) */
+  --entalhe-profundidade: calc(0.2063 * var(--rem)); /* 3,3px */
+  --entalhe-topo: calc(2.0219 * var(--rem));         /* y 32,35px */
+  --entalhe-vertice: calc(2.1313 * var(--rem));      /* y 34,1px */
+  --entalhe-base: calc(2.2406 * var(--rem));         /* y 35,85px */
+}
+
+/* ───────────── Computador (>= 1024px): valores exactos do Canva ───────────── */
+@media (min-width: 64rem) {
+  :root {
+    --rem: min(1rem, 100cqw / 85.375);       /* 16px a 1366px; proporcional abaixo (cqw: largura útil da página) */
+    --altura-cabecalho: calc(4.75 * var(--rem));               /* 76px */
+
+    --tamanho-titulo-trabalhos: calc(4.3333 * var(--rem));     /* 69,33px — TRABALHOS */
+    --tamanho-titulo-sobre: calc(4.3333 * var(--rem));         /* 69,33px — Sobre mim */
+    --tamanho-titulo-contacto: calc(3.6667 * var(--rem));      /* 58,67px — Tem uma oportunidade? */
+    --tamanho-marketing: calc(3.1667 * var(--rem));            /* 50,67px — MARKETING */
+    --tamanho-relacoes: calc(2.5833 * var(--rem));             /* 41,33px — RELAÇÕES PÚBLICAS */
+    --tamanho-ola: calc(2.6667 * var(--rem));                  /* 42,67px — Olá, sou Elton C. Muthombene. */
+    --tamanho-subtitulo-trabalhos: calc(2.6667 * var(--rem));  /* 42,67px — Competências, Ferramentas */
+    --tamanho-botao-sobre: calc(2.5833 * var(--rem));          /* 41,33px — Cv - Pdf, ligue-me */
+    --tamanho-paragrafo-sobre: calc(1.8333 * var(--rem));      /* 29,33px */
+    --tamanho-email: calc(1.8333 * var(--rem));                /* 29,33px */
+    --tamanho-paragrafo-contacto: calc(1.6667 * var(--rem));   /* 26,67px */
+    --tamanho-menu: calc(1.5833 * var(--rem));                 /* 25,33px */
+    --tamanho-botao-trabalho: calc(1.5833 * var(--rem));       /* 25,33px */
+    --tamanho-subtitulo-hero: calc(1.4167 * var(--rem));       /* 22,67px */
+    --tamanho-texto-caixa: calc(1.25 * var(--rem));            /* 20px */
+    --tamanho-pilula: calc(1.25 * var(--rem));                 /* 20px */
+    --tamanho-rodape: calc(0.8333 * var(--rem));               /* 13,33px */
+  }
+}
