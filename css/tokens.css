@@ -13,16 +13,17 @@
 :root {
   /* ───────────── Cores (ordenadas por frequência de uso no PDF) ───────────── */
   --cor-texto-principal: #000000;   /* quase todos os textos */
-  --cor-fundo-cabecalho: #000000;   /* barra do cabeçalho */
+  --cor-fundo-cabecalho: #004958;   /* barra do cabeçalho: o verde-petróleo do fato do Elton (tom do meio do blazer na foto-perfil.webp) */
   --cor-botao-escuro: #000000;      /* botões dos trabalhos (pílulas pretas) */
   --cor-texto-claro: #FFFFFF;       /* menu e texto dos botões pretos */
-  --cor-fundo-sobre: #FFFFFF;       /* secção Sobre; faixa branca no fim dos Trabalhos */
+  --cor-fundo-pagina: #FFFFFF;      /* fundo da página; faixa branca no fim dos Trabalhos */
+  --cor-fundo-sobre: #B09866;       /* secção Sobre: o dourado do logótipo (tom do meio, por baixo do degradê --dourado-logo) */
   --cor-botao: #FDB254;             /* botões "Ver CV" e "Entrar em contacto" */
-  --cor-fundo-hero: #B09866;        /* fundo do hero: o dourado do logótipo (tom do meio, por baixo do degradê --dourado-logo) */
+  --cor-fundo-hero: #FBFCFD;        /* fundo do hero: o branco da t-shirt do Elton (tom do meio da t-shirt na foto-perfil.webp) */
   --cor-fundo-contacto: #D9D9D9;    /* fundo da secção Contacto + rodapé */
   --cor-linha-rodape: rgb(0 0 0 / 0.12); /* linha fina entre o Contacto e o rodapé */
   --cor-foco-escuro: #000000;       /* contorno de foco (teclado) em fundos claros */
-  --cor-foco-claro: #FFFFFF;        /* contorno de foco (teclado) no cabeçalho preto */
+  --cor-foco-claro: #FFFFFF;        /* contorno de foco (teclado) no cabeçalho verde-petróleo */
 
   /* ───────────── Tipos de letra ─────────────
      Os do site da Mozilla Foundation (Google Fonts, licença SIL OFL), em vez das oito fontes do Canva:
@@ -43,9 +44,23 @@
 
   /* ───────────── Efeitos e transições ───────────── */
   /* Dourado do logótipo ECM: cor média de cada sexto da altura do logo-ecm.webp, de cima para baixo.
-     Usado nos ícones das redes do cabeçalho (o menu é branco) */
+     Usado nos ícones das redes do cabeçalho e no fundo da secção Sobre */
   --dourado-logo: linear-gradient(180deg, #C7B281, #BBA675, #B09866, #9D8454, #856C42, #725A33);
   --transicao-botao: 150ms ease;           /* transições curtas nos botões e ligações */
+  --cor-sublinhado-email: rgb(0 0 0 / 0.35); /* linha por baixo do e-mail; fica preta ao passar o rato (como no portfólio do Filipe) */
+  /* Ícones das redes do Contacto, ao passar o rato: sobem 4px, crescem 8% e ganham uma sombra com a forma do ícone */
+  --elevacao-icone: translateY(-0.25rem) scale(1.08);
+  --sombra-icone: drop-shadow(0 0.375rem 0.5rem rgb(0 0 0 / 0.25));
+  --transicao-icone: 200ms ease-out;
+  /* Reflexo que desliza pelos ícones das redes do Contacto, para se ver que são clicáveis: uma luz
+     larga e difusa, misturada com as cores do ícone (soft-light), que só as aclara, como um reflexo */
+  --luz-brilho: linear-gradient(105deg, transparent 36%, rgb(255 255 255 / 0.95) 50%, transparent 64%);
+  --largura-luz: 340%;                     /* a imagem da luz tem 3,4 ícones de largura: em repouso fica toda fora do ícone */
+  --ciclo-brilho: 8s;                      /* o reflexo passa de 8 em 8 segundos... */
+  --passagem-brilho: 1.4s;                 /* ...demora 1,4s a atravessar cada ícone... */
+  --intervalo-brilho: 0.95s;               /* ...e chega ao ícone seguinte à mesma velocidade, como uma só luz a atravessar a fila */
+  --atraso-brilho: 2s;                     /* a primeira passagem, depois de a página abrir */
+  --passagem-brilho-rato: 1s;              /* ao passar o rato, o reflexo atravessa o ícone uma vez */
   /* Cabeçalho (como no site da Mozilla Foundation): o menu desliza e o logótipo sobe em 0,3s;
      ao aparecer, o logótipo espera 0,15s para subir depois de o menu lhe abrir espaço */
   --duracao-cabecalho: 300ms;
@@ -80,20 +95,18 @@
 
   --tamanho-titulo-trabalhos: calc(2.75 * var(--rem));     /* 44px */
   --tamanho-titulo-contacto: calc(2.125 * var(--rem));     /* 34px */
-  --tamanho-marketing: calc(2.25 * var(--rem));            /* 36px */
-  --tamanho-relacoes: calc(1.8375 * var(--rem));           /* 29,4px (mesma proporção do design) */
+  --tamanho-titulo-hero: min(2rem, 8.25cqw);               /* 32px; menos abaixo de 388px (26,4px a 320px), para RELAÇÕES PÚBLICAS caber numa linha */
   --tamanho-ola: calc(1.625 * var(--rem));                 /* 26px */
   --tamanho-subtitulo-trabalhos: calc(1.875 * var(--rem)); /* 30px */
   --tamanho-botao-sobre: calc(1.125 * var(--rem));         /* 18px */
   --tamanho-paragrafo-sobre: calc(1.125 * var(--rem));     /* 18px */
   --tamanho-email: calc(1.125 * var(--rem));               /* 18px */
   --tamanho-paragrafo-contacto: calc(1.0625 * var(--rem)); /* 17px */
-  --tamanho-menu: min(1rem, 3.75vw);                       /* 16px; menos abaixo de 427px (13,5px a 360px), para "Conheça o Elton" caber */
+  --tamanho-menu: min(0.9375rem, 3.75vw);                  /* 15px; menos abaixo de 400px (13,5px a 360px), para "Conheça o Elton" caber */
   --tamanho-botao-trabalho: calc(1.125 * var(--rem));      /* 18px */
   --tamanho-subtitulo-hero: calc(1 * var(--rem));          /* 16px */
   --tamanho-texto-caixa: calc(1 * var(--rem));             /* 16px */
-  --tamanho-pilula: 0.875rem;                              /* 14px: "para o Mercado" cabe na calha com folga */
-  --tamanho-rodape: calc(0.8125 * var(--rem));             /* 13px */
+  --tamanho-rodape: calc(0.875 * var(--rem));              /* 14px */
 
   /* ───────────── Larguras, alturas e raios (valores do design × --rem) ───────────── */
   --faixa-branca-trabalhos: calc(1.4 * var(--rem));  /* 22,4px no fim da secção Trabalhos */
@@ -140,20 +153,18 @@
 
     --tamanho-titulo-trabalhos: calc(4.3333 * var(--rem));     /* 69,33px — TRABALHOS */
     --tamanho-titulo-contacto: calc(3.6667 * var(--rem));      /* 58,67px — Tem uma oportunidade? */
-    --tamanho-marketing: calc(3.1667 * var(--rem));            /* 50,67px — MARKETING */
-    --tamanho-relacoes: calc(2.5833 * var(--rem));             /* 41,33px — RELAÇÕES PÚBLICAS */
+    --tamanho-titulo-hero: calc(2.75 * var(--rem));            /* 44px — MARKETING e RELAÇÕES PÚBLICAS, iguais (no design 50,67 e 41,33px: com a mesma fonte, o MARKETING maior parecia mais negrito) */
     --tamanho-ola: calc(2.6667 * var(--rem));                  /* 42,67px — Olá, sou Elton C. Muthombene. */
     --tamanho-subtitulo-trabalhos: calc(2.6667 * var(--rem));  /* 42,67px — Competências, Ferramentas */
     --tamanho-botao-sobre: calc(1.5 * var(--rem));             /* 24px — Ver CV, Entrar em contacto (41,33px no design, com a fonte decorativa) */
     --tamanho-paragrafo-sobre: calc(1.8333 * var(--rem));      /* 29,33px */
     --tamanho-email: calc(1.8333 * var(--rem));                /* 29,33px */
     --tamanho-paragrafo-contacto: calc(1.6667 * var(--rem));   /* 26,67px */
-    --tamanho-menu: max(1rem, 1.25 * var(--rem));              /* 20px (25,33px no design, com o cabeçalho de 76px) */
+    --tamanho-menu: max(0.9375rem, 1.125 * var(--rem));         /* 18px; 15px a 1024px (25,33px no design, com o cabeçalho de 76px) */
     --tamanho-botao-trabalho: calc(1.4375 * var(--rem));       /* 23px (25,33px no design: com botões iguais, o texto mais longo não cabia ao lado da seta) */
     --tamanho-subtitulo-hero: calc(1.25 * var(--rem));         /* 20px (22,67px no design: a Mozilla Text é mais larga e os textos tocariam na foto) */
     --tamanho-texto-caixa: calc(1.25 * var(--rem));            /* 20px */
-    --tamanho-pilula: max(0.8125rem, 0.875 * var(--rem));      /* 14px; 13px a 1024px */
     --largura-pilula: max(15rem, 16 * var(--rem));             /* 256px; 240px a 1024px */
-    --tamanho-rodape: calc(0.8333 * var(--rem));               /* 13,33px */
+    --tamanho-rodape: max(0.875rem, 0.9375 * var(--rem));      /* 15px (13,33px no design); nunca menos de 14px, como no telemóvel */
   }
 }

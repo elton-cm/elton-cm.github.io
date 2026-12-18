@@ -41,7 +41,7 @@ body {
   margin: 0;
   container-type: inline-size; /* referência do "rem fluido" (cqw = largura útil da página) */
   overflow-x: clip;
-  background: var(--cor-fundo-sobre);
+  background: var(--cor-fundo-pagina);
   color: var(--cor-texto-principal);
   font-family: var(--fonte-texto);
 }
@@ -88,7 +88,7 @@ img {
   left: var(--margem-lateral);
   z-index: 100;
   padding: 0.5rem 1rem;
-  background: var(--cor-fundo-sobre);
+  background: var(--cor-fundo-pagina);
   color: var(--cor-texto-principal);
 }
 
@@ -111,7 +111,8 @@ a {
   transition: opacity var(--transicao-botao);
 }
 
-a:not(.trabalho):hover {
+/* (o e-mail e os ícones do Contacto têm os seus próprios sinais: a linha, e a luz e o salto) */
+a:not(.trabalho, .contacto__email, .contacto__rede):hover {
   opacity: 0.8;
 }
 
@@ -138,6 +139,23 @@ a:not(.trabalho):hover {
   z-index: 10;
   height: var(--altura-cabecalho);
   background: var(--cor-fundo-cabecalho);
+  transition: background-color var(--duracao-cabecalho) var(--curva-cabecalho),
+    box-shadow var(--duracao-cabecalho) var(--curva-cabecalho);
+}
+
+/* Por cima da secção Contacto (js/cabecalho.js põe .cabecalho--contacto): o cabeçalho ganha o fundo
+   dela, com a mesma linha fina que separa o Contacto do rodapé, e o menu e o foco ficam escuros */
+.cabecalho--contacto {
+  background-color: var(--cor-fundo-contacto);
+  box-shadow: inset 0 -1px 0 var(--cor-linha-rodape);
+}
+
+.cabecalho--contacto .menu__link {
+  color: var(--cor-texto-principal);
+}
+
+.cabecalho--contacto :focus-visible {
+  outline-color: var(--cor-foco-escuro);
 }
 
 .cabecalho__logo img,
@@ -153,16 +171,19 @@ a:not(.trabalho):hover {
   line-height: 1;
   color: var(--cor-texto-claro); /* branco; o logótipo e os ícones das redes é que são dourados */
   white-space: nowrap;
+  /* o branco passa a preto ao mesmo ritmo que o fundo do cabeçalho muda (por cima do Contacto) */
+  transition: opacity var(--transicao-botao), color var(--duracao-cabecalho) var(--curva-cabecalho);
 }
 
-/* Hero com o dourado do logótipo e dos ícones do cabeçalho: o mesmo degradê, de cima para baixo */
+/* Hero com o branco da t-shirt do Elton */
 .banda--hero {
-  background-color: var(--cor-fundo-hero);
-  background-image: var(--dourado-logo);
+  background: var(--cor-fundo-hero);
 }
 
+/* Sobre com o dourado do logótipo e dos ícones do cabeçalho: o mesmo degradê, de cima para baixo */
 .banda--sobre {
-  background: var(--cor-fundo-sobre);
+  background-color: var(--cor-fundo-sobre);
+  background-image: var(--dourado-logo);
 }
 
 .banda--contacto,
@@ -170,19 +191,13 @@ a:not(.trabalho):hover {
   background: var(--cor-fundo-contacto);
 }
 
+/* MARKETING e RELAÇÕES PÚBLICAS: o mesmo tamanho, para terem o mesmo peso à vista */
 .hero__titulo {
   font-family: var(--fonte-titulo);
   font-weight: var(--peso-negrito);
+  font-size: var(--tamanho-titulo-hero);
   line-height: 1;
   white-space: nowrap;
-}
-
-.hero__titulo--marketing {
-  font-size: var(--tamanho-marketing);
-}
-
-.hero__titulo--relacoes {
-  font-size: var(--tamanho-relacoes);
 }
 
 .hero__texto {
@@ -198,6 +213,7 @@ a:not(.trabalho):hover {
   position: relative;
   flex: none;
   aspect-ratio: 714 / 184;
+  container-type: inline-size; /* o texto mede-se pela largura da pílula (cqw) */
 }
 
 .pilula__imagem {
@@ -214,7 +230,7 @@ a:not(.trabalho):hover {
   z-index: 1;
   font-family: var(--fonte-texto);
   font-weight: var(--peso-semi);
-  font-size: var(--tamanho-pilula);
+  font-size: 5.47cqw; /* 14px numa pílula de 256px; encolhe com ela e "para o Mercado" nunca toca na borda */
   line-height: 1;
   white-space: pre;
 }
@@ -272,7 +288,7 @@ a:not(.trabalho):hover {
   position: relative;
   isolation: isolate;
   overflow: clip;
-  background: var(--cor-fundo-sobre); /* aparece como faixa branca no fim da secção */
+  background: var(--cor-fundo-pagina); /* aparece como faixa branca no fim da secção */
 }
 
 .trabalhos__textura {
@@ -348,15 +364,33 @@ a:not(.trabalho):hover {
   text-wrap: balance;
 }
 
+/* Cada frase começa numa linha nova e é equilibrada sozinha (com um <br>, o "balance" tratava o
+   parágrafo inteiro e deixava "profissionais." sozinho na última linha) */
+.contacto__frase {
+  display: block;
+}
+
 .contacto__gmail {
   border-radius: var(--raio-gmail);
 }
 
+/* E-mail sublinhado, como no portfólio do Filipe: linha de 2px, afastada do texto, que fica cheia
+   ao passar o rato ou com o foco do teclado */
 .contacto__endereco {
   font-family: var(--fonte-texto);
   font-size: var(--tamanho-email);
   line-height: 1;
   white-space: nowrap;
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--cor-sublinhado-email);
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color var(--transicao-botao);
+}
+
+.contacto__email:hover .contacto__endereco,
+.contacto__email:focus-visible .contacto__endereco {
+  text-decoration-color: currentColor;
 }
 
 .rodape {
@@ -466,11 +500,111 @@ a:not(.trabalho):hover {
   mask-image: url("../assets/img/icone-linkedin.svg");
 }
 
+/* Ícones das redes do Contacto, para se ver que são clicáveis:
+   - ao passar o rato (ou com o foco do teclado) o ícone sobe um pouco, cresce e ganha sombra;
+   - um reflexo suave desliza pelos três ícones de 8 em 8 segundos, como uma só luz a atravessar a
+     fila, e passa logo que se põe o rato num deles. Fica recortado por uma máscara com a mesma
+     imagem do ícone e mistura-se com as cores dele (soft-light): aclara-as em vez de pintar branco.
+   (Os ícones dourados do cabeçalho não têm nada disto: só clareiam ao passar o rato, como as ligações.) */
+.contacto__rede {
+  position: relative;
+  transition: transform var(--transicao-icone), filter var(--transicao-icone);
+}
+
+.contacto__rede:focus-visible {
+  transform: var(--elevacao-icone);
+  filter: var(--sombra-icone);
+}
+
+/* Só com rato: num ecrã tátil o ícone ficaria levantado depois do toque */
+@media (hover: hover) {
+  .contacto__rede:hover {
+    transform: var(--elevacao-icone);
+    filter: var(--sombra-icone);
+  }
+}
+
+.contacto__rede::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* com 3,4 ícones de largura, a luz (no meio da imagem) fica toda fora do ícone em 100% e em 0% */
+  background: var(--luz-brilho) 100% 0 / var(--largura-luz) 100% no-repeat;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.contacto__rede--whatsapp::after {
+  -webkit-mask-image: url("../assets/img/icone-whatsapp-contacto.webp");
+  mask-image: url("../assets/img/icone-whatsapp-contacto.webp");
+}
+
+.contacto__rede--instagram::after {
+  -webkit-mask-image: url("../assets/img/icone-instagram-contacto.webp");
+  mask-image: url("../assets/img/icone-instagram-contacto.webp");
+}
+
+.contacto__rede--linkedin::after {
+  -webkit-mask-image: url("../assets/img/icone-linkedin-contacto.svg");
+  mask-image: url("../assets/img/icone-linkedin-contacto.svg");
+}
+
+/* O reflexo passa da esquerda para a direita... */
+@keyframes brilho-passagem {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
+/* ...e, em cada ciclo de 8s, só nos primeiros 1,4s (8s × 17,5%); no resto do tempo fica fora do ícone */
+@keyframes brilho-ciclo {
+  0% { background-position: 100% 0; }
+  17.5%,
+  100% { background-position: 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contacto__rede::after {
+    /* a velocidade constante (linear) faz o reflexo seguir de um ícone para o outro sem parar */
+    animation: brilho-ciclo var(--ciclo-brilho) linear calc(var(--atraso-brilho) + var(--ordem-brilho, 0) * var(--intervalo-brilho)) infinite;
+  }
+
+  li:nth-child(2) > .contacto__rede {
+    --ordem-brilho: 1;
+  }
+
+  li:nth-child(3) > .contacto__rede {
+    --ordem-brilho: 2;
+  }
+
+  .contacto__rede:hover::after,
+  .contacto__rede:focus-visible::after {
+    animation: brilho-passagem var(--passagem-brilho-rato) ease-out;
+  }
+}
+
+/* Com menos movimento pedido no sistema: sem salto nem reflexo; fica só a sombra */
+@media (prefers-reduced-motion: reduce) {
+  .contacto__rede:hover,
+  .contacto__rede:focus-visible {
+    transform: none;
+  }
+}
+
 /* Alto contraste do Windows: o degradê seria apagado; o ícone fica com a cor das ligações do sistema */
 @media (forced-colors: active) {
   .redes__icone {
     forced-color-adjust: none;
     background: LinkText;
+  }
+
+  .contacto__rede::after {
+    display: none;
   }
 }
 
@@ -535,30 +669,6 @@ html:not(.js) .redes {
   gap: 0.75rem;
 }
 
-.hero__comunicar {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.hero__comunicar--pessoas {
-  justify-content: flex-end;
-  margin-top: -1rem;
-}
-
-.pilula {
-  width: var(--largura-pilula);
-  max-width: calc(100% - 3.675rem); /* nos ecrãs muito estreitos, ainda cabe o ícone ao lado */
-}
-
-.hero__icone--mercado {
-  width: 2.925rem; /* 46,8px */
-}
-
-.hero__icone--pessoas {
-  width: 2.619rem; /* 41,9px */
-}
-
 .hero__foto {
   order: 10; /* a foto fica no fundo da secção, como no design */
   align-self: center;
@@ -576,6 +686,43 @@ html:not(.js) .redes {
 
 .sobre__texto {
   margin-top: 1.25rem;
+}
+
+/* Pílulas "Comunicar para o Mercado / para Pessoas" (no design estavam no fundo do hero): no
+   telemóvel uma por baixo da outra; no computador lado a lado, com os ícones virados para o meio */
+.sobre__comunicar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* com a largura do contentor (não a das pílulas), para encolherem nos ecrãs estreitos */
+  justify-items: center;
+  gap: var(--espaco-grelha);
+  width: 100%;
+  margin-top: 2.5rem;
+}
+
+.comunicar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 100%;
+}
+
+/* A pílula tem 256px e encolhe nos ecrãs muito estreitos, para o ícone caber sempre ao lado */
+.comunicar .pilula {
+  flex: 0 1 auto;
+  width: var(--largura-pilula);
+  min-width: 0;
+}
+
+.comunicar__icone {
+  flex: none;
+}
+
+.comunicar__icone--mercado {
+  width: 2.925rem; /* 46,8px */
+}
+
+.comunicar__icone--pessoas {
+  width: 2.619rem; /* 41,9px */
 }
 
 /* No telemóvel, um por cima do outro e com a mesma largura (a do mais largo); a partir de 480px,
@@ -747,7 +894,7 @@ html:not(.js) .redes {
     display: inline;
   }
 
-  /* ---------- Hero: ocupa o ecrã; títulos em colunas, foto ao centro, pílulas nos cantos ---------- */
+  /* ---------- Hero: ocupa o ecrã; títulos em colunas, foto ao centro ---------- */
   .banda--hero {
     padding-top: 0;
   }
@@ -756,11 +903,13 @@ html:not(.js) .redes {
     position: relative;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    /* espaço, textos, espaço (um pouco maior: os textos ficam ligeiramente acima do centro, como no design), pílulas */
-    grid-template-rows: minmax(0, 1fr) auto minmax(0, 1.25fr) auto;
+    /* espaço, textos, espaço (um pouco maior: os textos ficam ligeiramente acima do centro, como no design) */
+    grid-template-rows: minmax(0, 1fr) auto minmax(0, 1.25fr);
     gap: 0;
     height: calc(var(--altura-hero) - var(--altura-cabecalho));
-    padding-bottom: calc(1.25 * var(--rem));
+    /* em baixo, o espaço das pílulas "Comunicar para…" (altura = 184/714 da largura), que estão no
+       Sobre por enquanto: assim os títulos ficam onde estavam */
+    padding-bottom: calc(1.25 * var(--rem) + var(--largura-pilula) * 184 / 714);
   }
 
   .hero__area {
@@ -785,31 +934,6 @@ html:not(.js) .redes {
     white-space: nowrap;
   }
 
-  .hero__comunicar {
-    grid-row: 4;
-    gap: calc(0.75 * var(--rem));
-  }
-
-  .hero__comunicar--mercado {
-    grid-column: 1;
-    justify-self: start;
-  }
-
-  .hero__comunicar--pessoas {
-    grid-column: 2;
-    justify-self: end;
-    margin-top: 0;
-  }
-
-
-  .hero__icone--mercado {
-    width: calc(2.925 * var(--rem));
-  }
-
-  .hero__icone--pessoas {
-    width: calc(2.619 * var(--rem));
-  }
-
   /* Foto ao centro, a encostar ao fim da secção (608px de altura a 1366 × 768, como no design).
      Acompanha a altura do ecrã, mas não passa de 46 × --rem: em ecrãs mais estreitos (1024 × 768)
      ficaria maior do que os textos e chegaria ao bloco da direita; nem de 47rem (a resolução da foto). */
@@ -826,6 +950,25 @@ html:not(.js) .redes {
   /* ---------- Sobre ---------- */
   .sobre__texto {
     margin-top: calc(1.75 * var(--rem));
+  }
+
+  .sobre__comunicar {
+    display: flex;
+    justify-content: center;
+    gap: calc(3 * var(--rem));
+    margin-top: calc(3.5 * var(--rem)); /* o mesmo espaço que vai das pílulas aos botões */
+  }
+
+  .comunicar {
+    gap: calc(0.75 * var(--rem));
+  }
+
+  .comunicar__icone--mercado {
+    width: calc(2.925 * var(--rem));
+  }
+
+  .comunicar__icone--pessoas {
+    width: calc(2.619 * var(--rem));
   }
 
   .sobre__botoes {

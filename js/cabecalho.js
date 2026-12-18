@@ -6,13 +6,18 @@
  * só o menu (à esquerda) e as redes. Quando passam por baixo do cabeçalho, o menu desliza até ao
  * centro e o logótipo sobe para o lugar; ao voltar ao topo, tudo regressa.
  *
- * Este ficheiro só põe ou tira .cabecalho--com-logo e calcula --centro-menu; o movimento está em
- * estilo.css. O estado do topo depende da classe "js" (posta no <head>, antes da primeira pintura);
- * sem JavaScript, ou num navegador sem IntersectionObserver, o cabeçalho fica sempre com logótipo.
+ * Quando a secção Contacto chega ao cabeçalho, o cabeçalho ganha a cor do fundo dela
+ * (.cabecalho--contacto) e o menu fica preto; ao sair do Contacto, volta ao verde-petróleo.
+ *
+ * Este ficheiro só põe ou tira .cabecalho--com-logo e .cabecalho--contacto e calcula --centro-menu;
+ * o movimento e as cores estão em estilo.css. O estado do topo depende da classe "js" (posta no
+ * <head>, antes da primeira pintura); sem JavaScript, ou num navegador sem IntersectionObserver, o
+ * cabeçalho fica sempre com logótipo e verde-petróleo.
  */
 
 const cabecalho = document.querySelector('.cabecalho');
 const titulos = document.querySelector('.hero__area--marketing');
+const contacto = document.querySelector('#contacto');
 
 if (cabecalho && titulos && 'IntersectionObserver' in window) {
   const palco = cabecalho.querySelector('.cabecalho__palco');
@@ -54,15 +59,40 @@ if (cabecalho && titulos && 'IntersectionObserver' in window) {
     observador.observe(titulos);
   };
 
+  // Contacto: o observador vê só uma faixa de 1px logo abaixo do cabeçalho; a secção está "no
+  // cabeçalho" enquanto cruza essa faixa. A faixa depende da altura do cabeçalho e da do ecrã, por
+  // isso o observador volta a criar-se quando uma delas muda.
+  let observadorContacto;
+  let faixa = '';
+
+  const observarContacto = () => {
+    if (!contacto) return;
+    const margem = `-${altura}px 0px -${Math.max(0, window.innerHeight - altura - 1)}px 0px`;
+    if (margem === faixa) return;
+    faixa = margem;
+
+    observadorContacto?.disconnect();
+    observadorContacto = new IntersectionObserver(
+      ([entrada]) => cabecalho.classList.toggle('cabecalho--contacto', entrada.isIntersecting),
+      { rootMargin: margem },
+    );
+    observadorContacto.observe(contacto);
+  };
+
   centrarMenu();
   observarTitulos();
+  observarContacto();
 
   // Larguras mudam com a janela e quando as fontes acabam de carregar (o menu fica mais largo)
   const aoMudarTamanho = new ResizeObserver(() => {
     centrarMenu();
     observarTitulos();
+    observarContacto();
   });
   [cabecalho, menu, redes].forEach((elemento) => aoMudarTamanho.observe(elemento));
+
+  // A altura do ecrã também muda (janela, ou a barra do navegador no telemóvel)
+  window.addEventListener('resize', observarContacto, { passive: true });
 } else {
   document.documentElement.classList.remove('js');
 }
