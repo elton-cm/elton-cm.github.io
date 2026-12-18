@@ -1,14 +1,20 @@
 /*
  * estilo.css — Portfólio de Elton C. Muthombene
- * Usa só as variáveis de tokens.css (cores, fontes, tamanhos, raios).
+ * Usa só as variáveis de tokens.css (cores, fontes, tamanhos, espaços, raios).
  *
  * Organização:
  *   1. Base
  *   2. Tipografia e cores de cada elemento (comum a todos os ecrãs)
- *   3. Telemóvel e tablet (< 1024px): uma só coluna — estilo base
- *   4. Computador (>= 1024px): composição do Canva. Cada secção é um "palco" de 1366px
- *      de largura (proporcional abaixo disso) e os elementos ficam nas posições do design,
- *      em percentagens do palco. Comentários: posição em px no design.
+ *   3. Composição — telemóvel e tablet (< 1024px): uma só coluna (estilo base)
+ *   4. Composição — computador (>= 1024px)
+ *
+ * A composição é a do design do Canva (mesmas secções, textos, cores e imagens, pela mesma ordem),
+ * alinhada a uma grelha comum (DESIGN.md §12):
+ *   - todo o conteúdo fica no mesmo contentor (.palco e .cabecalho__palco): --largura-conteudo,
+ *     centrado, com --margem-lateral dos dois lados;
+ *   - todas as secções têm o mesmo espaço em cima e em baixo (--espaco-seccao) e o mesmo espaço
+ *     entre o título e o conteúdo (--espaco-titulo);
+ *   - elementos do mesmo tipo têm o mesmo tamanho (botões, caixas) e ficam na mesma linha.
  */
 
 /* ============================== 1. Base ============================== */
@@ -22,6 +28,13 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  scroll-padding-top: var(--altura-cabecalho); /* as âncoras do menu não ficam por baixo do cabeçalho */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -72,7 +85,7 @@ img {
 .saltar {
   position: absolute;
   top: -100%;
-  left: var(--margem-movel);
+  left: var(--margem-lateral);
   z-index: 100;
   padding: 0.5rem 1rem;
   background: var(--cor-fundo-sobre);
@@ -93,7 +106,7 @@ img {
   outline-color: var(--cor-foco-claro);
 }
 
-/* Transições curtas nos botões e ligações (única animação) */
+/* Transições curtas nos botões e ligações */
 a {
   transition: opacity var(--transicao-botao);
 }
@@ -110,17 +123,21 @@ a:not(.trabalho):hover {
   transform: translateX(calc(0.25 * var(--rem)));
 }
 
+/* Contentor comum: a mesma largura e as mesmas margens em todas as secções e no cabeçalho */
+.palco,
+.cabecalho__palco {
+  width: min(100% - 2 * var(--margem-lateral), var(--largura-conteudo));
+  margin-inline: auto;
+}
+
 /* ============== 2. Tipografia e cores (todos os ecrãs) ============== */
 
 .cabecalho {
-  position: absolute;
+  position: sticky;
   top: 0;
-  right: 0;
-  left: 0;
   z-index: 10;
   height: var(--altura-cabecalho);
   background: var(--cor-fundo-cabecalho);
-  border-radius: 0 0 var(--raio-cabecalho) var(--raio-cabecalho);
 }
 
 .cabecalho__logo img,
@@ -129,16 +146,19 @@ a:not(.trabalho):hover {
 }
 
 .menu__link {
-  font-family: var(--fonte-menu);
-  font-weight: var(--peso-negrito);
+  display: block; /* em linha, assentava na linha do <li> (16px) e descia quando o menu é mais pequeno */
+  font-family: var(--fonte-texto);
+  font-weight: var(--peso-medio);
   font-size: var(--tamanho-menu);
   line-height: 1;
-  color: var(--cor-texto-claro);
+  color: var(--cor-texto-claro); /* branco; o logótipo e os ícones das redes é que são dourados */
   white-space: nowrap;
 }
 
+/* Hero com o dourado do logótipo e dos ícones do cabeçalho: o mesmo degradê, de cima para baixo */
 .banda--hero {
-  background: var(--cor-fundo-hero);
+  background-color: var(--cor-fundo-hero);
+  background-image: var(--dourado-logo);
 }
 
 .banda--sobre {
@@ -151,15 +171,14 @@ a:not(.trabalho):hover {
 }
 
 .hero__titulo {
-  font-family: var(--fonte-display);
-  font-weight: var(--peso-display);
+  font-family: var(--fonte-titulo);
+  font-weight: var(--peso-negrito);
   line-height: 1;
   white-space: nowrap;
 }
 
 .hero__titulo--marketing {
   font-size: var(--tamanho-marketing);
-  text-shadow: var(--efeito-marketing);
 }
 
 .hero__titulo--relacoes {
@@ -167,25 +186,25 @@ a:not(.trabalho):hover {
 }
 
 .hero__texto {
-  font-family: var(--fonte-subtitulo-hero);
+  font-family: var(--fonte-texto);
   font-weight: var(--peso-normal);
   font-size: var(--tamanho-subtitulo-hero);
   line-height: var(--entrelinha-subtitulo-hero);
 }
 
-/* Pílula "Comunicar | para …": mini-palco com posições do design (igual em todos os ecrãs) */
+/* Pílula "Comunicar | para …": a imagem do interruptor inteira (714 × 184), com "Comunicar" centrado
+   na bola (metade esquerda) e o resto centrado na calha (metade direita). As duas pílulas são iguais. */
 .pilula {
   position: relative;
-  overflow: hidden;
   flex: none;
-}
-
-.pilula--pessoas {
-  border-radius: var(--raio-pilula-hero);
+  aspect-ratio: 714 / 184;
 }
 
 .pilula__imagem {
   position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   max-width: none;
 }
 
@@ -193,84 +212,42 @@ a:not(.trabalho):hover {
 .pilula__resto {
   position: absolute;
   z-index: 1;
-  font-family: var(--fonte-decorativa);
+  font-family: var(--fonte-texto);
+  font-weight: var(--peso-semi);
   font-size: var(--tamanho-pilula);
   line-height: 1;
   white-space: pre;
 }
 
-.pilula__botao {
-  letter-spacing: var(--espacamento-comunicar);
+.pilula__botao { /* centro da bola: x 8 a 362 de 714 */
+  left: 25.91%;
+  top: 50%;
+  transform: translate(-50%, -50%);
 }
 
-.pilula--mercado .pilula__resto {
-  letter-spacing: var(--espacamento-mercado);
+.pilula__resto { /* centro da calha: x 362 a 706 de 714 */
+  left: 74.79%;
+  top: 50%;
+  transform: translate(-50%, -50%);
 }
 
-.pilula--pessoas .pilula__resto {
-  letter-spacing: var(--espacamento-pessoas);
-}
-
-.pilula--mercado .pilula__imagem { /* 17,7, 699,6 · 238 × 62 (cortada pela pílula) */
-  left: 0;
-  top: -7.037%;
-  width: 100%;
-  height: 114.815%;
-}
-
-.pilula--mercado .pilula__botao { /* centro x 65,4 · linha de base 736,5 */
-  left: 20.042%;
-  top: 31.714%;
-  transform: translateX(-50%);
-}
-
-.pilula--mercado .pilula__resto { /* x 136,2 · linha de base 736,5 */
-  left: 49.790%;
-  top: 31.714%;
-}
-
-.pilula--pessoas .pilula__imagem { /* 1127,8, 703 · 230 × 60 (cortada pela pílula) */
-  left: 0;
-  top: -5.166%;
-  width: 106.580%;
-  height: 110.701%;
-}
-
-.pilula--pessoas .pilula__botao { /* centro x 1187,1 · linha de base 738,9 */
-  left: 27.479%;
-  top: 31.585%;
-  transform: translateX(-50%);
-}
-
-.pilula--pessoas .pilula__resto { /* x 1245,9 · linha de base 738,9 */
-  left: 54.727%;
-  top: 31.585%;
-}
-
-.sobre__titulo,
 .contacto__titulo {
-  font-family: var(--fonte-titulo-seccao);
+  font-family: var(--fonte-titulo);
   font-weight: var(--peso-negrito);
-  font-variation-settings: "opsz" var(--opsz-titulo-seccao);
-  line-height: 1;
-}
-
-.sobre__titulo {
-  font-size: var(--tamanho-titulo-sobre);
-}
-
-.contacto__titulo {
   font-size: var(--tamanho-titulo-contacto);
+  line-height: 1;
 }
 
+/* "Olá, sou Elton C. Muthombene." é o título da secção Sobre (h2) */
 .sobre__ola {
-  font-family: var(--fonte-texto-sobre);
+  font-family: var(--fonte-titulo);
+  font-weight: var(--peso-semi);
   font-size: var(--tamanho-ola);
-  line-height: 1;
+  line-height: 1.15;
 }
 
 .sobre__texto {
-  font-family: var(--fonte-texto-sobre);
+  font-family: var(--fonte-texto);
   font-size: var(--tamanho-paragrafo-sobre);
   line-height: var(--entrelinha-paragrafo-sobre);
   text-align: center;
@@ -282,23 +259,15 @@ a:not(.trabalho):hover {
   justify-content: center;
   background: var(--cor-botao);
   color: var(--cor-texto-principal);
-  font-family: var(--fonte-decorativa);
+  font-family: var(--fonte-texto);
+  font-weight: var(--peso-semi);
   font-size: var(--tamanho-botao-sobre);
+  line-height: 1;
   white-space: nowrap;
-  padding-bottom: var(--ajuste-linha-base-botao);
+  border-radius: var(--raio-pilula);
 }
 
-.botao--cv {
-  border-radius: var(--raio-botao-cv);
-  letter-spacing: var(--espacamento-cv);
-}
-
-.botao--ligue {
-  padding-left: var(--desvio-texto-ligue);
-  border-radius: var(--raio-botao-ligue);
-}
-
-/* Trabalhos: camadas como no Canva — textura < botões < faixa vermelha < caixas < textos */
+/* Trabalhos: camadas como no Canva — textura < botões < caixas < textos */
 .trabalhos {
   position: relative;
   isolation: isolate;
@@ -306,51 +275,43 @@ a:not(.trabalho):hover {
   background: var(--cor-fundo-sobre); /* aparece como faixa branca no fim da secção */
 }
 
-.trabalhos__textura,
-.trabalhos__faixa {
+.trabalhos__textura {
   position: absolute;
   max-width: none;
-}
-
-.trabalhos__faixa {
-  z-index: 2;
 }
 
 .trabalhos__titulo {
   position: relative;
   z-index: 4;
-  font-family: var(--fonte-display);
-  font-weight: var(--peso-display);
+  font-family: var(--fonte-titulo);
+  font-weight: var(--peso-negrito);
   font-size: var(--tamanho-titulo-trabalhos);
   line-height: 1;
-  white-space: pre;
+  text-align: center;
 }
 
 .trabalho {
-  position: relative; /* por cima da textura; sem z-index, para a faixa vermelha (z 2) e os textos (z 4) ficarem por cima */
-  display: block;
+  position: relative; /* por cima da textura; sem z-index, para as caixas (z 3) e os textos (z 4) ficarem por cima */
   background: var(--cor-botao-escuro);
   color: var(--cor-texto-claro);
-  border-radius: var(--raio-botao-trabalho);
+  border-radius: var(--raio-pilula);
 }
 
 .trabalho__nome {
   position: relative;
-  z-index: 4; /* por cima da faixa vermelha, como no Canva */
+  z-index: 4;
   font-family: var(--fonte-texto);
-  font-weight: var(--peso-normal);
-  -webkit-text-stroke: var(--contorno-negrito-alike) currentColor; /* negrito igual ao gerado pelo Canva */
+  font-weight: var(--peso-semi);
   font-size: var(--tamanho-botao-trabalho);
-  line-height: 1;
+  line-height: 1.2;
 }
 
 .competencias__titulo,
 .ferramentas__titulo {
   position: relative;
   z-index: 4;
-  font-family: var(--fonte-texto);
-  font-weight: var(--peso-normal);
-  -webkit-text-stroke: var(--contorno-negrito-alike) currentColor;
+  font-family: var(--fonte-titulo);
+  font-weight: var(--peso-semi);
   font-size: var(--tamanho-subtitulo-trabalhos);
   line-height: 1;
   white-space: nowrap;
@@ -360,10 +321,7 @@ a:not(.trabalho):hover {
   position: absolute;
   z-index: 3;
   overflow: hidden;
-}
-
-.competencias__caixa {
-  border-radius: var(--raio-caixa-competencias);
+  border-radius: var(--raio-caixa);
 }
 
 .caixa__moldura {
@@ -377,9 +335,9 @@ a:not(.trabalho):hover {
   z-index: 4;
   font-family: var(--fonte-texto);
   font-weight: var(--peso-normal);
-  -webkit-text-stroke: var(--contorno-negrito-alike) currentColor;
   font-size: var(--tamanho-texto-caixa);
   line-height: var(--entrelinha-caixa);
+  text-wrap: pretty;
 }
 
 .contacto__texto {
@@ -387,6 +345,7 @@ a:not(.trabalho):hover {
   font-size: var(--tamanho-paragrafo-contacto);
   line-height: var(--entrelinha-paragrafo-contacto);
   text-align: center;
+  text-wrap: balance;
 }
 
 .contacto__gmail {
@@ -400,11 +359,14 @@ a:not(.trabalho):hover {
   white-space: nowrap;
 }
 
+.rodape {
+  border-top: 1px solid var(--cor-linha-rodape);
+}
+
 .rodape__copyright,
 .rodape__local {
-  font-family: var(--fonte-rodape);
-  font-weight: var(--peso-negrito);
-  font-variation-settings: "opsz" var(--opsz-rodape);
+  font-family: var(--fonte-texto);
+  font-weight: var(--peso-semi);
   font-size: var(--tamanho-rodape);
   line-height: 1;
   white-space: nowrap;
@@ -416,59 +378,149 @@ a:not(.trabalho):hover {
   display: none; /* as quebras de linha do design só se aplicam no computador */
 }
 
-.palco {
-  padding-inline: var(--margem-movel);
-}
-
-/* Cabeçalho: logótipo e redes numa linha, menu por baixo */
+/* ---------- Cabeçalho, com a transição do site da Mozilla Foundation ----------
+   Barra preta, recta em baixo, presa ao topo; menu branco e ícones das redes sempre com o dourado
+   do logótipo. Tem dois estados:
+   - no topo da página, enquanto os títulos do hero estão à vista: só o menu (à esquerda) e as redes;
+   - depois de os títulos passarem por baixo do cabeçalho (js/cabecalho.js põe .cabecalho--com-logo):
+     o menu desliza até ao centro do cabeçalho e o logótipo sobe para o seu lugar à esquerda.
+   Ao voltar ao topo, o logótipo desce logo e o menu regressa. Sem JavaScript, o cabeçalho fica
+   sempre no segundo estado (ver o fim deste bloco). */
 .cabecalho__palco {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  grid-template-areas:
-    "logo redes"
-    "menu menu";
-  align-content: center;
+  position: relative;
+  display: flex;
   align-items: center;
-  row-gap: 0.75rem;
+  column-gap: var(--espaco-logo-menu); /* também a distância mínima do menu ao logótipo e às redes (cabecalho.js) */
   height: 100%;
-  padding-inline: var(--margem-movel);
 }
 
 .cabecalho__logo {
-  grid-area: logo;
-  width: 3.5rem;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: var(--largura-logo);
+  translate: 0 -50%;
+  overflow: hidden; /* recorta o logótipo enquanto sobe ou desce */
+  border-radius: var(--raio-logo);
+  transition: opacity var(--transicao-botao), visibility 0s;
 }
 
-.redes {
-  grid-area: redes;
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 0.875rem;
-}
-
-.redes__link {
-  display: block;
-  width: 1.75rem;
-}
-
-.redes__link--linkedin {
-  width: 2.05rem;
+.cabecalho__logo img {
+  width: 100%;
+  transition: transform var(--duracao-cabecalho) var(--curva-cabecalho) var(--atraso-logo);
 }
 
 .menu {
-  grid-area: menu;
+  flex: none;
+  /* --centro-menu: distância da margem esquerda que centra o menu no cabeçalho, sem tocar no
+     logótipo nem nas redes (calculada por cabecalho.js) */
+  translate: var(--centro-menu, 0) 0;
+  transition: translate var(--duracao-cabecalho) var(--curva-cabecalho);
 }
 
 .menu__lista {
   display: flex;
-  justify-content: center;
-  gap: 2rem;
+  align-items: center;
+  gap: var(--espaco-menu);
 }
 
-/* Hero */
+.redes {
+  display: none; /* abaixo de 576px não cabem com o menu centrado; estão também no Contacto */
+  align-items: center;
+  gap: var(--espaco-redes);
+  margin-left: auto;
+}
+
+.redes__link {
+  display: block;
+}
+
+/* Ícone dourado: o degradê do logótipo recortado com a forma do ícone (o desenho branco do ícone
+   fica vazado, como o "in" do LinkedIn). As máscaras do Instagram e do WhatsApp saem dos ícones a
+   cores (icone-instagram.webp, icone-whatsapp.webp); a do LinkedIn é o próprio icone-linkedin.svg. */
+.redes__icone {
+  display: block;
+  width: var(--altura-icone-rede);
+  height: var(--altura-icone-rede);
+  background: var(--dourado-logo);
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.redes__link--instagram .redes__icone {
+  -webkit-mask-image: url("../assets/img/mascara-instagram.webp");
+  mask-image: url("../assets/img/mascara-instagram.webp");
+}
+
+.redes__link--whatsapp .redes__icone {
+  -webkit-mask-image: url("../assets/img/mascara-whatsapp.webp");
+  mask-image: url("../assets/img/mascara-whatsapp.webp");
+}
+
+.redes__link--linkedin .redes__icone {
+  -webkit-mask-image: url("../assets/img/icone-linkedin.svg");
+  mask-image: url("../assets/img/icone-linkedin.svg");
+}
+
+/* Alto contraste do Windows: o degradê seria apagado; o ícone fica com a cor das ligações do sistema */
+@media (forced-colors: active) {
+  .redes__icone {
+    forced-color-adjust: none;
+    background: LinkText;
+  }
+}
+
+@media (min-width: 36rem) {
+  .redes {
+    display: flex;
+  }
+}
+
+/* Estado do topo (só com JavaScript): logótipo escondido por baixo, menu à esquerda */
+.js .cabecalho:not(.cabecalho--com-logo) .cabecalho__logo {
+  visibility: hidden; /* fora da ordem do teclado enquanto está escondido (depois de descer) */
+  transition: opacity var(--transicao-botao), visibility 0s linear var(--duracao-cabecalho);
+}
+
+.js .cabecalho:not(.cabecalho--com-logo) .cabecalho__logo img {
+  transform: translateY(120%);
+  transition-delay: 0s;
+}
+
+.js .cabecalho:not(.cabecalho--com-logo) .menu {
+  translate: 0 0;
+}
+
+/* Sem JavaScript: sempre com logótipo e menu centrado (grelha de 3 colunas) */
+html:not(.js) .cabecalho__palco {
+  display: grid;
+  grid-template-columns: minmax(calc(var(--largura-logo) + var(--espaco-logo-menu)), 1fr) auto minmax(0, 1fr);
+}
+
+html:not(.js) .menu {
+  grid-column: 2;
+  translate: none;
+}
+
+html:not(.js) .redes {
+  grid-column: 3;
+  justify-self: end;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .cabecalho__logo img {
+    transition: none;
+  }
+}
+
+/* ---------- Hero ---------- */
 .banda--hero {
-  padding-top: calc(var(--altura-cabecalho) + 2.25rem);
+  padding-top: 2.5rem;
 }
 
 .palco--hero {
@@ -494,14 +546,9 @@ a:not(.trabalho):hover {
   margin-top: -1rem;
 }
 
-.pilula--mercado {
-  width: 14.875rem; /* 238px, tamanho do design */
-  aspect-ratio: 238 / 54;
-}
-
-.pilula--pessoas {
-  width: 13.4875rem; /* 215,8px */
-  aspect-ratio: 215.8 / 54.2;
+.pilula {
+  width: var(--largura-pilula);
+  max-width: calc(100% - 3.675rem); /* nos ecrãs muito estreitos, ainda cabe o ícone ao lado */
 }
 
 .hero__icone--mercado {
@@ -518,72 +565,59 @@ a:not(.trabalho):hover {
   width: min(100%, 19rem);
 }
 
-/* Sobre mim */
+/* ---------- Sobre ---------- */
 .palco--sobre {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.5rem;
-  padding-block: 3.5rem 4rem;
+  padding-block: var(--espaco-seccao);
   text-align: center;
 }
 
+.sobre__texto {
+  margin-top: 1.25rem;
+}
+
+/* No telemóvel, um por cima do outro e com a mesma largura (a do mais largo); a partir de 480px,
+   lado a lado, cada um com a largura do seu texto */
 .sobre__botoes {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
   justify-content: center;
-  align-items: center;
-  gap: 1.25rem;
-  margin-top: 1rem;
+  gap: var(--espaco-grelha);
+  margin-top: 2.5rem;
 }
 
-.botao--cv {
-  width: 10rem;
-  height: 2.9625rem;
+@media (min-width: 30rem) {
+  .sobre__botoes {
+    display: flex;
+  }
 }
 
-.botao--ligue {
-  width: 9.6563rem;
-  height: 3.3781rem;
+/* Os dois botões têm a mesma altura e o mesmo recheio dos lados */
+.botao {
+  height: 3.25rem;
+  padding-inline: 1.5rem;
 }
 
-/* Trabalhos */
+/* ---------- Trabalhos ---------- */
 .trabalhos__textura {
   inset: 0 0 var(--faixa-branca-trabalhos) 0;
   width: 100%;
   height: calc(100% - var(--faixa-branca-trabalhos));
   object-fit: cover;
-}
-
-.trabalhos__faixa {
-  top: 0;
-  right: 0;
-  width: 13.3%;
-  height: calc(100% - var(--faixa-branca-trabalhos));
+  object-position: 50% 100%; /* como no design: mostra a parte de baixo da imagem */
 }
 
 .palco--trabalhos {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  padding-block: 3rem calc(3rem + var(--faixa-branca-trabalhos));
-}
-
-.trabalhos__titulo {
-  text-align: center;
-  white-space: normal;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: var(--espaco-seccao) calc(var(--espaco-seccao) + var(--faixa-branca-trabalhos));
 }
 
 .trabalhos__lista {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-}
-
-.trabalhos__lista li {
-  width: 100%;
-  max-width: 25.6875rem; /* 411px */
+  display: grid;
+  gap: var(--espaco-grelha);
+  margin-top: var(--espaco-titulo);
 }
 
 .trabalho {
@@ -591,8 +625,8 @@ a:not(.trabalho):hover {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  min-height: 4.75rem;
-  padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+  height: 4.5rem;
+  padding: 0 0.5rem 0 1.5rem;
 }
 
 .trabalho__seta {
@@ -602,40 +636,60 @@ a:not(.trabalho):hover {
 }
 
 .bloco {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+  display: grid;
+  grid-template-rows: auto 1fr; /* a caixa estica: as duas caixas lado a lado ficam com a mesma altura */
+  row-gap: 1rem;
+  margin-top: 3rem;
+}
+
+.ferramentas {
+  margin-top: 2.5rem;
 }
 
 .bloco__corpo {
   position: relative;
-  padding: 1rem 1.25rem;
+  padding: 1.25rem 1.5rem;
 }
 
 .caixa {
   inset: 0;
 }
 
+/* A moldura mostra só a faixa do meio da imagem (como na caixa das Competências do design),
+   para a borda manter a mesma espessura em caixas de qualquer tamanho */
 .caixa__moldura {
   inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
 }
 
-/* Contacto */
+/* ---------- Contacto ----------
+   É a última secção: ocupa o que sobra do ecrã entre o cabeçalho e o rodapé, com o conteúdo
+   centrado na vertical. Assim, no fim da página (ou ao clicar em "Contacto") vê-se o cabeçalho,
+   o Contacto inteiro e o rodapé, sem sobras da secção anterior. lvh: no fim da página a barra do
+   navegador do telemóvel está escondida (como no portfólio do Filipe). */
 .palco--contacto {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.75rem;
-  padding-block: 3.5rem 1rem;
+  justify-content: center;
+  min-height: calc(100vh - var(--altura-cabecalho) - var(--altura-rodape));
+  min-height: calc(100lvh - var(--altura-cabecalho) - var(--altura-rodape));
+  padding-block: var(--espaco-contacto);
   text-align: center;
+}
+
+.contacto__texto {
+  max-width: 34rem;
+  margin-top: 1.25rem;
 }
 
 .contacto__email {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
+  margin-top: 2rem;
 }
 
 .contacto__gmail {
@@ -645,507 +699,205 @@ a:not(.trabalho):hover {
 .contacto__redes {
   display: flex;
   justify-content: center;
-  gap: 2.5rem;
+  gap: var(--espaco-icones-contacto);
+  margin-top: 1.75rem;
 }
 
 .contacto__rede {
   display: block;
-  width: 3.5rem;
+  width: var(--tamanho-icone-contacto);
 }
 
-/* Rodapé */
+/* ---------- Rodapé ----------
+   Uma barra baixa: o logótipo (do tamanho do do cabeçalho) e, ao lado, o © e a localização, em
+   duas linhas no telemóvel; a partir de 480px, tudo numa linha, com a localização à direita */
+.rodape {
+  height: var(--altura-rodape); /* inclui a linha de cima (border-box) */
+}
+
 .palco--rodape {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: center;
   align-items: center;
-  gap: 0.5rem;
-  padding-block: 1.5rem 2.5rem;
+  column-gap: 1rem;
+  row-gap: 0.375rem;
+  height: 100%;
 }
 
 .rodape__logo {
-  width: 4.5625rem; /* 73px */
+  grid-row: span 2;
+  width: var(--largura-logo);
 }
 
-/* ================ 4. Computador (>= 1024px): o design do Canva ================ */
+@media (min-width: 30rem) {
+  .palco--rodape {
+    display: flex;
+  }
+
+  .rodape__local {
+    margin-left: auto;
+  }
+}
+
+/* ================ 4. Computador (>= 1024px) ================ */
 
 @media (min-width: 64rem) {
   .quebra {
     display: inline;
   }
 
-  /* Palco: 1366 × altura da secção no design (proporcional abaixo de 1366px) */
-  .palco {
-    position: relative;
-    width: var(--largura-design);
-    height: var(--altura-seccao);
-    margin-inline: auto;
-    padding: 0;
-  }
-
-  .palco--hero,
-  .palco--sobre,
-  .palco--trabalhos,
-  .palco--contacto,
-  .palco--rodape {
-    display: block;
-  }
-
-  .palco--contacto {
-    height: var(--altura-contacto);
-  }
-
-  .palco--rodape {
-    height: var(--altura-rodape);
-  }
-
-  /* Os blocos de agrupamento não têm caixa própria: os filhos posicionam-se no palco */
-  .hero__area,
-  .hero__comunicar,
-  .sobre__botoes,
-  .trabalhos__lista,
-  .bloco,
-  .bloco__corpo,
-  .contacto__redes {
-    display: contents;
-  }
-
-  .palco > *,
-  .hero__area > *,
-  .hero__comunicar > *,
-  .sobre__botoes > *,
-  .trabalho,
-  .bloco > *,
-  .bloco__corpo > *,
-  .contacto__rede,
-  .contacto__email,
-  .rodape__logo {
-    position: absolute;
-    margin: 0;
-  }
-
-  .hero__titulo,
-  .hero__texto,
-  .sobre__titulo,
-  .sobre__ola,
-  .sobre__texto,
-  .contacto__titulo,
-  .contacto__texto {
-    white-space: nowrap;
-  }
-
-  .hero__titulo,
-  .hero__texto {
-    z-index: 1; /* textos por cima da foto, como no Canva */
-  }
-
-  /* ---------- Cabeçalho (palco 1366 × 76) ---------- */
-  .cabecalho {
-    /* entalhe em V na ponta direita da barra (deixa ver um triângulo de 3,3px do fundo) */
-    clip-path: polygon(
-      0 0,
-      100% 0,
-      100% var(--entalhe-topo),
-      calc(100% - var(--entalhe-profundidade)) var(--entalhe-vertice),
-      100% var(--entalhe-base),
-      100% 100%,
-      0 100%
-    );
-  }
-
-  .cabecalho__palco {
-    display: block;
-    position: relative;
-    width: var(--largura-design);
-    margin-inline: auto;
-    padding: 0;
-  }
-
-  .cabecalho__logo,
-  .menu__link,
-  .redes__link {
-    position: absolute;
-  }
-
-  .cabecalho__logo img,
-  .redes__link img {
-    width: 100%;
-    height: 100%;
-  }
-
-  .cabecalho__logo { /* 33, 14,2 · 73 × 45 */
-    left: 2.416%;
-    top: 18.684%;
-    width: 5.344%;
-    height: 59.211%;
-  }
-
-  .menu__link--sobre { /* x 778,9 · linha de base 50,6 */
-    left: 57.020%;
-    top: 38.959%;
-  }
-
-  .menu__link--trabalho { /* x 896,1 · linha de base 50,9 */
-    left: 65.600%;
-    top: 39.357%;
-  }
-
-  .menu__link--contacto { /* x 1028,7 · linha de base 50,9 */
-    left: 75.307%;
-    top: 39.357%;
-  }
-
-  .redes__link--instagram { /* 1186,2, 23,2 · 36 × 36 */
-    left: 86.837%;
-    top: 30.526%;
-    width: 2.635%;
-    height: 47.368%;
-  }
-
-  .redes__link--whatsapp { /* 1242,7, 22,7 · 36 × 36 */
-    left: 90.974%;
-    top: 29.868%;
-    width: 2.635%;
-    height: 47.368%;
-  }
-
-  .redes__link--linkedin { /* 1299,6, 23,7 · 42 × 35,9 */
-    left: 95.139%;
-    top: 31.184%;
-    width: 3.075%;
-    height: 47.237%;
-  }
-
-  /* ---------- Hero (palco 1366 × 768) ---------- */
+  /* ---------- Hero: ocupa o ecrã; títulos em colunas, foto ao centro, pílulas nos cantos ---------- */
   .banda--hero {
     padding-top: 0;
   }
 
-  .hero__titulo--marketing { /* x 36,6 · linha de base 345,5 */
-    left: 2.679%;
-    top: 38.999%;
+  .palco--hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* espaço, textos, espaço (um pouco maior: os textos ficam ligeiramente acima do centro, como no design), pílulas */
+    grid-template-rows: minmax(0, 1fr) auto minmax(0, 1.25fr) auto;
+    gap: 0;
+    height: calc(var(--altura-hero) - var(--altura-cabecalho));
+    padding-bottom: calc(1.25 * var(--rem));
   }
 
-  .hero__texto--marketing { /* x 36,6 · linhas de base 390,8 e 421,8 */
-    left: 2.679%;
-    top: 47.892%;
+  .hero__area {
+    z-index: 1; /* textos por cima da foto, como no Canva */
+    grid-row: 2;
+    align-self: baseline; /* MARKETING e RELAÇÕES PÚBLICAS assentam na mesma linha de base */
+    gap: calc(1.125 * var(--rem));
   }
 
-  .hero__titulo--relacoes { /* x 841,1 · linha de base 337,4 */
-    left: 61.574%;
-    top: 38.985%;
+  .hero__area--marketing {
+    grid-column: 1;
+    justify-self: start;
   }
 
-  .hero__texto--relacoes { /* x 847 · linhas de base 390,8 e 421,8 */
-    left: 62.006%;
-    top: 47.892%;
+  .hero__area--relacoes {
+    grid-column: 2;
+    justify-self: end; /* o bloco acaba na margem direita, como o da esquerda começa na esquerda */
   }
 
-  .hero__foto { /* área visível 480,9, 159,8 · 403,7 × 608 (encosta ao fim da secção) */
-    left: 35.205%;
-    top: 20.807%;
-    width: 29.553%;
-    height: 79.167%;
+  .hero__titulo,
+  .hero__texto {
+    white-space: nowrap;
   }
 
-  .pilula--mercado { /* 17,7, 703,4 · 238 × 54 */
-    left: 1.296%;
-    top: 91.589%;
-    width: 17.423%;
-    height: 7.031%;
-    aspect-ratio: auto;
+  .hero__comunicar {
+    grid-row: 4;
+    gap: calc(0.75 * var(--rem));
   }
 
-  .hero__icone--mercado { /* 268,5, 718,5 · 46,8 × 32 */
-    left: 19.656%;
-    top: 93.555%;
-    width: 3.426%;
-    height: 4.167%;
+  .hero__comunicar--mercado {
+    grid-column: 1;
+    justify-self: start;
   }
 
-  .hero__icone--pessoas { /* 1072,2, 717,3 · 41,9 × 31,1 */
-    left: 78.492%;
-    top: 93.398%;
-    width: 3.067%;
-    height: 4.049%;
+  .hero__comunicar--pessoas {
+    grid-column: 2;
+    justify-self: end;
+    margin-top: 0;
   }
 
-  .pilula--pessoas { /* 1127,8, 705,8 · 215,8 × 54,2, raio 27 */
-    left: 82.562%;
-    top: 91.901%;
-    width: 15.798%;
-    height: 7.057%;
-    aspect-ratio: auto;
+
+  .hero__icone--mercado {
+    width: calc(2.925 * var(--rem));
   }
 
-  /* ---------- Sobre mim (palco 1366 × 768) ---------- */
-  .sobre__titulo { /* centro x 666 (17px à esquerda do centro) · linha de base 96,3 */
-    left: 48.759%;
-    top: 5.118%;
-    transform: translateX(-50%);
+  .hero__icone--pessoas {
+    width: calc(2.619 * var(--rem));
   }
 
-  .sobre__ola { /* centrado · linha de base 222 */
+  /* Foto ao centro, a encostar ao fim da secção (608px de altura a 1366 × 768, como no design).
+     Acompanha a altura do ecrã, mas não passa de 46 × --rem: em ecrãs mais estreitos (1024 × 768)
+     ficaria maior do que os textos e chegaria ao bloco da direita; nem de 47rem (a resolução da foto). */
+  .hero__foto {
+    position: absolute;
+    bottom: 0;
     left: 50%;
-    top: 24.221%;
-    transform: translateX(-50%);
-  }
-
-  .sobre__texto { /* centrado · linhas de base 326, 367 e 408 */
-    left: 50%;
-    top: 38.411%;
-    transform: translateX(-50%);
-  }
-
-  .botao--cv { /* 260,3, 527,8 · 221,4 × 65,6 */
-    left: 19.056%;
-    top: 68.724%;
-    width: 16.208%;
-    height: 8.542%;
-  }
-
-  .botao--ligue { /* 891,9, 508,4 · 213,8 × 74,8 */
-    left: 65.293%;
-    top: 66.198%;
-    width: 15.652%;
-    height: 9.740%;
-  }
-
-  /* ---------- Trabalhos (palco 1366 × 768) ---------- */
-  .trabalhos__textura { /* imagem de 1431 × 1431 em −45,7, −684,8; termina 22,4px antes do fim */
-    inset: auto;
-    left: -3.346%;
-    bottom: calc(var(--faixa-branca-trabalhos) - 0.0375 * var(--rem));
-    width: 104.758%;
-    height: auto;
-  }
-
-  .trabalhos__faixa { /* visível de x 1184 a 1366, y 4,3 a 763,3 */
-    top: calc(0.2688 * var(--rem));
-    right: 0;
-    width: calc(11.375 * var(--rem));
-    height: calc(47.4375 * var(--rem));
-  }
-
-  .palco--trabalhos {
-    padding: 0;
-  }
-
-  .trabalhos__titulo { /* centro das letras visíveis x 672,4 · linha de base 102,3 */
-    left: 49.224%;
-    top: 5.117%;
-    transform: translateX(-50%);
-    white-space: pre;
-  }
-
-  .trabalhos__lista li {
+    width: auto;
     max-width: none;
+    height: min(88%, 46 * var(--rem), 47rem);
+    translate: -50% 0;
+  }
+
+  /* ---------- Sobre ---------- */
+  .sobre__texto {
+    margin-top: calc(1.75 * var(--rem));
+  }
+
+  .sobre__botoes {
+    margin-top: calc(3.5 * var(--rem));
+  }
+
+  .botao {
+    height: calc(4 * var(--rem));            /* 64px */
+    padding-inline: calc(2.25 * var(--rem)); /* 36px */
+  }
+
+  /* ---------- Trabalhos ---------- */
+  .palco--trabalhos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--espaco-grelha);
+  }
+
+  .trabalhos__titulo,
+  .trabalhos__lista {
+    grid-column: 1 / -1;
+  }
+
+  .trabalhos__lista {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .trabalho {
-    display: block;
-    min-height: 0;
-    padding: 0;
-  }
-
-  .trabalho__nome,
-  .trabalho__seta {
-    position: absolute;
+    gap: calc(0.75 * var(--rem));
+    height: calc(5.5 * var(--rem));                         /* 88px */
+    padding: 0 calc(0.75 * var(--rem)) 0 calc(1.75 * var(--rem));
   }
 
   .trabalho__nome {
     white-space: nowrap;
   }
 
-  .trabalho--1 { /* 24,3, 366,5 · 411 × 94,2 */
-    left: 1.779%;
-    top: 47.721%;
-    width: 30.088%;
-    height: 12.266%;
+  .trabalho__seta {
+    width: calc(4 * var(--rem));
+    height: calc(4 * var(--rem));
   }
 
-  .trabalho--1 .trabalho__nome { /* x 42 · linha de base 422,1 */
-    left: 4.307%;
-    top: 36.762%;
+  .bloco,
+  .ferramentas {
+    row-gap: calc(1.25 * var(--rem));
+    margin-top: calc(4.5 * var(--rem));
   }
 
-  .trabalho--1 .trabalho__seta { /* 353,9, 379,3 · 68,7 × 68,7 */
-    left: 80.195%;
-    top: 13.588%;
-    width: 16.715%;
-    height: 72.930%;
+  .bloco__corpo {
+    padding: calc(1.5 * var(--rem)) calc(2 * var(--rem));
   }
 
-  .trabalho--2 { /* 513,2, 366,5 · 395,9 × 90,7 */
-    left: 37.570%;
-    top: 47.721%;
-    width: 28.982%;
-    height: 11.810%;
+  /* ---------- Contacto ---------- */
+  .contacto__texto {
+    max-width: calc(48 * var(--rem));
+    margin-top: calc(1.75 * var(--rem));
   }
 
-  .trabalho--2 .trabalho__nome { /* x 540 · linha de base 419,4 */
-    left: 6.769%;
-    top: 35.208%;
+  .contacto__email {
+    gap: calc(1.25 * var(--rem));
+    margin-top: calc(3 * var(--rem));
   }
 
-  .trabalho--2 .trabalho__seta { /* 830,7, 378,8 · 66,1 × 66,1 */
-    left: 80.197%;
-    top: 13.561%;
-    width: 16.696%;
-    height: 72.878%;
+  .contacto__gmail {
+    width: calc(3.125 * var(--rem)); /* 50px */
   }
 
-  .trabalho--3 { /* 949,2, 366,5 · 411 × 94,2 */
-    left: 69.488%;
-    top: 47.721%;
-    width: 30.088%;
-    height: 12.266%;
+  .contacto__redes {
+    margin-top: calc(2.5 * var(--rem));
   }
 
-  .trabalho--3 .trabalho__nome { /* x 1017,5 · linha de base 422,1 */
-    left: 16.618%;
-    top: 36.762%;
-  }
-
-  .trabalho--3 .trabalho__seta { /* 1278,8, 379,3 · 68,7 × 68,7 */
-    left: 80.195%;
-    top: 13.588%;
-    width: 16.715%;
-    height: 72.930%;
-  }
-
-  .competencias__titulo { /* x 50,5 · linha de base 570,3 */
-    left: 3.697%;
-    top: 69.571%;
-  }
-
-  .competencias__caixa { /* 24,3, 594,1 · 711,1 × 78,8, raio 28 */
-    inset: auto;
-    left: 1.779%;
-    top: 77.357%;
-    width: 52.057%;
-    height: 10.260%;
-  }
-
-  .competencias__caixa .caixa__moldura { /* imagem 711 × 238 em 24,3, 512,5 */
-    inset: auto;
-    left: 0;
-    top: -103.553%;
-    width: 99.986%;
-    height: 302.030%;
-  }
-
-  .competencias__texto { /* x 50,5 · linhas de base 625,2 e 653,2 */
-    left: 3.697%;
-    top: 78.672%;
-    white-space: nowrap;
-  }
-
-  .ferramentas__titulo { /* x 839,9 · linha de base 570,3 */
-    left: 61.486%;
-    top: 69.571%;
-  }
-
-  .ferramentas__caixa { /* 817,5, 585,6 · 506 × 97, cantos rectos */
-    inset: auto;
-    left: 59.846%;
-    top: 76.250%;
-    width: 37.042%;
-    height: 12.630%;
-  }
-
-  .ferramentas__caixa .caixa__moldura { /* imagem 506 × 169 em 817,5, 553 */
-    inset: auto;
-    left: 0;
-    top: -33.608%;
-    width: 100%;
-    height: 174.227%;
-  }
-
-  .ferramentas__texto { /* x 839,9 · linhas de base 612,1, 640,1 e 668,1 */
-    left: 61.486%;
-    top: 76.967%;
-    white-space: nowrap;
-  }
-
-  /* ---------- Contacto (palco 1366 × 640: y 2304–2944 do design) ---------- */
-  .contacto__titulo { /* centro x 680 · linha de base 99,5 */
-    left: 49.777%;
-    top: 8.048%;
-    transform: translateX(-50%);
-  }
-
-  .contacto__texto { /* centro x 687,7 · linhas de base 262,2, 299,2 e 336,2 */
-    left: 50.340%;
-    top: 36.595%;
-    transform: translateX(-50%);
-  }
-
-  .contacto__email { /* 453,1, 446 · 444,2 × 41 (ícone + endereço) */
-    display: block;
-    left: 33.170%;
-    top: 69.688%;
-    width: 32.518%;
-    height: 6.406%;
-  }
-
-  .contacto__gmail,
-  .contacto__endereco {
-    position: absolute;
-  }
-
-  .contacto__gmail { /* 453,1, 446 · 50 × 37 */
-    left: 0;
-    top: 0;
-    width: 11.256%;
-    height: 90.244%;
-  }
-
-  .contacto__endereco { /* x 531,9 · linha de base 475,1 */
-    left: 17.740%;
-    top: 10.020%;
-  }
-
-  .contacto__rede img {
-    width: 100%;
-    height: 100%;
-  }
-
-  .contacto__rede--whatsapp { /* 453,1, 558,9 · 68 × 68 */
-    left: 33.170%;
-    top: 87.328%;
-    width: 4.978%;
-    height: 10.625%;
-  }
-
-  .contacto__rede--instagram { /* 645,3, 557,2 · 69 × 69 */
-    left: 47.236%;
-    top: 87.063%;
-    width: 5.059%;
-    height: 10.797%;
-  }
-
-  .contacto__rede--linkedin { /* 843,7, 557,3 · 69 × 69 */
-    left: 61.764%;
-    top: 87.078%;
-    width: 5.051%;
-    height: 10.781%;
-  }
-
-  /* ---------- Rodapé (palco 1366 × 128: y 2944–3072 do design) ---------- */
-  .rodape__logo { /* 163,9, 2950,5 · 73 × 45 */
-    left: 11.999%;
-    top: 5.078%;
-    width: 5.344%;
-    height: 35.156%;
-  }
-
-  .rodape__copyright { /* x 113,5 · linha de base 3024,4 */
-    left: 8.309%;
-    top: 54.223%;
-  }
-
-  .rodape__local { /* x 1135,7 · linha de base 3031,7 */
-    left: 83.141%;
-    top: 59.929%;
+  /* ---------- Rodapé ---------- */
+  .palco--rodape {
+    column-gap: calc(1.25 * var(--rem));
   }
 }
