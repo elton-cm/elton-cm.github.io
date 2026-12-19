@@ -21,6 +21,7 @@
   <!-- Antes da primeira pintura: com JavaScript, o logótipo do cabeçalho começa escondido (ver js/cabecalho.js) -->
   <script>document.documentElement.classList.add('js');</script>
   <script type="module" src="js/cabecalho.js"></script>
+  <script type="module" src="js/sobre.js"></script>
 </head>
 <body id="topo">
   <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
@@ -78,35 +79,48 @@
       </div>
     </section>
 
-    <!-- 2. Sobre (no menu: "Conheça o Elton") -->
+    <!-- 2. Sobre (no menu: "Conheça o Elton")
+         Uma cena presa ao ecrã que avança com o deslizar da página (js/sobre.js): 1) "Comunicar para o
+         Mercado", 2) o texto roda para "Comunicar para Pessoas", 3) "Olá, sou Elton…" e o
+         texto, que se acende palavra a palavra, 4) os botões. Sem JavaScript, ou com menos movimento
+         pedido no sistema, fica tudo à vista, pela mesma ordem. -->
     <section class="banda banda--sobre sobre" id="sobre" aria-labelledby="sobre-titulo">
-      <div class="palco palco--sobre">
-        <h2 class="sobre__ola" id="sobre-titulo">Olá, sou Elton&nbsp;C.&nbsp;Muthombene.</h2>
-        <p class="sobre__texto">Actuo nas áreas de Marketing, Relações Públicas e Produção Criativa, ajudando <br class="quebra">marcas a comunicar, conectar-se com pessoas e transformar ideias em experiências <br class="quebra">através da estratégia, do design, da fotografia e do vídeo.</p>
-
-        <!-- "Comunicar para o Mercado / para Pessoas": aqui por enquanto (no design estavam no fundo do hero) -->
-        <div class="sobre__comunicar">
-          <div class="comunicar comunicar--mercado">
-            <p class="pilula pilula--mercado">
-              <img class="pilula__imagem" src="assets/img/interruptor.webp" alt="" width="714" height="184" loading="lazy">
-              <span class="pilula__botao">Comunicar</span>
-              <span class="pilula__resto">para o Mercado</span>
-            </p>
-            <img class="comunicar__icone comunicar__icone--mercado" src="assets/img/icone-mercado.svg" alt="" width="47" height="32" loading="lazy">
-          </div>
-          <div class="comunicar comunicar--pessoas">
-            <img class="comunicar__icone comunicar__icone--pessoas" src="assets/img/icone-pessoas.svg" alt="" width="42" height="31" loading="lazy">
-            <p class="pilula pilula--pessoas">
-              <img class="pilula__imagem" src="assets/img/interruptor.webp" alt="" width="714" height="184" loading="lazy">
-              <span class="pilula__botao">Comunicar</span>
-              <span class="pilula__resto">para Pessoas</span>
-            </p>
-          </div>
+      <div class="sobre__cena">
+        <!-- Palavras gigantes, só decorativas, que passam por trás do texto (só na cena) -->
+        <div class="sobre__fundo" aria-hidden="true">
+          <span class="sobre__palavra sobre__palavra--mercado">MERCADO</span>
+          <span class="sobre__palavra sobre__palavra--pessoas">PESSOAS</span>
         </div>
 
-        <div class="sobre__botoes">
-          <a class="botao botao--cv" href="assets/docs/cv-elton-muthombene.pdf" target="_blank" rel="noopener">Ver CV</a>
-          <a class="botao botao--ligue" href="tel:+258874217116">Entrar em contacto</a>
+        <div class="palco palco--sobre">
+          <!-- "Comunicar para o Mercado / para Pessoas": na cena, "Comunicar" fica e o resto roda -->
+          <ul class="sobre__comunicar">
+            <li class="comunicar comunicar--mercado">
+              <span class="comunicar__verbo">Comunicar</span>
+              <span class="comunicar__destino">para o Mercado</span>
+            </li>
+            <li class="comunicar comunicar--pessoas">
+              <span class="comunicar__verbo">Comunicar</span>
+              <span class="comunicar__destino">para Pessoas</span>
+            </li>
+          </ul>
+
+          <div class="sobre__apresentacao">
+            <h2 class="sobre__ola" id="sobre-titulo">Olá, sou Elton&nbsp;C.&nbsp;Muthombene.</h2>
+            <p class="sobre__texto">Actuo nas áreas de <strong>Marketing</strong>, <strong>Relações Públicas</strong> e <strong>Produção Criativa</strong>, ajudando <br class="quebra">marcas a comunicar, conectar-se com pessoas e transformar ideias em experiências.</p>
+
+            <!-- Como os botões do portfólio do Filipe: ícones de traço (Lucide: file-text e arrow-right) -->
+            <div class="sobre__botoes">
+              <a class="botao" href="assets/docs/cv-elton-muthombene.pdf" target="_blank" rel="noopener">
+                <svg class="botao__icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+                Ver CV<span class="visualmente-oculto"> (abre num novo separador)</span>
+              </a>
+              <a class="botao" href="tel:+258874217116">
+                Entrar em contacto
+                <svg class="botao__icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>

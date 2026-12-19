@@ -7,6 +7,7 @@
  *   2. Tipografia e cores de cada elemento (comum a todos os ecrãs)
  *   3. Composição — telemóvel e tablet (< 1024px): uma só coluna (estilo base)
  *   4. Composição — computador (>= 1024px)
+ *   5. Conheça o Elton — a cena presa ao ecrã (js/sobre.js)
  *
  * A composição é a do design do Canva (mesmas secções, textos, cores e imagens, pela mesma ordem),
  * alinhada a uma grelha comum (DESIGN.md §12):
@@ -111,8 +112,9 @@ a {
   transition: opacity var(--transicao-botao);
 }
 
-/* (o e-mail e os ícones do Contacto têm os seus próprios sinais: a linha, e a luz e o salto) */
-a:not(.trabalho, .contacto__email, .contacto__rede):hover {
+/* (o e-mail e os ícones do Contacto têm os seus próprios sinais: a linha, e a luz e o salto;
+   os botões do Sobre mudam de cor) */
+a:not(.trabalho, .contacto__email, .contacto__rede, .botao):hover {
   opacity: 0.8;
 }
 
@@ -143,18 +145,19 @@ a:not(.trabalho, .contacto__email, .contacto__rede):hover {
     box-shadow var(--duracao-cabecalho) var(--curva-cabecalho);
 }
 
-/* Por cima da secção Contacto (js/cabecalho.js põe .cabecalho--contacto): o cabeçalho ganha o fundo
-   dela, com a mesma linha fina que separa o Contacto do rodapé, e o menu e o foco ficam escuros */
-.cabecalho--contacto {
+/* Por cima das secções Sobre e Contacto, que têm o mesmo fundo claro (js/cabecalho.js põe
+   .cabecalho--claro): o cabeçalho ganha esse fundo, com a mesma linha fina que separa o Contacto do
+   rodapé, e o menu e o foco ficam escuros */
+.cabecalho--claro {
   background-color: var(--cor-fundo-contacto);
   box-shadow: inset 0 -1px 0 var(--cor-linha-rodape);
 }
 
-.cabecalho--contacto .menu__link {
+.cabecalho--claro .menu__link {
   color: var(--cor-texto-principal);
 }
 
-.cabecalho--contacto :focus-visible {
+.cabecalho--claro :focus-visible {
   outline-color: var(--cor-foco-escuro);
 }
 
@@ -171,7 +174,7 @@ a:not(.trabalho, .contacto__email, .contacto__rede):hover {
   line-height: 1;
   color: var(--cor-texto-claro); /* branco; o logótipo e os ícones das redes é que são dourados */
   white-space: nowrap;
-  /* o branco passa a preto ao mesmo ritmo que o fundo do cabeçalho muda (por cima do Contacto) */
+  /* o branco passa a preto ao mesmo ritmo que o fundo do cabeçalho muda (por cima do Sobre e do Contacto) */
   transition: opacity var(--transicao-botao), color var(--duracao-cabecalho) var(--curva-cabecalho);
 }
 
@@ -180,10 +183,9 @@ a:not(.trabalho, .contacto__email, .contacto__rede):hover {
   background: var(--cor-fundo-hero);
 }
 
-/* Sobre com o dourado do logótipo e dos ícones do cabeçalho: o mesmo degradê, de cima para baixo */
+/* Sobre com o mesmo fundo do Contacto (--cor-fundo-sobre é a mesma cor) */
 .banda--sobre {
-  background-color: var(--cor-fundo-sobre);
-  background-image: var(--dourado-logo);
+  background: var(--cor-fundo-sobre);
 }
 
 .banda--contacto,
@@ -207,44 +209,17 @@ a:not(.trabalho, .contacto__email, .contacto__rede):hover {
   line-height: var(--entrelinha-subtitulo-hero);
 }
 
-/* Pílula "Comunicar | para …": a imagem do interruptor inteira (714 × 184), com "Comunicar" centrado
-   na bola (metade esquerda) e o resto centrado na calha (metade direita). As duas pílulas são iguais. */
-.pilula {
-  position: relative;
-  flex: none;
-  aspect-ratio: 714 / 184;
-  container-type: inline-size; /* o texto mede-se pela largura da pílula (cqw) */
-}
-
-.pilula__imagem {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-}
-
-.pilula__botao,
-.pilula__resto {
-  position: absolute;
-  z-index: 1;
-  font-family: var(--fonte-texto);
+/* "Comunicar para o Mercado / para Pessoas": só tipografia, com a fonte dos títulos; o destino
+   ("para o Mercado", "para Pessoas") mais negrito do que o verbo */
+.comunicar {
+  font-family: var(--fonte-titulo);
   font-weight: var(--peso-semi);
-  font-size: 5.47cqw; /* 14px numa pílula de 256px; encolhe com ela e "para o Mercado" nunca toca na borda */
-  line-height: 1;
-  white-space: pre;
+  font-size: var(--tamanho-comunicar);
+  line-height: 1.15;
 }
 
-.pilula__botao { /* centro da bola: x 8 a 362 de 714 */
-  left: 25.91%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-}
-
-.pilula__resto { /* centro da calha: x 362 a 706 de 714 */
-  left: 74.79%;
-  top: 50%;
-  transform: translate(-50%, -50%);
+.comunicar__destino {
+  font-weight: var(--peso-negrito);
 }
 
 .contacto__titulo {
@@ -267,20 +242,46 @@ a:not(.trabalho, .contacto__email, .contacto__rede):hover {
   font-size: var(--tamanho-paragrafo-sobre);
   line-height: var(--entrelinha-paragrafo-sobre);
   text-align: center;
+  text-wrap: balance; /* linhas de comprimento parecido: no telemóvel, "experiências." não fica sozinha */
 }
 
+/* As três áreas (Marketing, Relações Públicas, Produção Criativa) */
+.sobre__texto strong {
+  font-weight: var(--peso-semi);
+}
+
+/* Botões "Ver CV" e "Entrar em contacto", no estilo dos do portfólio do Filipe: cápsulas com o
+   texto e um ícone de traço fino (o documento antes de "Ver CV", a seta depois de "Entrar em
+   contacto"). Os dois são iguais: o fundo da secção com um contorno fino, que escurece ao passar
+   o rato. */
 .botao {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--cor-botao);
-  color: var(--cor-texto-principal);
+  border: 1px solid var(--cor-contorno-botao);
+  border-radius: var(--raio-pilula);
+  background-color: var(--cor-botao-sobre);
+  color: var(--cor-texto-botao-sobre);
   font-family: var(--fonte-texto);
-  font-weight: var(--peso-semi);
+  font-weight: var(--peso-medio);
   font-size: var(--tamanho-botao-sobre);
   line-height: 1;
   white-space: nowrap;
-  border-radius: var(--raio-pilula);
+  transition: border-color var(--transicao-botao);
+}
+
+.botao:hover {
+  border-color: var(--cor-contorno-botao-rato);
+}
+
+/* Ícones de traço, como os do Filipe (Lucide) */
+.botao__icone {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* Trabalhos: camadas como no Canva — textura < botões < caixas < textos */
@@ -675,7 +676,10 @@ html:not(.js) .redes {
   width: min(100%, 19rem);
 }
 
-/* ---------- Sobre ---------- */
+/* ---------- Sobre ----------
+   Sem a cena (sem JavaScript, ou com menos movimento pedido no sistema): tudo à vista, pela ordem
+   da história — as pílulas "Comunicar para …", depois "Olá, sou Elton…", o texto e os botões.
+   A cena está no fim deste ficheiro (5). */
 .palco--sobre {
   display: flex;
   flex-direction: column;
@@ -684,53 +688,37 @@ html:not(.js) .redes {
   text-align: center;
 }
 
+.sobre__apresentacao {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 3rem;
+}
+
 .sobre__texto {
   margin-top: 1.25rem;
 }
 
-/* Pílulas "Comunicar para o Mercado / para Pessoas" (no design estavam no fundo do hero): no
-   telemóvel uma por baixo da outra; no computador lado a lado, com os ícones virados para o meio */
+/* "Comunicar para o Mercado / para Pessoas" (no design estavam no fundo do hero): uma frase
+   por baixo da outra */
 .sobre__comunicar {
   display: grid;
-  grid-template-columns: minmax(0, 1fr); /* com a largura do contentor (não a das pílulas), para encolherem nos ecrãs estreitos */
   justify-items: center;
-  gap: var(--espaco-grelha);
-  width: 100%;
-  margin-top: 2.5rem;
+  gap: 0.25rem;
 }
 
-.comunicar {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  max-width: 100%;
+/* As palavras do fundo só existem na cena */
+.sobre__fundo {
+  display: none;
 }
 
-/* A pílula tem 256px e encolhe nos ecrãs muito estreitos, para o ícone caber sempre ao lado */
-.comunicar .pilula {
-  flex: 0 1 auto;
-  width: var(--largura-pilula);
-  min-width: 0;
-}
-
-.comunicar__icone {
-  flex: none;
-}
-
-.comunicar__icone--mercado {
-  width: 2.925rem; /* 46,8px */
-}
-
-.comunicar__icone--pessoas {
-  width: 2.619rem; /* 41,9px */
-}
-
-/* No telemóvel, um por cima do outro e com a mesma largura (a do mais largo); a partir de 480px,
-   lado a lado, cada um com a largura do seu texto */
+/* No telemóvel não cabem lado a lado ("Entrar em contacto" é mais comprido do que o "Get in touch"
+   do Filipe): um por cima do outro, com a mesma largura (a do mais largo); a partir de 480px, lado a
+   lado e centrados, cada um com a largura do seu texto, como no portfólio do Filipe */
 .sobre__botoes {
   display: grid;
   justify-content: center;
-  gap: var(--espaco-grelha);
+  gap: 0.75rem;
   margin-top: 2.5rem;
 }
 
@@ -740,10 +728,16 @@ html:not(.js) .redes {
   }
 }
 
-/* Os dois botões têm a mesma altura e o mesmo recheio dos lados */
+/* As medidas dos do Filipe: 48px de altura, 24px de recheio, ícone de 16px a 8px do texto */
 .botao {
-  height: 3.25rem;
+  gap: 0.5rem;
+  height: 3rem;
   padding-inline: 1.5rem;
+}
+
+.botao__icone {
+  width: 1rem;
+  height: 1rem;
 }
 
 /* ---------- Trabalhos ---------- */
@@ -948,36 +942,33 @@ html:not(.js) .redes {
   }
 
   /* ---------- Sobre ---------- */
+  .sobre__apresentacao {
+    margin-top: calc(4.5 * var(--rem));
+  }
+
   .sobre__texto {
     margin-top: calc(1.75 * var(--rem));
   }
 
   .sobre__comunicar {
-    display: flex;
-    justify-content: center;
-    gap: calc(3 * var(--rem));
-    margin-top: calc(3.5 * var(--rem)); /* o mesmo espaço que vai das pílulas aos botões */
+    gap: calc(0.5 * var(--rem));
   }
 
-  .comunicar {
-    gap: calc(0.75 * var(--rem));
-  }
-
-  .comunicar__icone--mercado {
-    width: calc(2.925 * var(--rem));
-  }
-
-  .comunicar__icone--pessoas {
-    width: calc(2.619 * var(--rem));
-  }
-
+  /* Botões um pouco maiores do que os do Filipe (×1,17), como o texto do Sobre; nunca mais pequenos */
   .sobre__botoes {
+    gap: max(0.75rem, 0.875 * var(--rem));    /* 14px */
     margin-top: calc(3.5 * var(--rem));
   }
 
   .botao {
-    height: calc(4 * var(--rem));            /* 64px */
-    padding-inline: calc(2.25 * var(--rem)); /* 36px */
+    gap: max(0.5rem, 0.625 * var(--rem));     /* 10px */
+    height: max(3rem, 3.5 * var(--rem));      /* 56px */
+    padding-inline: max(1.5rem, 1.75 * var(--rem)); /* 28px */
+  }
+
+  .botao__icone {
+    width: max(1rem, 1.125 * var(--rem));     /* 18px */
+    height: max(1rem, 1.125 * var(--rem));
   }
 
   /* ---------- Trabalhos ---------- */
@@ -1042,5 +1033,236 @@ html:not(.js) .redes {
   /* ---------- Rodapé ---------- */
   .palco--rodape {
     column-gap: calc(1.25 * var(--rem));
+  }
+}
+
+/* ============ 5. Conheça o Elton — a cena (js/sobre.js) ============
+   Inspirada nas páginas de produto da Apple e nos portfólios premiados no Awwwards: a secção fica
+   presa ao ecrã e a história avança à medida que se desliza a página. Com .sobre--cena (posta por
+   sobre.js), a secção tem --comprimento-cena alturas de cena e a cena (.sobre__cena) fica presa por
+   baixo do cabeçalho durante o percurso. sobre.js põe também:
+     - as classes dos actos já alcançados, cumulativas (no acto 3, a secção tem as três primeiras):
+         .sobre--mercado  1. "Comunicar" e depois "para o Mercado" sobem letra a letra
+         .sobre--pessoas  2. "para o Mercado" roda para "para Pessoas"
+         .sobre--ola      3. a frase sai; "Olá, sou Elton…" sobe palavra a palavra e o texto
+                             acende-se, palavra a palavra, à medida que se desliza
+         .sobre--fim      4. os botões
+     - o progresso, de 0 a 1: --progresso (a cena toda) e --progresso-texto (o texto a acender-se).
+   As mudanças de acto são transições com tempo próprio; só o texto que se acende e as palavras do
+   fundo seguem o deslizar. A frase "Comunicar…" e a apresentação ficam na mesma célula da grelha,
+   uma por cima da outra. */
+
+.sobre--cena {
+  height: calc(var(--comprimento-cena) * var(--altura-cena));
+}
+
+.sobre--cena .sobre__cena {
+  position: sticky;
+  top: var(--altura-cabecalho);
+  height: var(--altura-cena);
+  overflow: clip;
+}
+
+.sobre--cena .palco--sobre {
+  position: relative; /* por cima das palavras do fundo */
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  justify-items: center;
+  height: 100%;
+  padding-block: var(--espaco-cena);
+}
+
+.sobre--cena .sobre__comunicar,
+.sobre--cena .sobre__apresentacao {
+  grid-area: 1 / 1;
+  align-self: center;
+  margin: 0;
+}
+
+/* ---------- Palavras do fundo: MERCADO no acto 1, PESSOAS no acto 2 ----------
+   Só o contorno, maiores do que o ecrã, e a andar de lado (em sentidos opostos) com o deslizar */
+.sobre--cena .sobre__fundo {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sobre__palavra {
+  --sentido: -1;
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  font-family: var(--fonte-titulo);
+  font-weight: var(--peso-negrito);
+  font-size: var(--tamanho-palavra-fundo);
+  line-height: 1;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: var(--traco-palavra-fundo) var(--cor-palavra-fundo);
+  opacity: 0;
+  translate: calc(-50% + var(--sentido) * (var(--progresso, 0) - 0.4) * var(--deriva-palavra-fundo)) -50%;
+  transition: opacity var(--duracao-cena) var(--curva-cena);
+}
+
+.sobre__palavra--pessoas {
+  --sentido: 1;
+}
+
+.sobre--mercado:not(.sobre--pessoas) .sobre__palavra--mercado,
+.sobre--pessoas:not(.sobre--ola) .sobre__palavra--pessoas {
+  opacity: 1;
+}
+
+/* ---------- Actos 1 e 2: "Comunicar para o Mercado" → "Comunicar para Pessoas" ----------
+   Tipografia grande, em duas linhas: "Comunicar" e o destino. As duas frases ficam uma por cima da
+   outra, no mesmo sítio; a de Pessoas só mostra o destino, por isso "Comunicar" fica e o destino
+   roda como um tambor. Cada linha é uma máscara: as letras entram por baixo e saem por cima. */
+.sobre--cena .sobre__comunicar {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  /* ao voltar do acto 3, espera que o título comece a descer */
+  transition:
+    opacity var(--duracao-desvanecer) var(--curva-cena) var(--atraso-entrada),
+    translate var(--duracao-cena) var(--curva-cena) var(--atraso-entrada),
+    scale var(--duracao-cena) var(--curva-cena) var(--atraso-entrada),
+    filter var(--duracao-cena) var(--curva-cena) var(--atraso-entrada);
+}
+
+/* Acto 3: sobe, encolhe e desfoca-se, enquanto o título entra */
+.sobre--ola .sobre__comunicar {
+  opacity: 0;
+  translate: 0 -3rem;
+  scale: 0.92;
+  filter: blur(var(--desfoque-saida));
+  transition-delay: 0s;
+}
+
+.sobre--cena .comunicar {
+  grid-area: 1 / 1;
+  display: grid;
+  justify-items: center;
+  font-size: var(--tamanho-comunicar-cena);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+/* Folga em cima e em baixo da máscara, para os acentos e as letras que descem (o "p") */
+.sobre--cena .comunicar__verbo,
+.sobre--cena .comunicar__destino {
+  display: block;
+  overflow: clip;
+  padding-block: 0.12em 0.18em;
+  white-space: pre;
+}
+
+.sobre--cena .comunicar--pessoas .comunicar__verbo {
+  opacity: 0; /* e não visibility: assim os leitores de ecrã continuam a ler "Comunicar para Pessoas" */
+}
+
+/* As letras, escondidas por baixo da máscara (130%: mais do que a linha e a folga de baixo) */
+.sobre--cena .letra {
+  display: inline-block;
+  opacity: 0;
+  translate: 0 130%;
+  transition:
+    translate var(--duracao-cena) var(--curva-cena),
+    opacity var(--duracao-desvanecer) var(--curva-cena);
+  transition-delay: calc(var(--i) * var(--passo-letras));
+}
+
+/* Acto 1: "Comunicar" sobe letra a letra e o destino vem logo a seguir */
+.sobre--mercado .comunicar--mercado .comunicar__verbo .letra {
+  opacity: 1;
+  translate: none;
+}
+
+.sobre--mercado .comunicar--mercado .comunicar__destino .letra,
+.sobre--pessoas .comunicar--pessoas .comunicar__destino .letra {
+  opacity: 1;
+  translate: none;
+  transition-delay: calc(var(--atraso-entrada) + var(--i) * var(--passo-letras));
+}
+
+/* Acto 2: "para o Mercado" sai por cima, enquanto "para Pessoas" entra por baixo */
+.sobre--pessoas .comunicar--mercado .comunicar__destino .letra {
+  opacity: 0;
+  translate: 0 -130%;
+  transition-delay: calc(var(--i) * var(--passo-letras));
+}
+
+/* ---------- Acto 3: Olá, sou Elton… ---------- */
+.sobre--cena:not(.sobre--ola) .sobre__apresentacao {
+  pointer-events: none; /* escondida, não recebe cliques */
+}
+
+.sobre--cena .sobre__ola {
+  font-size: var(--tamanho-ola-cena);
+}
+
+/* Cada palavra do título sobe de dentro de uma máscara que a corta em baixo
+   (com folga em cima e em baixo para o acento de "Olá" e para a vírgula) */
+.sobre--cena .mascara {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: top;
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+}
+
+.sobre--cena .sobre__ola .palavra {
+  display: inline-block;
+  translate: 0 120%;
+  transition: translate var(--duracao-cena) var(--curva-cena) calc(var(--i) * var(--passo-letras));
+}
+
+.sobre--ola .sobre__ola .palavra {
+  translate: none;
+  transition-delay: calc(var(--atraso-entrada) + var(--i) * var(--passo-palavras));
+}
+
+/* O texto aparece apagado e cada palavra acende-se quando o deslizar lá chega: a frente da onda
+   tem --palavras-a-acender palavras a meio caminho */
+.sobre--cena .sobre__texto {
+  opacity: 0;
+  translate: 0 1.5rem;
+  transition:
+    opacity var(--duracao-desvanecer) var(--curva-cena),
+    translate var(--duracao-cena) var(--curva-cena);
+}
+
+.sobre--ola .sobre__texto {
+  opacity: 1;
+  translate: none;
+  transition-delay: calc(2 * var(--atraso-entrada));
+}
+
+.sobre--cena .sobre__texto .palavra {
+  opacity: calc(var(--opacidade-apagada) + (1 - var(--opacidade-apagada)) * clamp(0, (var(--progresso-texto, 0) * (var(--partes) + var(--palavras-a-acender)) - var(--i)) / var(--palavras-a-acender), 1));
+}
+
+/* ---------- Acto 4: os botões ----------
+   Aparecem também com o foco do teclado, mesmo antes do fim (sobre.js leva a página ao fim da cena) */
+.sobre--cena .sobre__botoes {
+  opacity: 0;
+  translate: 0 1.5rem;
+  pointer-events: none;
+  transition:
+    opacity var(--duracao-desvanecer) var(--curva-cena),
+    translate var(--duracao-cena) var(--curva-cena);
+}
+
+.sobre--fim .sobre__botoes,
+.sobre--cena .sobre__botoes:focus-within {
+  opacity: 1;
+  translate: none;
+  pointer-events: auto;
+}
+
+/* Alto contraste do Windows: as palavras do fundo ficariam cheias, por cima de tudo */
+@media (forced-colors: active) {
+  .sobre__fundo {
+    display: none !important;
   }
 }
