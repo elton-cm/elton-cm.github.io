@@ -31,6 +31,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: var(--altura-cabecalho); /* as âncoras do menu não ficam por baixo do cabeçalho */
+  -webkit-tap-highlight-color: transparent; /* sem o rectângulo azul que o telemóvel pinta ao tocar numa ligação ou botão */
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -444,11 +445,11 @@ a:not(.contacto__email, .contacto__rede, .botao, .menu__link, .experiencia__liga
 }
 
 /* ---------- Painéis das experiências ----------
-   Na secção Experiência (e em "Outras experiências", nas páginas dos trabalhos): a imagem, com o
-   canto de baixo à esquerda redondo (como nas páginas dos trabalhos, e no site da Mozilla), o nome
-   com a seta. A ligação está no nome, para os leitores de ecrã
-   lerem só o nome, mas estende-se por cima do painel inteiro: clica-se em qualquer parte. Ao passar
-   o rato, o nome sublinha-se como o menu do cabeçalho, a seta avança e a imagem aproxima-se */
+   Na secção Experiência (e em "Outras experiências", nas páginas dos trabalhos): a imagem, de cantos
+   rectos, com o nome e a seta por cima do fundo dela, centrados, num véu escuro. A imagem e o nome
+   ficam na mesma célula da grelha. A ligação está no nome, para os leitores de ecrã lerem só o nome,
+   mas estende-se por cima do painel inteiro: clica-se em qualquer parte. Ao passar o rato, a seta
+   avança e a imagem aproxima-se (o nome não se sublinha) */
 .experiencia {
   position: relative;
   display: grid;
@@ -456,9 +457,9 @@ a:not(.contacto__email, .contacto__rede, .botao, .menu__link, .experiencia__liga
 }
 
 .experiencia__imagem {
+  grid-area: 1 / 1;
   overflow: hidden;
   aspect-ratio: 3 / 2;
-  border-bottom-left-radius: var(--raio-imagem);
   background: var(--cor-espera-imagem);
 }
 
@@ -469,11 +470,12 @@ a:not(.contacto__email, .contacto__rede, .botao, .menu__link, .experiencia__liga
   transition: scale var(--duracao-imagem-experiencia) var(--curva-cena);
 }
 
-/* Promotor de Vendas: o logótipo do cliente na caixa clara, como na página */
+/* Promotor de Vendas: o logótipo do cliente na caixa clara, como na página; mais acima do que ao
+   centro, para o véu do nome não o escurecer */
 .experiencia__imagem--logotipo {
   display: grid;
   place-items: center;
-  padding: 12% 22%;
+  padding: 5% 22% 21%;
   background: var(--cor-fundo-logo);
 }
 
@@ -482,12 +484,21 @@ a:not(.contacto__email, .contacto__rede, .botao, .menu__link, .experiencia__liga
   object-fit: contain;
 }
 
+/* O véu sobe acima do nome (3em) para escurecer aos poucos; dos lados, pouca folga, para os nomes
+   caberem numa linha como antes. z-index: por cima da imagem também quando ela se aproxima (com
+   scale, a imagem passaria à frente) */
 .experiencia__nome {
-  margin-top: 1.25rem;
+  grid-area: 1 / 1;
+  align-self: end;
+  z-index: 1;
+  padding: 3em 0.5em 0.9em;
+  background: var(--veu-nome-experiencia);
+  color: var(--cor-nome-experiencia);
   font-family: var(--fonte-titulo);
   font-weight: var(--peso-semi);
   font-size: var(--tamanho-nome-experiencia);
   line-height: 1.15;
+  text-align: center;
   text-wrap: balance;
 }
 
@@ -507,12 +518,6 @@ a:not(.contacto__email, .contacto__rede, .botao, .menu__link, .experiencia__liga
   outline-offset: 0.5rem;
 }
 
-/* O sublinhado do menu: da esquerda para a direita, 0,25em abaixo da linha de base */
-.experiencia__sublinhado {
-  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
-  transition: background-size var(--duracao-cabecalho) var(--curva-cabecalho);
-}
-
 .experiencia__seta {
   width: 0.75em;
   height: 0.75em;
@@ -524,11 +529,6 @@ a:not(.contacto__email, .contacto__rede, .botao, .menu__link, .experiencia__liga
   stroke-linecap: round;
   stroke-linejoin: round;
   transition: translate var(--transicao-icone);
-}
-
-.experiencia:hover .experiencia__sublinhado,
-.experiencia__ligacao:focus-visible .experiencia__sublinhado {
-  background-size: 100% 1px;
 }
 
 .experiencia:hover .experiencia__seta,
@@ -645,15 +645,27 @@ a:not(.contacto__email, .contacto__rede, .botao, .menu__link, .experiencia__liga
   gap: var(--espaco-menu);
 }
 
+/* Abaixo de 576px, as três redes não cabem com o menu centrado (estão também no Contacto): fica só o
+   LinkedIn, por cima do canto direito, e só no estado do topo (ver mais abaixo). Sai quando o logótipo
+   entra, antes de o menu chegar ao seu lugar; por isso não conta na posição do menu (cabecalho.js). */
 .redes {
-  display: none; /* abaixo de 576px não cabem com o menu centrado; estão também no Contacto */
+  position: absolute;
+  top: 50%;
+  right: 0;
+  translate: 0 -50%;
+  display: flex;
   align-items: center;
-  gap: var(--espaco-redes);
-  margin-left: auto;
+  opacity: 0;
+  visibility: hidden; /* fora da ordem do teclado enquanto está escondido (depois de esbater) */
+  transition: opacity var(--transicao-botao), visibility 0s linear var(--atraso-logo);
 }
 
 .redes__link {
   display: block;
+}
+
+.redes__link:not(.redes__link--linkedin) {
+  display: none;
 }
 
 /* Ícone dourado: o degradê do logótipo recortado com a forma do ícone (o desenho branco do ícone
@@ -795,13 +807,25 @@ a:not(.contacto__email, .contacto__rede, .botao, .menu__link, .experiencia__liga
   }
 }
 
+/* A partir de 576px: as três redes, na linha do cabeçalho, à direita, sempre à vista */
 @media (min-width: 36rem) {
   .redes {
-    display: flex;
+    position: static;
+    translate: none;
+    gap: var(--espaco-redes);
+    margin-left: auto;
+    opacity: 1;
+    visibility: visible;
+    transition: none;
+  }
+
+  .redes__link:not(.redes__link--linkedin) {
+    display: block;
   }
 }
 
-/* Estado do topo (só com JavaScript): logótipo escondido por baixo, menu à esquerda */
+/* Estado do topo (só com JavaScript): logótipo escondido por baixo, menu à esquerda e, nos
+   telemóveis, o LinkedIn à direita */
 .js .cabecalho:not(.cabecalho--com-logo) .cabecalho__logo {
   visibility: hidden; /* fora da ordem do teclado enquanto está escondido (depois de descer) */
   transition: opacity var(--transicao-botao), visibility 0s linear var(--duracao-cabecalho);
@@ -814,6 +838,13 @@ a:not(.contacto__email, .contacto__rede, .botao, .menu__link, .experiencia__liga
 
 .js .cabecalho:not(.cabecalho--com-logo) .menu {
   translate: var(--acerto-menu) 0; /* o C de "Conheça" alinhado com o M de MARKETING (ver tokens.css) */
+}
+
+/* Ao voltar ao topo, o LinkedIn espera 0,15s, como o logótipo, para o menu lhe abrir espaço */
+.js .cabecalho:not(.cabecalho--com-logo) .redes {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--transicao-botao) var(--atraso-logo), visibility 0s;
 }
 
 /* Sem JavaScript, e nas páginas dos trabalhos (.cabecalho--interior: sem hero, o cabeçalho não muda):
@@ -1258,7 +1289,7 @@ html:not(.js) .redes,
          .sobre--pessoas  2. "para o Mercado" roda para "para Pessoas"
          .sobre--ola      3. a frase sai; "Olá, sou Elton…" sobe palavra a palavra e o texto
                              acende-se, palavra a palavra, à medida que se desliza
-         .sobre--fim      4. os botões
+         .sobre--fim      4. os botões (no telemóvel e no tablet, sempre à vista: ver o fim desta secção)
      - o progresso, de 0 a 1: --progresso (a cena toda) e --progresso-texto (o texto a acender-se).
    As mudanças de acto são transições com tempo próprio; só o texto que se acende e as palavras do
    fundo seguem o deslizar. A frase "Comunicar…" e a apresentação ficam na mesma célula da grelha,
@@ -1470,6 +1501,45 @@ html:not(.js) .redes,
   opacity: 1;
   translate: none;
   pointer-events: auto;
+}
+
+/* ---------- No telemóvel e no tablet (< 1024px): os botões sempre à vista ----------
+   Ficam desde o início no sítio onde acabam no acto 4 (o título, o texto e os botões centrados na
+   cena), e tudo o resto troca-se por cima deles, no lugar do título e do texto: "Comunicar para…"
+   e depois "Olá, sou Elton…". A apresentação abre-se na grelha da cena (display: contents), em
+   linhas: espaço, título, texto, botões, espaço. A frase "Comunicar…" ocupa as linhas do título e
+   do texto (se fosse mais alta, elas cresciam, e os botões desciam). sobre.js vê se tudo cabe. */
+@media (width < 64rem) {
+  .sobre--cena .palco--sobre {
+    grid-template-rows: minmax(0, 1fr) auto auto auto minmax(0, 1fr);
+    /* a coluna não alarga com o título: num ecrã estreito, "Elton C. Muthombene." (que não se
+       parte) sai igual dos dois lados, como fora da grelha, e não só para a direita */
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sobre--cena .sobre__apresentacao {
+    display: contents;
+  }
+
+  /* (todos na mesma coluna: sem ela, o título e o texto iam para uma coluna nova ao lado da frase) */
+  .sobre--cena .sobre__comunicar {
+    grid-area: 2 / 1 / 4;
+  }
+
+  .sobre--cena .sobre__ola {
+    grid-area: 2 / 1;
+  }
+
+  .sobre--cena .sobre__texto {
+    grid-area: 3 / 1;
+  }
+
+  .sobre--cena .sobre__botoes {
+    grid-area: 4 / 1;
+    opacity: 1;
+    translate: none;
+    pointer-events: auto;
+  }
 }
 
 /* ============== 6. Hero — a arte do fundo anda com o deslizar ==============

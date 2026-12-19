@@ -29,12 +29,15 @@ if (cabecalho && 'IntersectionObserver' in window) {
 
   // Distância à margem esquerda que centra o menu no cabeçalho. O menu fica sempre pelo menos a um
   // espaço (--espaco-logo-menu) do logótipo e das redes. Nos telemóveis, onde centrado tocaria no
-  // logótipo, encosta à direita: acaba na margem do conteúdo (ou junto às redes).
+  // logótipo, encosta à direita: acaba na margem do conteúdo (ou junto às redes). Aí, das redes só
+  // fica o LinkedIn, por cima do cabeçalho (fora da linha) e só no topo: sai quando o menu desliza,
+  // por isso não conta.
   const centrarMenu = () => {
     const largura = palco.clientWidth;
     const espaco = parseFloat(getComputedStyle(palco).columnGap) || 0;
     const minimo = logo.offsetWidth + espaco;
-    const maximo = largura - menu.offsetWidth - (redes.offsetWidth ? redes.offsetWidth + espaco : 0);
+    const redesNaLinha = redes.offsetWidth && getComputedStyle(redes).position !== 'absolute';
+    const maximo = largura - menu.offsetWidth - (redesNaLinha ? redes.offsetWidth + espaco : 0);
     const centrado = (largura - menu.offsetWidth) / 2;
     const centro = Math.max(minimo, centrado < minimo ? maximo : Math.min(centrado, maximo));
     cabecalho.style.setProperty('--centro-menu', `${centro.toFixed(1)}px`);

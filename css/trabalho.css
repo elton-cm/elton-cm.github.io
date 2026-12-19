@@ -360,11 +360,17 @@
   background: var(--cor-fundo-contacto);
 }
 
+/* Como o Contacto na página inicial: é a última secção, ocupa o que sobra do ecrã entre o cabeçalho e
+   o rodapé, com o conteúdo centrado na vertical (e um espaço mínimo em cima e em baixo). Assim, no
+   fim da página vê-se o cabeçalho, as outras experiências inteiras e o rodapé. */
 .palco--outras {
   display: grid;
+  align-content: center;
   justify-items: center;
   row-gap: var(--espaco-titulo);
-  padding-block: var(--espaco-seccao);
+  min-height: calc(100vh - var(--altura-cabecalho) - var(--altura-rodape));
+  min-height: calc(100lvh - var(--altura-cabecalho) - var(--altura-rodape));
+  padding-block: var(--espaco-contacto);
   text-align: center;
 }
 
@@ -375,12 +381,11 @@
   line-height: 1;
 }
 
-/* Os painéis da secção Experiência (estilo.css), com o texto à esquerda, como lá. O título e os
-   painéis já têm os seus espaços (--espaco-titulo) */
+/* Os painéis da secção Experiência (estilo.css), com o nome centrado com a imagem, como lá. O
+   título e os painéis já têm os seus espaços (--espaco-titulo) */
 .outras .experiencias {
   justify-self: stretch;
   margin-top: 0;
-  text-align: left;
 }
 
 /* ============== 4. Computador (>= 1024px) ============== */

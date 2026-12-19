@@ -7,7 +7,8 @@
  *   2. Pessoas — "para o Mercado" roda como um tambor para "para Pessoas";
  *   3. Olá     — a frase sai, "Olá, sou Elton C. Muthombene." sobe palavra a palavra e o texto
  *                acende-se, palavra a palavra, ao ritmo do deslizar;
- *   4. Fim     — aparecem os botões "Ver CV" e "Entrar em contacto".
+ *   4. Fim     — aparecem os botões "Ver CV" e "Entrar em contacto" (no telemóvel e no tablet estão
+ *                sempre à vista, desde o acto 1, e o resto troca-se por cima deles).
  *
  * Este ficheiro só:
  *   - põe .sobre--cena (sem ela, a secção fica estática, com tudo à vista);
@@ -122,9 +123,18 @@ if (seccao) {
     percurso = Math.max(1, seccao.offsetHeight - alturaCena);
   };
 
-  // O acto 3 (título, texto e botões) e a frase "Comunicar…" cabem na cena?
+  // No telemóvel e no tablet, os botões estão sempre à vista: a apresentação abre-se na grelha da
+  // cena (display: contents), com os botões por baixo do resto (ver estilo.css, secção 5)
+  const botoesSempreAVista = () => getComputedStyle(apresentacao).display === 'contents';
+
+  // O acto 3 (título, texto e botões) e a frase "Comunicar…" cabem na cena? Com os botões sempre à
+  // vista, a grelha da cena já tem tudo: cabe se os botões não passam do fundo da cena.
   const cabe = () => {
     const estilo = getComputedStyle(palco);
+    if (botoesSempreAVista()) {
+      const fundo = palco.getBoundingClientRect().bottom - parseFloat(estilo.paddingBottom);
+      return botoes.getBoundingClientRect().bottom <= fundo + 1;
+    }
     const disponivel = palco.clientHeight - parseFloat(estilo.paddingTop) - parseFloat(estilo.paddingBottom);
     return apresentacao.offsetHeight <= disponivel && comunicar.offsetHeight <= disponivel;
   };
@@ -179,9 +189,9 @@ if (seccao) {
   };
 
   // Com o teclado, os botões podem receber o foco antes do acto 4: a página salta para o fim da cena,
-  // para se verem o título e o texto por cima deles
+  // para se verem o título e o texto por cima deles (não quando os botões já estão sempre à vista)
   botoes.addEventListener('focusin', () => {
-    if (!activa || passo === 4) return;
+    if (!activa || passo === 4 || botoesSempreAVista()) return;
     const fimDaCena = window.scrollY + seccao.getBoundingClientRect().top - alturaCabecalho + percurso;
     window.scrollTo({ top: fimDaCena, behavior: 'instant' });
   });

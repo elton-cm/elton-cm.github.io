@@ -53,6 +53,10 @@
   --cor-espera-imagem: color-mix(in srgb, var(--cor-fundo-cabecalho) 9%, transparent); /* fundo das fotografias enquanto carregam */
   --cor-traco-mao: var(--cor-fundo-cabecalho);               /* desenhos à mão no fundo claro (setas, linhas) */
   --cor-fundo-logo: color-mix(in srgb, var(--cor-fundo-contacto) 45%, var(--cor-fundo-hero)); /* caixa do logótipo de um cliente */
+  /* Painéis das experiências: o nome, branco, por cima do fundo da imagem, num véu que escurece para
+     baixo (o verde-petróleo do cabeçalho, mais escuro), para se ler em qualquer fotografia */
+  --cor-nome-experiencia: var(--cor-texto-menu);
+  --veu-nome-experiencia: linear-gradient(rgb(0 40 48 / 0), rgb(0 40 48 / 0.45) 45%, rgb(0 40 48 / 0.88));
 
   /* ───────────── Tipos de letra ─────────────
      Os do site da Mozilla Foundation (Google Fonts, licença SIL OFL), em vez das oito fontes do Canva:
@@ -127,7 +131,7 @@
   --espaco-titulo: 2rem;              /* 32px do título da secção ao conteúdo */
   --espaco-grelha: 1rem;              /* 16px entre botões e caixas lado a lado */
 
-  /* Cabeçalho: uma só linha (logótipo, menu e, a partir de 576px, as redes) */
+  /* Cabeçalho: uma só linha (logótipo, menu e as redes: a partir de 576px as três, abaixo só o LinkedIn, no topo) */
   --altura-cabecalho: 3.5rem;         /* 56px */
   --largura-logo: 2.5rem;             /* 40 × 25px (mesma proporção do design, 73 × 45) */
   --espaco-logo-menu: 1rem;           /* distância mínima do menu ao logótipo e às redes */
