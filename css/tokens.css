@@ -14,28 +14,51 @@
   /* ───────────── Cores (ordenadas por frequência de uso no PDF) ───────────── */
   --cor-texto-principal: #000000;   /* quase todos os textos */
   --cor-fundo-cabecalho: #004958;   /* barra do cabeçalho: o verde-petróleo do fato do Elton (tom do meio do blazer na foto-perfil.webp) */
-  --cor-botao-escuro: #000000;      /* botões dos trabalhos (pílulas pretas) */
-  --cor-texto-claro: #FFFFFF;       /* menu e texto dos botões pretos */
-  --cor-fundo-pagina: #FFFFFF;      /* fundo da página; faixa branca no fim dos Trabalhos */
+  --cor-texto-menu: var(--cor-fundo-hero); /* menu do cabeçalho: o mesmo branco do fundo do hero */
+  --cor-fundo-pagina: #FFFFFF;      /* fundo da página */
+  /* Trabalhos, por agora simples: só o verde-petróleo do cabeçalho, com os textos no branco do menu */
+  --cor-fundo-trabalhos: var(--cor-fundo-cabecalho);
+  --cor-texto-trabalhos: var(--cor-texto-menu);
   --cor-fundo-sobre: var(--cor-fundo-contacto); /* secção Sobre: o mesmo fundo do Contacto */
   /* Botões "Ver CV" e "Entrar em contacto" (iguais): o próprio fundo do Sobre, com um contorno fino */
   --cor-botao-sobre: transparent;                           /* deixa ver o fundo da secção... */
   --cor-contorno-botao: rgb(0 0 0 / 0.28);                  /* ...com um contorno fino... */
   --cor-contorno-botao-rato: rgb(0 0 0 / 0.6);              /* ...que escurece ao passar o rato */
   --cor-texto-botao-sobre: var(--cor-texto-principal);
+  /* Os mesmos botões nos Trabalhos, sobre o verde: o contorno em branco, com as mesmas opacidades */
+  --cor-contorno-botao-claro: rgb(255 255 255 / 0.28);
+  --cor-contorno-botao-claro-rato: rgb(255 255 255 / 0.6);
   --cor-fundo-hero: #FBFCFD;        /* fundo do hero: o branco da t-shirt do Elton (tom do meio da t-shirt na foto-perfil.webp) */
   --cor-fundo-contacto: #D9D9D9;    /* fundo da secção Contacto + rodapé */
   --cor-linha-rodape: rgb(0 0 0 / 0.12); /* linha fina entre o Contacto e o rodapé */
   --cor-foco-escuro: #000000;       /* contorno de foco (teclado) em fundos claros */
-  --cor-foco-claro: #FFFFFF;        /* contorno de foco (teclado) no cabeçalho verde-petróleo */
-  /* Conheça o Elton, na cena: palavras gigantes do fundo (só o contorno) */
-  --cor-palavra-fundo: rgb(0 0 0 / 0.13);
+  --cor-foco-claro: #FFFFFF;        /* contorno de foco (teclado) no verde-petróleo (cabeçalho e Trabalhos) */
+  /* Palavras gigantes do fundo, só o contorno (MARKETING e RELAÇÕES PÚBLICAS no hero, MERCADO e
+     PESSOAS no Sobre): o verde-petróleo do cabeçalho, transparente. É o fio que liga as três partes */
+  --cor-palavra-fundo: color-mix(in srgb, var(--cor-fundo-cabecalho) 35%, transparent);
+  /* O mesmo contorno no fundo verde-petróleo (EXPERIÊNCIA): o inverso, o claro do texto da secção, com
+     a mesma transparência */
+  --cor-palavra-fundo-clara: color-mix(in srgb, var(--cor-texto-trabalhos) 35%, transparent);
+  /* Barra de deslocamento da página (só a bolinha, sem trilho: js/barra-deslocamento.js): verde, como
+     o cabeçalho, e escurece ao passar o rato; sobre fundos escuros (os Trabalhos), é clara e escurece
+     um pouco */
+  --cor-barra-deslocamento: var(--cor-fundo-cabecalho);
+  --cor-barra-deslocamento-rato: color-mix(in srgb, var(--cor-fundo-cabecalho), #000000 30%);
+  --cor-barra-deslocamento-clara: var(--cor-texto-menu);
+  --cor-barra-deslocamento-clara-rato: color-mix(in srgb, var(--cor-texto-menu), var(--cor-fundo-cabecalho) 25%);
+  /* Páginas dos trabalhos (trabalho/…) */
+  --cor-titulo-pagina: var(--cor-texto-trabalhos);          /* contorno do título, no verde-petróleo */
+  --cor-migalhas: color-mix(in srgb, var(--cor-texto-trabalhos) 72%, transparent); /* "Experiência / …" */
+  --cor-texto-secundario: rgb(0 0 0 / 0.62);                 /* legendas e datas */
+  --cor-espera-imagem: color-mix(in srgb, var(--cor-fundo-cabecalho) 9%, transparent); /* fundo das fotografias enquanto carregam */
+  --cor-traco-mao: var(--cor-fundo-cabecalho);               /* desenhos à mão no fundo claro (setas, linhas) */
+  --cor-fundo-logo: color-mix(in srgb, var(--cor-fundo-contacto) 45%, var(--cor-fundo-hero)); /* caixa do logótipo de um cliente */
 
   /* ───────────── Tipos de letra ─────────────
      Os do site da Mozilla Foundation (Google Fonts, licença SIL OFL), em vez das oito fontes do Canva:
      duas famílias desenhadas para trabalhar juntas, sóbrias e muito legíveis. */
-  --fonte-titulo: "Mozilla Headline", "Helvetica Neue", Arial, sans-serif; /* MARKETING, RELAÇÕES PÚBLICAS, Olá…, TRABALHOS, Competências, Ferramentas, Tem uma oportunidade? */
-  --fonte-texto: "Mozilla Text", "Helvetica Neue", Arial, sans-serif;      /* menu, textos, botões, pílulas, e-mail e rodapé */
+  --fonte-titulo: "Mozilla Headline", "Helvetica Neue", Arial, sans-serif; /* MARKETING, RELAÇÕES PÚBLICAS, Olá…, EXPERIÊNCIA, Competências, Ferramentas, Tem uma oportunidade? */
+  --fonte-texto: "Mozilla Text", "Helvetica Neue", Arial, sans-serif;      /* menu, textos, botões, e-mail e rodapé */
 
   --peso-normal: 400;
   --peso-medio: 500;
@@ -46,7 +69,7 @@
   --entrelinha-subtitulo-hero: 1.368;      /* 31px / 22,67px */
   --entrelinha-paragrafo-sobre: 1.398;     /* 41px / 29,33px */
   --entrelinha-paragrafo-contacto: 1.388;  /* 37px / 26,67px */
-  --entrelinha-caixa: 1.4;                 /* 28px / 20px */
+  --entrelinha-texto-trabalhos: 1.4;       /* 28px / 20px: textos de Competências e Ferramentas */
 
   /* ───────────── Efeitos e transições ───────────── */
   /* Dourado do logótipo ECM: cor média de cada sexto da altura do logo-ecm.webp, de cima para baixo.
@@ -88,6 +111,11 @@
   --palavras-a-acender: 4;          /* quantas palavras se acendem ao mesmo tempo (a frente da onda) */
   --desfoque-saida: 8px;            /* a frase "Comunicar…" desfoca-se ao sair */
   --deriva-palavra-fundo: 40vw;     /* quanto as palavras do fundo andam de lado ao longo da cena */
+  --deriva-palavra-hero: 15vw;      /* e as do hero, enquanto o hero sai do ecrã (MARKETING para a esquerda, como MERCADO; RELAÇÕES PÚBLICAS para a direita, como PESSOAS) */
+
+  /* Páginas dos trabalhos: a linha com o laço, desenhada à mão (da Mozilla), traça-se uma vez ao abrir */
+  --duracao-traco: 1.4s;
+  --atraso-traco: 250ms;
 
   /* ───────────── Telemóvel e tablet (< 1024px) ───────────── */
   --rem: 1rem;
@@ -107,17 +135,21 @@
   --altura-icone-rede: 1.5rem;        /* 24px */
   --espaco-redes: 0.75rem;
 
-  /* Rodapé: o logótipo tem o tamanho do do cabeçalho; abaixo de 480px, o © e a localização ficam em duas linhas */
-  --altura-rodape: 4rem;              /* 64px */
+  /* Rodapé: só o © e a localização; abaixo de 640px, um por baixo do outro e centrados, como no
+     portfólio do Filipe (com a mesma altura e o mesmo espaço entre as linhas) */
+  --altura-rodape: 6.75rem;           /* 108px */
+  --espaco-linhas-rodape: 0.25rem;    /* 4px */
 
   /* Contacto: ocupa o que sobra do ecrã entre o cabeçalho e o rodapé, com o conteúdo centrado */
   --espaco-contacto: 3rem;            /* 48px: espaço mínimo em cima e em baixo */
   --tamanho-icone-contacto: 2.5rem;   /* 40px: ícones das redes */
   --espaco-icones-contacto: 1.5rem;   /* 24px entre eles */
 
-  --tamanho-titulo-trabalhos: calc(2.75 * var(--rem));     /* 44px */
+  --tamanho-titulo-trabalhos: min(2.75 * var(--rem), 13.5cqw); /* 44px; menos abaixo de 326px, para EXPERIÊNCIA caber */
+  /* COMPETÊNCIAS e FERRAMENTAS: o tamanho de EXPERIÊNCIA, mas COMPETÊNCIAS (7,62 vezes o tamanho da
+     letra, a mais larga) tem de caber na largura do conteúdo: menos abaixo de 380px */
+  --tamanho-titulo-bloco: min(var(--tamanho-titulo-trabalhos), (100cqw - 2 * var(--margem-lateral)) / 7.75);
   --tamanho-titulo-contacto: calc(2.125 * var(--rem));     /* 34px */
-  --tamanho-titulo-hero: min(2rem, 8.25cqw);               /* 32px; menos abaixo de 388px (26,4px a 320px), para RELAÇÕES PÚBLICAS caber numa linha */
   --tamanho-ola: calc(1.625 * var(--rem));                 /* 26px */
   --tamanho-subtitulo-trabalhos: calc(1.875 * var(--rem)); /* 30px */
   --tamanho-botao-sobre: 0.9375rem;                        /* 15px, como no portfólio do Filipe */
@@ -125,14 +157,41 @@
   --tamanho-email: calc(1.125 * var(--rem));               /* 18px */
   --tamanho-paragrafo-contacto: calc(1.0625 * var(--rem)); /* 17px */
   --tamanho-menu: min(0.9375rem, 3.75vw);                  /* 15px; menos abaixo de 400px (13,5px a 360px), para "Conheça o Elton" caber */
-  --tamanho-botao-trabalho: calc(1.125 * var(--rem));      /* 18px */
-  --tamanho-subtitulo-hero: calc(1 * var(--rem));          /* 16px */
-  --tamanho-texto-caixa: calc(1 * var(--rem));             /* 16px */
+  --tamanho-subtitulo-hero: min(1 * var(--rem), 4.4cqw);   /* 16px; menos abaixo de 364px (15px a 340px), para "relacionamentos e" caber em meia largura */
+  --tamanho-texto-trabalhos: calc(1 * var(--rem));         /* 16px: Competências e Ferramentas */
   --tamanho-rodape: calc(0.875 * var(--rem));              /* 14px */
 
   /* ───────────── Larguras, alturas e raios (valores do design × --rem) ───────────── */
-  --faixa-branca-trabalhos: calc(1.4 * var(--rem));  /* 22,4px no fim da secção Trabalhos */
-  --largura-pilula: 16rem;                           /* 256 × 66px: as pílulas "Comunicar para …" do design (só para o espaço no fundo do hero) */
+  /* Barra de deslocamento: um pouco mais estreita do que a do navegador (15px no Chrome), afastada
+     das bordas; em rem fixo, não no fluido: não deve encolher com a janela */
+  --largura-barra-deslocamento: 0.75rem;             /* 12px */
+  --folga-barra-deslocamento: 0.125rem;              /* 2px de cada lado */
+  --comprimento-minimo-barra-deslocamento: 2.5rem;   /* 40px: a barra nunca fica mais curta */
+
+  /* Hero: MARKETING, RELAÇÕES e PÚBLICAS em contorno, uma palavra por linha: os títulos à vista, cada
+     um por cima do seu texto, em duas colunas lado a lado (como no portfólio do Filipe) */
+  --espaco-colunas-hero: 1.5rem;                     /* 24px entre as duas colunas, como no portfólio do Filipe */
+  /* MARKETING (5,76 vezes o tamanho, a palavra mais larga) cabe em meia largura do conteúdo */
+  --tamanho-palavra-hero: calc((min(100cqw - 2 * var(--margem-lateral), var(--largura-conteudo)) - var(--espaco-colunas-hero)) / 2 / 5.8); /* 28px a 390px, 56px no tablet */
+  --entrelinha-palavra-hero: 0.8;                    /* só maiúsculas: a linha mais justa do que a letra */
+  --espaco-palavras-hero: 0.375rem;                  /* entre RELAÇÕES e PÚBLICAS */
+  /* O M tem 0,0625em de margem própria à esquerda (o E de "Estratégia" tem 0,0938em, e o contorno
+     sai meio traço para fora): MARKETING recua essa diferença, para a perna do M ficar alinhada com
+     o E do texto por baixo */
+  --acerto-marketing: calc(var(--tamanho-subtitulo-hero) * 0.0938 + var(--traco-palavra-fundo) / 2 - 0.0625em);
+  /* O mesmo à direita: o S tem 0,0272em de margem própria; RELAÇÕES e PÚBLICAS avançam essa margem
+     (menos meio traço), para o S acabar na margem do conteúdo, onde acabam o texto por baixo e os
+     ícones das redes do cabeçalho (o quadrado do LinkedIn enche a caixa até essa margem) */
+  --acerto-relacoes: calc(var(--traco-palavra-fundo) / 2 - 0.0272em);
+  /* COMPETÊNCIAS e FERRAMENTAS fazem o mesmo, sobre o C do texto por baixo ("Comunicação", "Canva":
+     0,0469em de margem própria): o C de COMPETÊNCIAS tem 0,0313em, o F de FERRAMENTAS 0,0156em. À
+     direita, FERRAMENTAS acaba no S, como RELAÇÕES e PÚBLICAS (--acerto-relacoes) */
+  --acerto-competencias: calc(var(--tamanho-texto-trabalhos) * 0.0469 + var(--traco-palavra-fundo) / 2 - 0.0313em);
+  --acerto-ferramentas: calc(var(--tamanho-texto-trabalhos) * 0.0469 + var(--traco-palavra-fundo) / 2 - 0.0156em);
+  /* E no cabeçalho, no topo da página: o C de "Conheça o Elton" tem 0,0469em de margem própria, menos
+     do que o E de "Estratégia" (0,0938em); o menu avança a diferença, para o C ficar alinhado com o E
+     e o M de MARKETING */
+  --acerto-menu: calc(var(--tamanho-subtitulo-hero) * 0.0938 - var(--tamanho-menu) * 0.0469);
 
   /* Conheça o Elton: "Comunicar para o Mercado / para Pessoas" */
   --tamanho-comunicar: calc(1.5 * var(--rem));       /* 24px, sem a cena */
@@ -146,12 +205,43 @@
 
   --raio-logo: calc(1.4 * var(--rem));               /* 22,4px — recorte do logótipo */
   --raio-pilula: 999px;                              /* pílula completa: botões do Sobre e dos Trabalhos */
-  --raio-caixa: calc(1.75 * var(--rem));             /* 28px — caixas de Competências e Ferramentas */
   --raio-gmail: calc(1.1688 * var(--rem));           /* 18,7px */
+
+  /* ───────────── Páginas dos trabalhos (trabalho/…) ─────────────
+     Título no contorno das palavras do hero, em duas linhas ("Fotógrafo &" / "Videomaker"). A linha
+     mais comprida das três páginas, "COMUNICAÇÃO", tem 7,21 vezes o tamanho da letra (com o traço e
+     uma folga, 7,35): o título cabe sempre na largura do conteúdo (48px a 390px), até 8 × --rem no
+     computador (128px a 1366px) */
+  --tamanho-titulo-pagina: min(8 * var(--rem), min(100cqw - 2 * var(--margem-lateral), var(--largura-conteudo)) / 7.35);
+  --traco-titulo-pagina: 1px;
+  --entrelinha-titulo-pagina: 0.92;
+  --tamanho-entrada: 1.125rem;          /* 18px: a frase por baixo do título */
+  --entrelinha-entrada: 1.45;
+  --tamanho-migalhas: 0.875rem;         /* 14px */
+  --largura-raios: 5rem;                /* 80 × 45px, como no site da Mozilla */
+  --altura-linha-laco: 2.8125rem;       /* 45px, como no site da Mozilla */
+  --espaco-topo-pagina: 1.5rem;         /* do cabeçalho às migalhas */
+  --espaco-titulo-pagina: 4.5rem;       /* das migalhas ao título (os raios ficam por cima dele) */
+  --espaco-projectos: 5rem;             /* entre dois projectos */
+  --tamanho-titulo-passo: 1.375rem;     /* 22px: O desafio, A minha contribuição, O que aprendi */
+  --tamanho-legenda: 0.9375rem;         /* 15px */
+  --tamanho-etiqueta: 0.875rem;         /* 14px */
+  --raio-imagem: 1.5rem;                /* o canto redondo das imagens (só o de baixo, à esquerda, como na Mozilla) */
+  --entalhe: 1.5rem;                    /* o recorte quadrado no canto da caixa do logótipo (Mozilla) */
+
+  /* Painéis das experiências (Experiência na página inicial e "Outras experiências" nas dos trabalhos):
+     a imagem e o nome */
+  --tamanho-nome-experiencia: 1.5rem;   /* 24px */
+  --espaco-experiencias: 2.5rem;        /* 40px entre painéis, um por baixo do outro */
+  --zoom-imagem-experiencia: 1.04;      /* a imagem aproxima-se um pouco ao passar o rato */
+  --duracao-imagem-experiencia: 700ms;
+
+  /* Vídeos das páginas dos trabalhos: o fundo preto do próprio vídeo */
+  --cor-fundo-video: #000000;
 }
 
-/* ───────────── A partir de 480px: o rodapé cabe numa só linha ───────────── */
-@media (min-width: 30rem) {
+/* ───────────── A partir de 640px: o rodapé numa só linha (como no portfólio do Filipe) ───────────── */
+@media (min-width: 40rem) {
   :root {
     --altura-rodape: var(--altura-cabecalho); /* a mesma altura do cabeçalho: 56px, 60px no computador */
   }
@@ -183,21 +273,34 @@
     --tamanho-icone-contacto: calc(3 * var(--rem));      /* 48px (no design 69px) */
     --espaco-icones-contacto: calc(2 * var(--rem));      /* 32px (no design 56px) */
 
-    --tamanho-titulo-trabalhos: calc(4.3333 * var(--rem));     /* 69,33px — TRABALHOS */
+    --tamanho-titulo-trabalhos: calc(4.3333 * var(--rem));     /* 69,33px — EXPERIÊNCIA */
     --tamanho-titulo-contacto: calc(3.6667 * var(--rem));      /* 58,67px — Tem uma oportunidade? */
-    --tamanho-titulo-hero: calc(2.75 * var(--rem));            /* 44px — MARKETING e RELAÇÕES PÚBLICAS, iguais (no design 50,67 e 41,33px: com a mesma fonte, o MARKETING maior parecia mais negrito) */
     --tamanho-ola: calc(2.6667 * var(--rem));                  /* 42,67px — Olá, sou Elton C. Muthombene. */
-    --tamanho-subtitulo-trabalhos: calc(2.6667 * var(--rem));  /* 42,67px — Competências, Ferramentas */
+    --tamanho-subtitulo-trabalhos: calc(2.6667 * var(--rem));  /* 42,67px — títulos dos projectos (páginas dos trabalhos) */
     --tamanho-botao-sobre: max(0.9375rem, 1.125 * var(--rem)); /* 18px — Ver CV, Entrar em contacto; nunca menos dos 15px do Filipe */
     --tamanho-paragrafo-sobre: calc(1.8333 * var(--rem));      /* 29,33px */
     --tamanho-email: calc(1.8333 * var(--rem));                /* 29,33px */
     --tamanho-paragrafo-contacto: calc(1.6667 * var(--rem));   /* 26,67px */
     --tamanho-menu: max(0.9375rem, 1.125 * var(--rem));         /* 18px; 15px a 1024px (25,33px no design, com o cabeçalho de 76px) */
-    --tamanho-botao-trabalho: calc(1.4375 * var(--rem));       /* 23px (25,33px no design: com botões iguais, o texto mais longo não cabia ao lado da seta) */
     --tamanho-subtitulo-hero: calc(1.25 * var(--rem));         /* 20px (22,67px no design: a Mozilla Text é mais larga e os textos tocariam na foto) */
-    --tamanho-texto-caixa: calc(1.25 * var(--rem));            /* 20px */
-    --largura-pilula: max(15rem, 16 * var(--rem));             /* 256px; 240px a 1024px */
+    --tamanho-texto-trabalhos: calc(1.25 * var(--rem));        /* 20px */
     --tamanho-rodape: max(0.875rem, 0.9375 * var(--rem));      /* 15px (13,33px no design); nunca menos de 14px, como no telemóvel */
+
+    /* Hero: MARKETING à esquerda e RELAÇÕES / PÚBLICAS à direita, com o Elton entre os dois.
+       Com este tamanho, o G de MARKETING (que passa por trás do pescoço) fica à vista nos portáteis */
+    --tamanho-palavra-hero: calc(6 * var(--rem));              /* 96px */
+    /* Foto a encostar ao fim da secção (608px de altura a 1366 × 768, como no design).
+       Acompanha a altura do ecrã (88% do hero), mas não passa de 46 × --rem: em ecrãs mais estreitos
+       (1024 × 768) ficaria maior do que os textos e chegaria ao bloco da direita; nem de 47rem (a
+       resolução da foto) */
+    --altura-foto-hero: min(0.88 * (var(--altura-hero) - var(--altura-cabecalho)), 46 * var(--rem), 47rem);
+    /* A foto sai do centro da página para a direita até o Elton ficar à mesma distância dos dois
+       blocos (do G de MARKETING e do texto da direita): nos portáteis, isso dá 2 × --rem (32px).
+       Nos ecrãs em que a foto é larga demais para caber entre os dois (os mais altos), fica a 1 × --rem
+       do texto da direita: com a foto ao centro, essa folga é 7,9 × --rem − 0,128 × a altura da foto
+       (0,128: onde acaba o ombro na foto) */
+    --desvio-foto-hero: min(2 * var(--rem), 6.9 * var(--rem) - 0.128 * var(--altura-foto-hero));
+    --espaco-palavras-hero: calc(1 * var(--rem));              /* 16px: entre as linhas e da palavra ao texto */
 
     /* Conheça o Elton, na cena */
     --tamanho-comunicar: calc(2.25 * var(--rem));              /* 36px, sem a cena */
@@ -206,5 +309,24 @@
     --tamanho-palavra-fundo: 24vw;
     --traco-palavra-fundo: 1.5px;
     --espaco-cena: calc(2 * var(--rem));                       /* 32px */
+
+    /* Páginas dos trabalhos */
+    --traco-titulo-pagina: 1.5px;
+    --tamanho-entrada: calc(1.5 * var(--rem));                 /* 24px */
+    --tamanho-migalhas: max(0.875rem, 1 * var(--rem));         /* 16px */
+    --largura-raios: calc(8.625 * var(--rem));                 /* 138 × 77px, como no site da Mozilla */
+    --altura-linha-laco: calc(3.5 * var(--rem));               /* 56px */
+    --espaco-topo-pagina: calc(2 * var(--rem));                /* 32px */
+    --espaco-titulo-pagina: calc(8 * var(--rem));              /* 128px */
+    --espaco-projectos: calc(9 * var(--rem));                  /* 144px */
+    --tamanho-titulo-passo: calc(1.75 * var(--rem));           /* 28px */
+    --tamanho-legenda: max(0.875rem, 1 * var(--rem));          /* 16px */
+    --tamanho-etiqueta: max(0.875rem, 0.9375 * var(--rem));    /* 15px */
+    --raio-imagem: calc(2 * var(--rem));                       /* 32px, como no site da Mozilla */
+    --entalhe: calc(2.5 * var(--rem));                         /* 40px */
+
+    /* Painéis das experiências: três lado a lado */
+    --tamanho-nome-experiencia: calc(1.75 * var(--rem));       /* 28px */
+    --espaco-experiencias: calc(2 * var(--rem));               /* 32px */
   }
 }

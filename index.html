@@ -22,6 +22,7 @@
   <script>document.documentElement.classList.add('js');</script>
   <script type="module" src="js/cabecalho.js"></script>
   <script type="module" src="js/sobre.js"></script>
+  <script type="module" src="js/barra-deslocamento.js"></script>
 </head>
 <body id="topo">
   <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
@@ -66,12 +67,22 @@
     <!-- 1. Hero -->
     <section class="banda banda--hero hero" aria-label="Apresentação">
       <div class="palco palco--hero">
+        <!-- Arte: as duas áreas em contorno gigante, uma palavra por linha, como MERCADO e PESSOAS no
+             Sobre (Marketing é comunicar para o mercado, Relações Públicas para pessoas) e na cor do
+             cabeçalho. À vista, fazem de títulos dos textos (os títulos verdadeiros, h2, ficam só para
+             os leitores de ecrã) e passam por trás do Elton. Andam de lado quando o hero sai do ecrã. -->
+        <div class="hero__arte" aria-hidden="true">
+          <span class="hero__palavra hero__palavra--marketing">MARKETING</span>
+          <span class="hero__palavra hero__palavra--relacoes">RELAÇÕES</span>
+          <span class="hero__palavra hero__palavra--publicas">PÚBLICAS</span>
+        </div>
+
         <div class="hero__area hero__area--marketing">
-          <h2 class="hero__titulo hero__titulo--marketing">MARKETING</h2>
+          <h2 class="visualmente-oculto">Marketing</h2>
           <p class="hero__texto hero__texto--marketing">Estratégia, posicionamento e comunicação <br class="quebra">que aproxima marcas que crescem.</p>
         </div>
         <div class="hero__area hero__area--relacoes">
-          <h2 class="hero__titulo hero__titulo--relacoes">RELAÇÕES PÚBLICAS</h2>
+          <h2 class="visualmente-oculto">Relações Públicas</h2>
           <p class="hero__texto hero__texto--relacoes">Transformo comunicação em relacionamentos <br class="quebra">e relacionamentos em confiança.</p>
         </div>
 
@@ -84,7 +95,7 @@
          Mercado", 2) o texto roda para "Comunicar para Pessoas", 3) "Olá, sou Elton…" e o
          texto, que se acende palavra a palavra, 4) os botões. Sem JavaScript, ou com menos movimento
          pedido no sistema, fica tudo à vista, pela mesma ordem. -->
-    <section class="banda banda--sobre sobre" id="sobre" aria-labelledby="sobre-titulo">
+    <section class="banda banda--sobre sobre" id="sobre" aria-labelledby="sobre-titulo" data-cabecalho-claro>
       <div class="sobre__cena">
         <!-- Palavras gigantes, só decorativas, que passam por trás do texto (só na cena) -->
         <div class="sobre__fundo" aria-hidden="true">
@@ -127,55 +138,58 @@
 
     <!-- 3. Trabalhos -->
     <section class="banda banda--trabalhos trabalhos" id="trabalhos" aria-labelledby="trabalhos-titulo">
-      <img class="trabalhos__textura" src="assets/img/fundo-trabalhos.webp" alt="" width="2000" height="2000" loading="lazy">
       <div class="palco palco--trabalhos">
-        <h2 class="trabalhos__titulo" id="trabalhos-titulo">TRABALHOS</h2>
+        <h2 class="trabalhos__titulo" id="trabalhos-titulo">EXPERIÊNCIA</h2>
 
-        <ul class="trabalhos__lista">
-          <li>
-            <a class="trabalho trabalho--1" href="[link do trabalho Fotográfico &amp; Videomaker]">
-              <span class="trabalho__nome">Fotográfico &amp; Videomaker</span>
-              <img class="trabalho__seta" src="assets/img/seta-circulo.svg" alt="" width="69" height="69" loading="lazy">
-            </a>
+        <!-- Cada experiência: uma imagem e o nome, que abre a página (trabalho/…). O
+             painel inteiro abre a página (a ligação está no nome e estende-se por cima do painel) -->
+        <ul class="experiencias">
+          <li class="experiencia">
+            <div class="experiencia__imagem">
+              <img src="assets/img/trabalho/certificado-uem-800.webp"
+                srcset="assets/img/trabalho/certificado-uem-800.webp 800w, assets/img/trabalho/certificado-uem-1400.webp 1400w"
+                sizes="(min-width: 64rem) calc((min(100vw, 85.375rem) - 9rem) / 3), min(100vw - 2.5rem, 42rem)"
+                alt="" width="800" height="532" loading="lazy">
+            </div>
+            <h3 class="experiencia__nome">
+              <a class="experiencia__ligacao" href="trabalho/tecnico-de-comunicacao/"><span class="experiencia__sublinhado">Técnico de Comunicação</span><svg class="experiencia__seta" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            </h3>
           </li>
-          <li>
-            <a class="trabalho trabalho--2" href="[link do trabalho Técnico de Comunicação]">
-              <span class="trabalho__nome">Técnico de Comunicação</span>
-              <img class="trabalho__seta" src="assets/img/seta-circulo.svg" alt="" width="69" height="69" loading="lazy">
-            </a>
+          <li class="experiencia">
+            <div class="experiencia__imagem">
+              <img src="assets/img/trabalho/dia-da-cultura-800.webp"
+                srcset="assets/img/trabalho/dia-da-cultura-800.webp 800w, assets/img/trabalho/dia-da-cultura-1400.webp 1400w"
+                sizes="(min-width: 64rem) calc((min(100vw, 85.375rem) - 9rem) / 3), min(100vw - 2.5rem, 42rem)"
+                alt="" width="800" height="533" loading="lazy">
+            </div>
+            <h3 class="experiencia__nome">
+              <a class="experiencia__ligacao" href="trabalho/fotografia-e-video/"><span class="experiencia__sublinhado">Fotógrafo &amp; Videomaker</span><svg class="experiencia__seta" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            </h3>
           </li>
-          <li>
-            <a class="trabalho trabalho--3" href="[link do trabalho Promotor de Vendas]">
-              <span class="trabalho__nome">Promotor de Vendas</span>
-              <img class="trabalho__seta" src="assets/img/seta-circulo.svg" alt="" width="69" height="69" loading="lazy">
-            </a>
+          <li class="experiencia">
+            <div class="experiencia__imagem experiencia__imagem--logotipo">
+              <img src="assets/img/trabalho/vodacom-m-pesa.webp" alt="" width="900" height="347" loading="lazy">
+            </div>
+            <h3 class="experiencia__nome">
+              <a class="experiencia__ligacao" href="trabalho/promotor-de-vendas/"><span class="experiencia__sublinhado">Promotor de Vendas</span><svg class="experiencia__seta" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            </h3>
           </li>
         </ul>
 
         <div class="bloco competencias">
-          <h3 class="competencias__titulo">Competências</h3>
-          <div class="bloco__corpo competencias__corpo">
-            <div class="caixa competencias__caixa" aria-hidden="true">
-              <img class="caixa__moldura" src="assets/img/moldura-texto.webp" alt="" width="1104" height="368" loading="lazy">
-            </div>
-            <p class="competencias__texto">Comunicação interpessoal, criatividade, pensamento estratégico, trabalho em equipa, liderança, organização de eventos e produção de conteúdos.</p>
-          </div>
+          <h3 class="bloco__titulo">Competências</h3>
+          <p class="bloco__texto">Comunicação interpessoal, criatividade, pensamento estratégico, trabalho em equipa, liderança, organização de eventos e produção de conteúdos.</p>
         </div>
 
         <div class="bloco ferramentas">
-          <h3 class="ferramentas__titulo">Ferramentas</h3>
-          <div class="bloco__corpo ferramentas__corpo">
-            <div class="caixa ferramentas__caixa" aria-hidden="true">
-              <img class="caixa__moldura" src="assets/img/moldura-texto.webp" alt="" width="1104" height="368" loading="lazy">
-            </div>
-            <p class="ferramentas__texto">Canva, Adobe Photoshop, Illustrator, Premiere Pro, CapCut, Microsoft Office, Google Workspace e plataformas de gestão de redes sociais.</p>
-          </div>
+          <h3 class="bloco__titulo">Ferramentas</h3>
+          <p class="bloco__texto">Canva, Adobe Photoshop, Illustrator, Premiere Pro, CapCut, Microsoft Office, Google Workspace e plataformas de gestão de redes sociais.</p>
         </div>
       </div>
     </section>
 
     <!-- 4. Contacto -->
-    <section class="banda banda--contacto contacto" id="contacto" aria-labelledby="contacto-titulo">
+    <section class="banda banda--contacto contacto" id="contacto" aria-labelledby="contacto-titulo" data-cabecalho-claro>
       <div class="palco palco--contacto">
         <h2 class="contacto__titulo" id="contacto-titulo">Tem uma oportunidade?</h2>
         <p class="contacto__texto"><span class="contacto__frase">Se procura alguém criativo, comunicativo e comprometido, vamos conversar!</span> <span class="contacto__frase">Estou disponível para novos desafios e oportunidades profissionais.</span></p>
@@ -209,7 +223,6 @@
   <!-- Rodapé -->
   <footer class="banda banda--rodape rodape">
     <div class="palco palco--rodape">
-      <img class="rodape__logo" src="assets/img/logo-ecm.webp" alt="Logótipo ECM" width="204" height="124" loading="lazy">
       <p class="rodape__copyright">© 2026 Elton Muthombene</p>
       <p class="rodape__local">Maputo, Moçambique</p>
     </div>
