@@ -54,14 +54,15 @@
   --cor-traco-mao: var(--cor-fundo-cabecalho);               /* desenhos à mão no fundo claro (setas, linhas) */
   --cor-fundo-logo: color-mix(in srgb, var(--cor-fundo-contacto) 45%, var(--cor-fundo-hero)); /* caixa do logótipo de um cliente */
   /* Painéis das experiências: o nome, branco, por cima do fundo da imagem, num véu que escurece para
-     baixo (o verde-petróleo do cabeçalho, mais escuro), para se ler em qualquer fotografia */
+     baixo (o verde-petróleo do cabeçalho, mais escuro), para se ler em qualquer fotografia. O véu
+     cobre a imagem toda, mas só começa a escurecer a 40% da altura (acompanha painéis mais baixos) */
   --cor-nome-experiencia: var(--cor-texto-menu);
-  --veu-nome-experiencia: linear-gradient(rgb(0 40 48 / 0), rgb(0 40 48 / 0.45) 45%, rgb(0 40 48 / 0.88));
+  --veu-nome-experiencia: linear-gradient(rgb(0 40 48 / 0) 40%, rgb(0 40 48 / 0.5) 70%, rgb(0 40 48 / 0.9));
 
   /* ───────────── Tipos de letra ─────────────
      Os do site da Mozilla Foundation (Google Fonts, licença SIL OFL), em vez das oito fontes do Canva:
      duas famílias desenhadas para trabalhar juntas, sóbrias e muito legíveis. */
-  --fonte-titulo: "Mozilla Headline", "Helvetica Neue", Arial, sans-serif; /* MARKETING, RELAÇÕES PÚBLICAS, Olá…, EXPERIÊNCIA, Competências, Ferramentas, Tem uma oportunidade? */
+  --fonte-titulo: "Mozilla Headline", "Helvetica Neue", Arial, sans-serif; /* MARKETING, RELAÇÕES PÚBLICAS, Olá…, EXPERIÊNCIA, Tem uma oportunidade? */
   --fonte-texto: "Mozilla Text", "Helvetica Neue", Arial, sans-serif;      /* menu, textos, botões, e-mail e rodapé */
 
   --peso-normal: 400;
@@ -73,7 +74,7 @@
   --entrelinha-subtitulo-hero: 1.368;      /* 31px / 22,67px */
   --entrelinha-paragrafo-sobre: 1.398;     /* 41px / 29,33px */
   --entrelinha-paragrafo-contacto: 1.388;  /* 37px / 26,67px */
-  --entrelinha-texto-trabalhos: 1.4;       /* 28px / 20px: textos de Competências e Ferramentas */
+  --entrelinha-texto-trabalhos: 1.4;       /* 28px / 20px: textos dos projectos, nas páginas dos trabalhos */
 
   /* ───────────── Efeitos e transições ───────────── */
   /* Dourado do logótipo ECM: cor média de cada sexto da altura do logo-ecm.webp, de cima para baixo.
@@ -150,9 +151,6 @@
   --espaco-icones-contacto: 1.5rem;   /* 24px entre eles */
 
   --tamanho-titulo-trabalhos: min(2.75 * var(--rem), 13.5cqw); /* 44px; menos abaixo de 326px, para EXPERIÊNCIA caber */
-  /* COMPETÊNCIAS e FERRAMENTAS: o tamanho de EXPERIÊNCIA, mas COMPETÊNCIAS (7,62 vezes o tamanho da
-     letra, a mais larga) tem de caber na largura do conteúdo: menos abaixo de 380px */
-  --tamanho-titulo-bloco: min(var(--tamanho-titulo-trabalhos), (100cqw - 2 * var(--margem-lateral)) / 7.75);
   --tamanho-titulo-contacto: calc(2.125 * var(--rem));     /* 34px */
   --tamanho-ola: calc(1.625 * var(--rem));                 /* 26px */
   --tamanho-subtitulo-trabalhos: calc(1.875 * var(--rem)); /* 30px */
@@ -162,7 +160,7 @@
   --tamanho-paragrafo-contacto: calc(1.0625 * var(--rem)); /* 17px */
   --tamanho-menu: min(0.9375rem, 3.75vw);                  /* 15px; menos abaixo de 400px (13,5px a 360px), para "Conheça o Elton" caber */
   --tamanho-subtitulo-hero: min(1 * var(--rem), 4.4cqw);   /* 16px; menos abaixo de 364px (15px a 340px), para "relacionamentos e" caber em meia largura */
-  --tamanho-texto-trabalhos: calc(1 * var(--rem));         /* 16px: Competências e Ferramentas */
+  --tamanho-texto-trabalhos: calc(1 * var(--rem));         /* 16px: textos dos projectos, nas páginas dos trabalhos */
   --tamanho-rodape: calc(0.875 * var(--rem));              /* 14px */
 
   /* ───────────── Larguras, alturas e raios (valores do design × --rem) ───────────── */
@@ -187,11 +185,6 @@
      (menos meio traço), para o S acabar na margem do conteúdo, onde acabam o texto por baixo e os
      ícones das redes do cabeçalho (o quadrado do LinkedIn enche a caixa até essa margem) */
   --acerto-relacoes: calc(var(--traco-palavra-fundo) / 2 - 0.0272em);
-  /* COMPETÊNCIAS e FERRAMENTAS fazem o mesmo, sobre o C do texto por baixo ("Comunicação", "Canva":
-     0,0469em de margem própria): o C de COMPETÊNCIAS tem 0,0313em, o F de FERRAMENTAS 0,0156em. À
-     direita, FERRAMENTAS acaba no S, como RELAÇÕES e PÚBLICAS (--acerto-relacoes) */
-  --acerto-competencias: calc(var(--tamanho-texto-trabalhos) * 0.0469 + var(--traco-palavra-fundo) / 2 - 0.0313em);
-  --acerto-ferramentas: calc(var(--tamanho-texto-trabalhos) * 0.0469 + var(--traco-palavra-fundo) / 2 - 0.0156em);
   /* E no cabeçalho, no topo da página: o C de "Conheça o Elton" tem 0,0469em de margem própria, menos
      do que o E de "Estratégia" (0,0938em); o menu avança a diferença, para o C ficar alinhado com o E
      e o M de MARKETING */
@@ -239,6 +232,11 @@
   --espaco-experiencias: 2.5rem;        /* 40px entre painéis, um por baixo do outro */
   --zoom-imagem-experiencia: 1.04;      /* a imagem aproxima-se um pouco ao passar o rato */
   --duracao-imagem-experiencia: 700ms;
+  /* A secção Experiência cabe no ecrã, por baixo do cabeçalho: no telemóvel, os três painéis (um por
+     baixo do outro) dividem a altura que sobra */
+  --espaco-trabalhos: 1.5rem;           /* 24px: o espaço mínimo em cima e em baixo da secção */
+  --espaco-paineis-trabalhos: 1rem;     /* 16px entre os painéis, um por baixo do outro */
+  --altura-minima-painel: 7rem;         /* 112px: num ecrã mais baixo (telemóvel deitado), a secção passa do ecrã */
 
   /* Vídeos das páginas dos trabalhos: o fundo preto do próprio vídeo */
   --cor-fundo-video: #000000;
@@ -332,5 +330,6 @@
     /* Painéis das experiências: três lado a lado */
     --tamanho-nome-experiencia: calc(1.75 * var(--rem));       /* 28px */
     --espaco-experiencias: calc(2 * var(--rem));               /* 32px */
+    --espaco-trabalhos: calc(3.5 * var(--rem));                /* 56px, como o Contacto */
   }
 }

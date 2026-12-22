@@ -423,27 +423,6 @@ a:not(.contacto__email, .contacto__rede, .botao, .menu__link, .experiencia__liga
   -webkit-text-stroke: var(--traco-palavra-fundo) var(--cor-palavra-fundo-clara);
 }
 
-/* COMPETÊNCIAS e FERRAMENTAS como os títulos dos blocos do hero (MARKETING, RELAÇÕES PÚBLICAS): só o
-   contorno, com o traço e a cor de EXPERIÊNCIA */
-.bloco__titulo {
-  font-family: var(--fonte-titulo);
-  font-weight: var(--peso-negrito);
-  font-size: var(--tamanho-titulo-bloco);
-  line-height: var(--entrelinha-palavra-hero);
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: transparent;
-  -webkit-text-stroke: var(--traco-palavra-fundo) var(--cor-palavra-fundo-clara);
-}
-
-.bloco__texto {
-  font-family: var(--fonte-texto);
-  font-weight: var(--peso-normal);
-  font-size: var(--tamanho-texto-trabalhos);
-  line-height: var(--entrelinha-texto-trabalhos);
-  text-wrap: pretty;
-}
-
 /* ---------- Painéis das experiências ----------
    Na secção Experiência (e em "Outras experiências", nas páginas dos trabalhos): a imagem, de cantos
    rectos, com o nome e a seta por cima do fundo dela, centrados, num véu escuro. A imagem e o nome
@@ -457,6 +436,7 @@ a:not(.contacto__email, .contacto__rede, .botao, .menu__link, .experiencia__liga
 }
 
 .experiencia__imagem {
+  position: relative; /* o véu (::after) */
   grid-area: 1 / 1;
   overflow: hidden;
   aspect-ratio: 3 / 2;
@@ -470,10 +450,22 @@ a:not(.contacto__email, .contacto__rede, .botao, .menu__link, .experiencia__liga
   transition: scale var(--duracao-imagem-experiencia) var(--curva-cena);
 }
 
+/* O véu por baixo do nome: cobre a imagem e escurece para baixo; fica por cima dela também quando ela
+   se aproxima (vem depois, e também está posicionado) */
+.experiencia__imagem::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--veu-nome-experiencia);
+  pointer-events: none;
+}
+
 /* Promotor de Vendas: o logótipo do cliente na caixa clara, como na página; mais acima do que ao
-   centro, para o véu do nome não o escurecer */
+   centro, para o véu do nome não o escurecer. Numa caixa mais baixa (Experiência no telemóvel), o
+   logótipo encolhe para caber */
 .experiencia__imagem--logotipo {
   display: grid;
+  grid-template-rows: minmax(0, 1fr);
   place-items: center;
   padding: 5% 22% 21%;
   background: var(--cor-fundo-logo);
@@ -481,18 +473,17 @@ a:not(.contacto__email, .contacto__rede, .botao, .menu__link, .experiencia__liga
 
 .experiencia__imagem--logotipo img {
   height: auto;
+  max-height: 100%;
   object-fit: contain;
 }
 
-/* O véu sobe acima do nome (3em) para escurecer aos poucos; dos lados, pouca folga, para os nomes
-   caberem numa linha como antes. z-index: por cima da imagem também quando ela se aproxima (com
-   scale, a imagem passaria à frente) */
+/* Dos lados, pouca folga, para os nomes caberem numa linha. z-index: por cima da imagem e do véu,
+   também quando a imagem se aproxima (com scale, passaria à frente) */
 .experiencia__nome {
   grid-area: 1 / 1;
   align-self: end;
   z-index: 1;
-  padding: 3em 0.5em 0.9em;
-  background: var(--veu-nome-experiencia);
+  padding: 0 0.5em 0.9em;
   color: var(--cor-nome-experiencia);
   font-family: var(--fonte-titulo);
   font-weight: var(--peso-semi);
@@ -1015,60 +1006,55 @@ html:not(.js) .redes,
 }
 
 /* ---------- Trabalhos ---------- */
-/* Ocupa pelo menos o ecrã abaixo do cabeçalho, com o conteúdo centrado na vertical (como o
-   Contacto): ao chegar à secção, vê-se só ela, sem uma faixa do Contacto por baixo. svh: cabe
-   mesmo com a barra do navegador do telemóvel à vista */
+/* Ocupa o ecrã abaixo do cabeçalho e cabe nele: ao chegar à secção, vê-se ela inteira e só ela.
+   svh: cabe mesmo com a barra do navegador do telemóvel à vista. O espaço que sobra divide-se por
+   igual em cima do título, entre o título e os painéis e por baixo dos painéis (space-evenly, a
+   somar aos espaços mínimos, que são iguais no computador: --espaco-trabalhos e --espaco-titulo) */
 .palco--trabalhos {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-content: center;
+  align-content: space-evenly;
   min-height: calc(100vh - var(--altura-cabecalho));
   min-height: calc(100svh - var(--altura-cabecalho));
-  padding-block: var(--espaco-seccao);
+  padding-block: var(--espaco-trabalhos);
 }
 
-/* Centro à vista: os espaços de cima e de baixo contam-se do topo das maiúsculas de EXPERIÊNCIA e da
-   linha de base dos últimos textos (sem as folgas da linha, maiores em baixo do que em cima) */
+/* Os espaços à vista contam-se das letras de EXPERIÊNCIA (do topo das maiúsculas à linha de base,
+   sem as folgas da linha), não da caixa da linha */
 .trabalhos__titulo {
-  text-box: trim-start cap alphabetic;
-}
-
-.bloco__texto {
-  text-box: trim-end cap alphabetic;
+  text-box: trim-both cap alphabetic;
 }
 
 /* Os painéis das experiências: um por baixo do outro no telemóvel, três lado a lado no computador */
 .experiencias {
   display: grid;
-  align-items: start; /* cada painel acaba no seu texto (o contorno do foco também) */
+  align-items: start; /* cada painel acaba na sua imagem (o contorno do foco também) */
   row-gap: var(--espaco-experiencias);
   margin-top: var(--espaco-titulo);
 }
 
-/* Competências e Ferramentas, arrumados como os blocos do hero: cada um tem a largura da sua palavra
-   (o texto quebra nela); Competências à esquerda, como MARKETING, e Ferramentas encostado à direita,
-   como RELAÇÕES PÚBLICAS, com o texto alinhado à direita no telemóvel */
-.bloco {
-  display: grid;
-  align-content: start;
-  row-gap: 0.75rem; /* da palavra ao texto, como no hero */
-  width: min-content;
-  margin-top: 3rem;
+/* Para a secção caber no ecrã, as imagens dos painéis ficam com a altura que sobra (no telemóvel, a
+   dividir pelos três, um por baixo do outro), sem passar da proporção 3:2 da largura do painel; a
+   imagem é recortada (cover). A altura que sobra: o ecrã, sem o cabeçalho, os espaços da secção, o
+   título (1em: um pouco mais do que ocupa) e os espaços entre os painéis. Num ecrã muito baixo, os
+   painéis não ficam mais baixos do que --altura-minima-painel e a secção passa do ecrã. */
+.trabalhos {
+  --paineis-em-coluna: 3;
+  --largura-painel: min(100cqw - 2 * var(--margem-lateral), var(--largura-conteudo));
 }
 
-.competencias .bloco__titulo {
-  margin-left: var(--acerto-competencias); /* o C alinhado com o do texto (ver tokens.css) */
+.trabalhos .experiencias {
+  row-gap: var(--espaco-paineis-trabalhos);
 }
 
-.ferramentas {
-  justify-self: end;
-  margin-top: 2.5rem;
-  text-align: right;
-}
-
-.ferramentas .bloco__titulo {
-  margin-left: var(--acerto-ferramentas);
-  margin-right: var(--acerto-relacoes); /* o S acaba na margem direita do conteúdo */
+.trabalhos .experiencia__imagem {
+  aspect-ratio: auto;
+  height: clamp(var(--altura-minima-painel),
+    (100vh - var(--altura-cabecalho) - 2 * var(--espaco-trabalhos) - var(--tamanho-titulo-trabalhos) - var(--espaco-titulo) - (var(--paineis-em-coluna) - 1) * var(--espaco-paineis-trabalhos)) / var(--paineis-em-coluna),
+    var(--largura-painel) * 2 / 3);
+  height: clamp(var(--altura-minima-painel),
+    (100svh - var(--altura-cabecalho) - 2 * var(--espaco-trabalhos) - var(--tamanho-titulo-trabalhos) - var(--espaco-titulo) - (var(--paineis-em-coluna) - 1) * var(--espaco-paineis-trabalhos)) / var(--paineis-em-coluna),
+    var(--largura-painel) * 2 / 3);
 }
 
 /* ---------- Contacto ----------
@@ -1234,29 +1220,16 @@ html:not(.js) .redes,
   }
 
   /* ---------- Trabalhos ---------- */
-  .palco--trabalhos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--espaco-grelha);
-  }
-
-  .trabalhos__titulo,
-  .experiencias {
-    grid-column: 1 / -1;
-  }
-
   .experiencias {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: var(--espaco-experiencias);
   }
 
-  .bloco,
-  .ferramentas {
-    row-gap: var(--espaco-palavras-hero); /* da palavra ao texto, como no hero */
-    margin-top: calc(4.5 * var(--rem));
-  }
-
-  .ferramentas {
-    text-align: left; /* como o texto de RELAÇÕES PÚBLICAS no computador */
+  /* Os três painéis lado a lado: cada imagem tem a altura toda que sobra, até 3:2 de um terço da
+     largura (sem os espaços entre eles) */
+  .trabalhos {
+    --paineis-em-coluna: 1;
+    --largura-painel: (min(100cqw - 2 * var(--margem-lateral), var(--largura-conteudo)) - 2 * var(--espaco-experiencias)) / 3;
   }
 
   /* ---------- Contacto ---------- */
