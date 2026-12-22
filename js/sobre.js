@@ -5,7 +5,7 @@
  * presa ao ecrã e a história avança à medida que se desliza a página ("scrollytelling"):
  *   1. Mercado — "Comunicar" e depois "para o Mercado" sobem letra a letra, em letras grandes;
  *   2. Pessoas — "para o Mercado" roda como um tambor para "para Pessoas";
- *   3. Olá     — a frase sai, "Olá, sou Elton C. Muthombene." sobe palavra a palavra e o texto
+ *   3. Olá     — a frase sai, "Olá, sou o Elton Muthombene." sobe palavra a palavra e o texto
  *                acende-se, palavra a palavra, ao ritmo do deslizar;
  *   4. Fim     — aparecem os botões "Ver CV" e "Entrar em contacto" (no telemóvel e no tablet estão
  *                sempre à vista, desde o acto 1, e o resto troca-se por cima deles).
@@ -40,7 +40,7 @@ if (seccao) {
   // (a frase, a meio da cena, já está à vista)
   const ENTRADA = 0.35;
   const ACTOS = ['mercado', 'pessoas', 'ola', 'fim'];
-  const VARIAVEIS = ['--progresso', '--progresso-texto'];
+  const VARIAVEIS = ['--progresso-mercado', '--progresso-pessoas', '--progresso-texto'];
 
   let activa = false;
   let dividida = false;
@@ -54,7 +54,7 @@ if (seccao) {
 
   // Divide o texto de um elemento em <span class="palavra"> (com --i, a ordem), e cada palavra em
   // <span class="letra"> se `letras`; com `mascara`, cada palavra fica dentro de <span class="mascara">.
-  // Só se divide nos espaços normais: "Elton C. Muthombene." (com espaços inseparáveis) é uma palavra.
+  // Só se divide nos espaços normais: "Elton Muthombene." (com um espaço inseparável) é uma palavra.
   // O texto dividido fica escondido dos leitores de ecrã, que lêem uma cópia inteira (invisível).
   const dividir = (elemento, { letras = false, mascara = false } = {}) => {
     const copia = document.createElement('span');
@@ -145,6 +145,9 @@ if (seccao) {
 
     const topo = seccao.getBoundingClientRect().top - alturaCabecalho;
     const total = limitar(-topo / percurso);
+    // Dentro de cada acto, de 0 a 1 (MERCADO e PESSOAS, no fundo, andam de lado ao longo do seu)
+    const mercado = limitar(total / FIM_MERCADO);
+    const pessoas = limitar((total - FIM_MERCADO) / (FIM_PESSOAS - FIM_MERCADO));
     const ola = limitar((total - FIM_PESSOAS) / (1 - FIM_PESSOAS));
     const texto = limitar((ola - TEXTO_INICIO) / (TEXTO_FIM - TEXTO_INICIO));
 
@@ -155,7 +158,7 @@ if (seccao) {
     else passo = 4;
 
     ACTOS.forEach((acto, indice) => seccao.classList.toggle(`sobre--${acto}`, passo > indice));
-    [total, texto].forEach((valor, indice) => {
+    [mercado, pessoas, texto].forEach((valor, indice) => {
       seccao.style.setProperty(VARIAVEIS[indice], valor.toFixed(4));
     });
   };

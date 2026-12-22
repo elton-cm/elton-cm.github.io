@@ -20,6 +20,8 @@
   <script>document.documentElement.classList.add('js');</script>
   <script type="module" src="../../js/cabecalho.js"></script>
   <script type="module" src="../../js/barra-deslocamento.js"></script>
+  <script type="module" src="../../js/video-ao-chegar.js"></script>
+  <script type="module" src="../../js/manter-lugar.js"></script>
 </head>
 <body id="topo">
   <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
@@ -79,7 +81,8 @@
              As fotografias têm três larguras (assets/img/trabalho): o navegador escolhe a que precisa.
              Os vídeos ficam ao lado do texto (são pequenos: o de «Axe Mwene» tem 540px); para juntar
              outro, copiar o artigo de «Axe Mwene», mudar o vídeo (assets/video), a capa
-             (assets/img/trabalho), o id, o título e os textos. -->
+             (assets/img/trabalho), o id, o título e os textos. Com data-ao-chegar, o vídeo começa
+             sozinho quando se chega a ele (js/video-ao-chegar.js). -->
 
         <article class="projecto projecto--fotografia" aria-labelledby="dia-aberto">
           <figure class="projecto__figura">
@@ -99,7 +102,7 @@
                 <li class="etiqueta">Eventos</li>
               </ul>
             </div>
-            <p class="projecto__texto">Registo fotográfico do Dia Aberto da UEM (Universidade Eduardo Mondlane), destacando a participação dos visitantes e a dinâmica institucional. Através da fotografia, procurei captar a participação dos visitantes, a dinâmica do ambiente e os momentos que tornam este encontro uma experiência de descoberta e conhecimento.</p>
+            <p class="projecto__texto">Registo fotográfico do Dia Aberto da UEM, destacando a participação dos visitantes e a dinâmica institucional. Através da fotografia, procurei captar a participação dos visitantes, a dinâmica do ambiente e os momentos que tornam este encontro uma experiência de descoberta e conhecimento.</p>
           </div>
         </article>
 
@@ -127,7 +130,7 @@
 
         <article class="projecto projecto--video" aria-labelledby="axe-mwene">
           <figure class="projecto__figura">
-            <video class="projecto__imagem" src="../../assets/video/axe-mwene.mp4" poster="../../assets/img/trabalho/axe-mwene-capa.webp" controls preload="none" playsinline width="540" height="540">
+            <video class="projecto__imagem" src="../../assets/video/axe-mwene.mp4" poster="../../assets/img/trabalho/axe-mwene-capa.webp" controls preload="none" playsinline data-ao-chegar width="540" height="540">
               O seu navegador não mostra vídeos.
             </video>
             <figcaption class="legenda">«Axe Mwene», 1 min 48 s, com narração.</figcaption>
@@ -140,10 +143,7 @@
                 <li class="etiqueta">Direcção</li>
               </ul>
             </div>
-            <div class="projecto__textos">
-              <p class="projecto__texto">Neste vídeo prestámos homenagem aos heróis invisíveis: as pessoas que fazem as coisas por detrás e que, mesmo estando à nossa frente, não conseguimos ver. São electricistas, trabalhadores domésticos, as senhoras das bancas. Pessoas que conseguiram desafiar a vida para fazer aquilo que muitos acham que não tem escolha.</p>
-              <p class="projecto__texto">É uma forma de as enaltecer por um trabalho que poucos vêem, mas que, de certa forma, modifica a sociedade. Assinei a direcção, a fotografia e os efeitos especiais.</p>
-            </div>
+            <p class="projecto__texto">Uma homenagem aos heróis invisíveis: electricistas, trabalhadores domésticos, as senhoras das bancas… Pessoas que estão à nossa frente, mas que poucos vêem, e cujo trabalho muda a sociedade. Assinei a direcção, a fotografia e os efeitos especiais.</p>
           </div>
         </article>
       </div>

@@ -23,6 +23,7 @@
   <script type="module" src="js/cabecalho.js"></script>
   <script type="module" src="js/sobre.js"></script>
   <script type="module" src="js/barra-deslocamento.js"></script>
+  <script type="module" src="js/manter-lugar.js"></script>
 </head>
 <body id="topo">
   <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
@@ -97,13 +98,14 @@
          pedido no sistema, fica tudo à vista, pela mesma ordem. -->
     <section class="banda banda--sobre sobre" id="sobre" aria-labelledby="sobre-titulo" data-cabecalho-claro>
       <div class="sobre__cena">
-        <!-- Palavras gigantes, só decorativas, que passam por trás do texto (só na cena) -->
-        <div class="sobre__fundo" aria-hidden="true">
-          <span class="sobre__palavra sobre__palavra--mercado">MERCADO</span>
-          <span class="sobre__palavra sobre__palavra--pessoas">PESSOAS</span>
-        </div>
-
         <div class="palco palco--sobre">
+          <!-- Palavras grandes, só decorativas, por trás de "Comunicar para…" e centradas com a frase
+               (só na cena) -->
+          <div class="sobre__fundo" aria-hidden="true">
+            <span class="sobre__palavra sobre__palavra--mercado">MERCADO</span>
+            <span class="sobre__palavra sobre__palavra--pessoas">PESSOAS</span>
+          </div>
+
           <!-- "Comunicar para o Mercado / para Pessoas": na cena, "Comunicar" fica e o resto roda -->
           <ul class="sobre__comunicar">
             <li class="comunicar comunicar--mercado">
@@ -117,8 +119,8 @@
           </ul>
 
           <div class="sobre__apresentacao">
-            <h2 class="sobre__ola" id="sobre-titulo">Olá, sou Elton&nbsp;C.&nbsp;Muthombene.</h2>
-            <p class="sobre__texto">Actuo nas áreas de <strong>Marketing</strong>, <strong>Relações Públicas</strong> e <strong>Produção Criativa</strong>, ajudando <br class="quebra">marcas a comunicar, conectar-se com pessoas e transformar ideias em experiências.</p>
+            <h2 class="sobre__ola" id="sobre-titulo">Olá, sou o Elton&nbsp;Muthombene.</h2>
+            <p class="sobre__texto">Ajudo marcas a comunicar, conectar-se com pessoas e transformar ideias em experiências.</p>
 
             <!-- Como os botões do portfólio do Filipe: ícones de traço (Lucide: file-text e arrow-right) -->
             <div class="sobre__botoes">
@@ -139,22 +141,11 @@
     <!-- 3. Trabalhos -->
     <section class="banda banda--trabalhos trabalhos" id="trabalhos" aria-labelledby="trabalhos-titulo">
       <div class="palco palco--trabalhos">
-        <h2 class="trabalhos__titulo" id="trabalhos-titulo">EXPERIÊNCIA</h2>
+        <h2 class="trabalhos__titulo" id="trabalhos-titulo">O meu percurso.</h2>
 
         <!-- Cada experiência: uma imagem e o nome, que abre a página (trabalho/…). O
              painel inteiro abre a página (a ligação está no nome e estende-se por cima do painel) -->
         <ul class="experiencias">
-          <li class="experiencia">
-            <div class="experiencia__imagem">
-              <img src="assets/img/trabalho/certificado-uem-800.webp"
-                srcset="assets/img/trabalho/certificado-uem-800.webp 800w, assets/img/trabalho/certificado-uem-1400.webp 1400w"
-                sizes="(min-width: 64rem) calc((min(100vw, 85.375rem) - 9rem) / 3), min(100vw - 2.5rem, 42rem)"
-                alt="" width="800" height="532" loading="lazy">
-            </div>
-            <h3 class="experiencia__nome">
-              <a class="experiencia__ligacao" href="trabalho/tecnico-de-comunicacao/">Técnico de Comunicação<svg class="experiencia__seta" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-            </h3>
-          </li>
           <li class="experiencia">
             <div class="experiencia__imagem">
               <img src="assets/img/trabalho/dia-da-cultura-800.webp"
@@ -164,6 +155,17 @@
             </div>
             <h3 class="experiencia__nome">
               <a class="experiencia__ligacao" href="trabalho/fotografia-e-video/">Fotógrafo &amp; Videomaker<svg class="experiencia__seta" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            </h3>
+          </li>
+          <li class="experiencia">
+            <div class="experiencia__imagem">
+              <img src="assets/img/trabalho/certificado-uem-800.webp"
+                srcset="assets/img/trabalho/certificado-uem-800.webp 800w, assets/img/trabalho/certificado-uem-1400.webp 1400w"
+                sizes="(min-width: 64rem) calc((min(100vw, 85.375rem) - 9rem) / 3), min(100vw - 2.5rem, 42rem)"
+                alt="" width="800" height="532" loading="lazy">
+            </div>
+            <h3 class="experiencia__nome">
+              <a class="experiencia__ligacao" href="trabalho/tecnico-de-comunicacao/">Técnico de Comunicação<svg class="experiencia__seta" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
             </h3>
           </li>
           <li class="experiencia">
@@ -181,8 +183,8 @@
     <!-- 4. Contacto -->
     <section class="banda banda--contacto contacto" id="contacto" aria-labelledby="contacto-titulo" data-cabecalho-claro>
       <div class="palco palco--contacto">
-        <h2 class="contacto__titulo" id="contacto-titulo">Tem uma oportunidade?</h2>
-        <p class="contacto__texto"><span class="contacto__frase">Se procura alguém criativo, comunicativo e comprometido, vamos conversar!</span> <span class="contacto__frase">Estou disponível para novos desafios e oportunidades profissionais.</span></p>
+        <h2 class="contacto__titulo" id="contacto-titulo">Vamos trabalhar juntos.</h2>
+        <p class="contacto__texto">Tem um projeto em mente ou uma oportunidade para discutir? Envie-me uma mensagem.</p>
 
         <a class="contacto__email" href="mailto:eltoncristovao4@gmail.com">
           <img class="contacto__gmail" src="assets/img/icone-gmail.webp" alt="" width="138" height="103" loading="lazy">

@@ -36,9 +36,6 @@
   /* Palavras gigantes do fundo, só o contorno (MARKETING e RELAÇÕES PÚBLICAS no hero, MERCADO e
      PESSOAS no Sobre): o verde-petróleo do cabeçalho, transparente. É o fio que liga as três partes */
   --cor-palavra-fundo: color-mix(in srgb, var(--cor-fundo-cabecalho) 35%, transparent);
-  /* O mesmo contorno no fundo verde-petróleo (EXPERIÊNCIA): o inverso, o claro do texto da secção, com
-     a mesma transparência */
-  --cor-palavra-fundo-clara: color-mix(in srgb, var(--cor-texto-trabalhos) 35%, transparent);
   /* Barra de deslocamento da página (só a bolinha, sem trilho: js/barra-deslocamento.js): verde, como
      o cabeçalho, e escurece ao passar o rato; sobre fundos escuros (os Trabalhos), é clara e escurece
      um pouco */
@@ -62,7 +59,7 @@
   /* ───────────── Tipos de letra ─────────────
      Os do site da Mozilla Foundation (Google Fonts, licença SIL OFL), em vez das oito fontes do Canva:
      duas famílias desenhadas para trabalhar juntas, sóbrias e muito legíveis. */
-  --fonte-titulo: "Mozilla Headline", "Helvetica Neue", Arial, sans-serif; /* MARKETING, RELAÇÕES PÚBLICAS, Olá…, EXPERIÊNCIA, Tem uma oportunidade? */
+  --fonte-titulo: "Mozilla Headline", "Helvetica Neue", Arial, sans-serif; /* MARKETING, RELAÇÕES PÚBLICAS, Olá…, O meu percurso., Vamos trabalhar juntos. */
   --fonte-texto: "Mozilla Text", "Helvetica Neue", Arial, sans-serif;      /* menu, textos, botões, e-mail e rodapé */
 
   --peso-normal: 400;
@@ -115,8 +112,7 @@
   --opacidade-apagada: 0.22;        /* palavras do texto ainda por acender */
   --palavras-a-acender: 4;          /* quantas palavras se acendem ao mesmo tempo (a frente da onda) */
   --desfoque-saida: 8px;            /* a frase "Comunicar…" desfoca-se ao sair */
-  --deriva-palavra-fundo: 40vw;     /* quanto as palavras do fundo andam de lado ao longo da cena */
-  --deriva-palavra-hero: 15vw;      /* e as do hero, enquanto o hero sai do ecrã (MARKETING para a esquerda, como MERCADO; RELAÇÕES PÚBLICAS para a direita, como PESSOAS) */
+  --deriva-palavra-hero: 15vw;      /* quanto as palavras do hero andam de lado enquanto o hero sai do ecrã (MARKETING para a esquerda, como MERCADO; RELAÇÕES PÚBLICAS para a direita, como PESSOAS) */
 
   /* Páginas dos trabalhos: a linha com o laço, desenhada à mão (da Mozilla), traça-se uma vez ao abrir */
   --duracao-traco: 1.4s;
@@ -150,7 +146,7 @@
   --tamanho-icone-contacto: 2.5rem;   /* 40px: ícones das redes */
   --espaco-icones-contacto: 1.5rem;   /* 24px entre eles */
 
-  --tamanho-titulo-trabalhos: min(2.75 * var(--rem), 13.5cqw); /* 44px; menos abaixo de 326px, para EXPERIÊNCIA caber */
+  --tamanho-titulo-trabalhos: var(--tamanho-titulo-contacto); /* O meu percurso.: o tamanho de "Vamos trabalhar juntos." */
   --tamanho-titulo-contacto: calc(2.125 * var(--rem));     /* 34px */
   --tamanho-ola: calc(1.625 * var(--rem));                 /* 26px */
   --tamanho-subtitulo-trabalhos: calc(1.875 * var(--rem)); /* 30px */
@@ -196,7 +192,15 @@
 
   /* Conheça o Elton, na cena */
   --tamanho-ola-cena: calc(1.875 * var(--rem));      /* 30px: o título, maior do que sem a cena */
-  --tamanho-palavra-fundo: 34vw;                     /* MERCADO e PESSOAS no fundo: maiores do que o ecrã */
+  /* MERCADO e PESSOAS no fundo: andam de lado --deriva-palavra-fundo para cada lado do meio, ao longo
+     do seu acto. As letras de MERCADO, a mais larga (4,7 vezes o tamanho da letra, sem as folgas da
+     fonte dos lados), cabem inteiras no ecrã também nos extremos, a um sexto da margem do bordo */
+  --deriva-palavra-fundo: 2cqw;
+  --tamanho-palavra-fundo: calc((100cqw - var(--margem-lateral) / 3 - 2 * var(--deriva-palavra-fundo)) / 4.72);
+  /* Acertos para as letras ficarem ao centro: a fonte deixa mais folga à esquerda do M do que à
+     direita do O (MERCADO ficava 0,016em para a direita), e o contrário em PESSOAS */
+  --acerto-mercado: -0.016em;
+  --acerto-pessoas: 0.011em;
   --traco-palavra-fundo: 1px;
   --espaco-cena: 1.25rem;                            /* em cima e em baixo da cena */
 
@@ -224,7 +228,6 @@
   --tamanho-legenda: 0.9375rem;         /* 15px */
   --tamanho-etiqueta: 0.875rem;         /* 14px */
   --raio-imagem: 1.5rem;                /* o canto redondo das imagens (só o de baixo, à esquerda, como na Mozilla) */
-  --entalhe: 1.5rem;                    /* o recorte quadrado no canto da caixa do logótipo (Mozilla) */
 
   /* Painéis das experiências (Experiência na página inicial e "Outras experiências" nas dos trabalhos):
      a imagem e o nome */
@@ -235,6 +238,7 @@
   /* A secção Experiência cabe no ecrã, por baixo do cabeçalho: no telemóvel, os três painéis (um por
      baixo do outro) dividem a altura que sobra */
   --espaco-trabalhos: 1.5rem;           /* 24px: o espaço mínimo em cima e em baixo da secção */
+  --espaco-titulo-trabalhos: 2.5rem;    /* 40px de "O meu percurso." aos painéis */
   --espaco-paineis-trabalhos: 1rem;     /* 16px entre os painéis, um por baixo do outro */
   --altura-minima-painel: 7rem;         /* 112px: num ecrã mais baixo (telemóvel deitado), a secção passa do ecrã */
 
@@ -275,9 +279,8 @@
     --tamanho-icone-contacto: calc(3 * var(--rem));      /* 48px (no design 69px) */
     --espaco-icones-contacto: calc(2 * var(--rem));      /* 32px (no design 56px) */
 
-    --tamanho-titulo-trabalhos: calc(4.3333 * var(--rem));     /* 69,33px — EXPERIÊNCIA */
-    --tamanho-titulo-contacto: calc(3.6667 * var(--rem));      /* 58,67px — Tem uma oportunidade? */
-    --tamanho-ola: calc(2.6667 * var(--rem));                  /* 42,67px — Olá, sou Elton C. Muthombene. */
+    --tamanho-titulo-contacto: calc(3.6667 * var(--rem));      /* 58,67px — Vamos trabalhar juntos. */
+    --tamanho-ola: calc(2.6667 * var(--rem));                  /* 42,67px — Olá, sou o Elton Muthombene. */
     --tamanho-subtitulo-trabalhos: calc(2.6667 * var(--rem));  /* 42,67px — títulos dos projectos (páginas dos trabalhos) */
     --tamanho-botao-sobre: max(0.9375rem, 1.125 * var(--rem)); /* 18px — Ver CV, Entrar em contacto; nunca menos dos 15px do Filipe */
     --tamanho-paragrafo-sobre: calc(1.8333 * var(--rem));      /* 29,33px */
@@ -308,7 +311,6 @@
     --tamanho-comunicar: calc(2.25 * var(--rem));              /* 36px, sem a cena */
     --tamanho-comunicar-cena: calc(7 * var(--rem));            /* 112px */
     --tamanho-ola-cena: calc(3.5 * var(--rem));                /* 56px */
-    --tamanho-palavra-fundo: 24vw;
     --traco-palavra-fundo: 1.5px;
     --espaco-cena: calc(2 * var(--rem));                       /* 32px */
 
@@ -325,11 +327,11 @@
     --tamanho-legenda: max(0.875rem, 1 * var(--rem));          /* 16px */
     --tamanho-etiqueta: max(0.875rem, 0.9375 * var(--rem));    /* 15px */
     --raio-imagem: calc(2 * var(--rem));                       /* 32px, como no site da Mozilla */
-    --entalhe: calc(2.5 * var(--rem));                         /* 40px */
 
     /* Painéis das experiências: três lado a lado */
     --tamanho-nome-experiencia: calc(1.75 * var(--rem));       /* 28px */
     --espaco-experiencias: calc(2 * var(--rem));               /* 32px */
     --espaco-trabalhos: calc(3.5 * var(--rem));                /* 56px, como o Contacto */
+    --espaco-titulo-trabalhos: calc(6.5 * var(--rem));         /* 104px de "O meu percurso." aos painéis */
   }
 }

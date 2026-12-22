@@ -7,7 +7,7 @@
  * MARKETING e EXPERIÊNCIA) e os painéis da secção Experiência. Do site da Mozilla Foundation (assets/img/mozilla):
  * os raios desenhados à mão por cima do título, a linha com o laço que se traça ao abrir a página (o
  * único movimento), as imagens com um só canto redondo, as legendas com a seta à mão, as etiquetas,
- * as migalhas com o sublinhado que cresce, a ligação externa que sobe e a caixa com um canto recortado.
+ * as migalhas com o sublinhado que cresce e a ligação externa que sobe.
  *
  * Organização:
  *   1. Topo da página (verde-petróleo, como a secção Experiência de onde se vem)
@@ -170,12 +170,6 @@
   background: var(--cor-fundo-video);
 }
 
-/* Mais de um parágrafo no mesmo projecto */
-.projecto__textos {
-  display: grid;
-  row-gap: 1rem;
-}
-
 /* Legenda com a seta desenhada à mão a apontar para a imagem (Mozilla) */
 .legenda {
   position: relative;
@@ -240,14 +234,6 @@
   line-height: 1.2;
 }
 
-.projecto__data {
-  font-family: var(--fonte-texto);
-  font-size: var(--tamanho-legenda);
-  line-height: 1.5;
-  color: var(--cor-texto-secundario);
-  text-wrap: balance;
-}
-
 .projecto__texto,
 .passo__texto {
   max-width: 38em;
@@ -309,7 +295,7 @@
   max-width: 41.9375rem;
 }
 
-/* Logótipo do cliente numa caixa com o canto de cima, à direita, recortado (a forma da Mozilla) */
+/* Logótipo do cliente numa caixa clara, com o canto redondo das imagens */
 .logotipo {
   display: grid;
   place-items: center;
@@ -317,7 +303,6 @@
   padding: 2rem;
   border-bottom-left-radius: var(--raio-imagem);
   background: var(--cor-fundo-logo);
-  clip-path: polygon(0 0, calc(100% - var(--entalhe)) 0, calc(100% - var(--entalhe)) var(--entalhe), 100% var(--entalhe), 100% 100%, 0 100%);
 }
 
 .logotipo img {
@@ -423,10 +408,6 @@
     grid-template-columns: minmax(0, 1fr);
     row-gap: calc(1.5 * var(--rem));
     margin-top: 0;
-  }
-
-  .projecto__textos {
-    row-gap: calc(1.25 * var(--rem));
   }
 
   /* Outras experiências: os dois painéis com a largura dos três da página inicial, centrados */

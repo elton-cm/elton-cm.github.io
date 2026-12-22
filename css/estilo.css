@@ -83,31 +83,42 @@ html {
   }
 
   /* O percurso da bolinha (não se vê): a coluna da direita, entre o cabeçalho e o rodapé. Começa onde
-     acaba o cabeçalho e acaba onde o rodapé começa quando se chega ao fim da página, por isso a
-     bolinha nunca passa por cima de nenhum dos dois */
+     acaba o cabeçalho e acaba onde o rodapé começa quando se chega ao fim da página (medido em
+     js/barra-deslocamento.js, com o arredondamento do navegador), por isso a bolinha nunca passa por
+     cima de nenhum dos dois e acaba sempre à mesma distância de ambos */
   .barra-deslocamento__percurso {
     position: fixed;
     top: var(--altura-cabecalho);
     right: 0;
-    bottom: var(--altura-rodape);
+    bottom: var(--altura-rodape-no-fim, var(--altura-rodape));
     width: var(--largura-barra-deslocamento);
     container-type: size; /* 100cqh = o comprimento do percurso */
+  }
+
+  /* A corrediça (não se vê): leva a bolinha no seu topo. Tem o comprimento do percurso menos o da
+     bolinha, e anda a sua própria altura (translate 100%), por isso a bolinha vai do topo ao fundo
+     do percurso. A animação usa só a altura da própria corrediça, que o navegador acompanha sempre:
+     com o comprimento do percurso na animação (100cqh), o Chrome guardava o de antes de a janela
+     mudar de tamanho (ao passar a ecrã inteiro), e a bolinha deixava de chegar ao fim */
+  .barra-deslocamento__corredica {
+    --comprimento-barra-deslocamento: max(var(--comprimento-minimo-barra-deslocamento), var(--proporcao-barra-deslocamento, 0) * 100cqh);
+    height: max(0px, 100cqh - var(--comprimento-barra-deslocamento));
+    translate: 0 calc(100% * var(--progresso-barra-deslocamento, 0)); /* sem o CSS abaixo */
   }
 
   /* A bolinha: tão comprida, no percurso, como a parte da página à vista; a folga à volta é
      transparente (afasta-a das bordas, mas também se pode agarrar por ela) */
   .barra-deslocamento__barra {
-    height: max(var(--comprimento-minimo-barra-deslocamento), var(--proporcao-barra-deslocamento, 0) * 100%);
+    height: var(--comprimento-barra-deslocamento);
     border: var(--folga-barra-deslocamento) solid transparent;
     border-radius: var(--raio-pilula);
     background: var(--cor-barra-deslocamento) padding-box;
     pointer-events: auto;
-    translate: 0 calc((100cqh - 100%) * var(--progresso-barra-deslocamento, 0)); /* sem o CSS abaixo */
   }
 
   /* Do topo ao fundo do percurso, ao ritmo do deslizar da página (feito pelo próprio navegador) */
   @supports (animation-timeline: scroll()) {
-    .barra-deslocamento__barra {
+    .barra-deslocamento__corredica {
       animation: barra-deslocamento linear both;
       animation-timeline: scroll(root block);
     }
@@ -140,7 +151,7 @@ html {
   }
 
   to {
-    translate: 0 calc(100cqh - 100%);
+    translate: 0 100%;
   }
 }
 
@@ -305,6 +316,14 @@ a:not(.contacto__email, .contacto__rede, .botao, .menu__link, .experiencia__liga
   background: var(--cor-fundo-contacto);
 }
 
+/* No fim da página, o Contacto começa onde o cabeçalho acaba. Com zoom (por exemplo, a 150%), o
+   arredondamento do deslizar pode deixar uma fracção de píxel entre os dois, e via-se uma linha do
+   verde dos Trabalhos por baixo da linha cinzenta do cabeçalho. Esta sombra de 1px para cima, da cor
+   do Contacto, tapa-a (e fica por baixo do cabeçalho) */
+.banda--contacto {
+  box-shadow: 0 -1px 0 var(--cor-fundo-contacto);
+}
+
 .hero__texto {
   font-family: var(--fonte-texto);
   font-weight: var(--peso-normal);
@@ -344,7 +363,7 @@ a:not(.contacto__email, .contacto__rede, .botao, .menu__link, .experiencia__liga
   line-height: 1;
 }
 
-/* "Olá, sou Elton C. Muthombene." é o título da secção Sobre (h2) */
+/* "Olá, sou o Elton Muthombene." é o título da secção Sobre (h2) */
 .sobre__ola {
   font-family: var(--fonte-titulo);
   font-weight: var(--peso-semi);
@@ -358,11 +377,6 @@ a:not(.contacto__email, .contacto__rede, .botao, .menu__link, .experiencia__liga
   line-height: var(--entrelinha-paragrafo-sobre);
   text-align: center;
   text-wrap: balance; /* linhas de comprimento parecido: no telemóvel, "experiências." não fica sozinha */
-}
-
-/* As três áreas (Marketing, Relações Públicas, Produção Criativa) */
-.sobre__texto strong {
-  font-weight: var(--peso-semi);
 }
 
 /* Botões "Ver CV" e "Entrar em contacto", no estilo dos do portfólio do Filipe: cápsulas com o
@@ -411,16 +425,14 @@ a:not(.contacto__email, .contacto__rede, .botao, .menu__link, .experiencia__liga
   outline-color: var(--cor-foco-claro);
 }
 
-/* EXPERIÊNCIA no estilo de MARKETING e RELAÇÕES do hero: só o contorno, com o mesmo traço, claro
-   por estar no fundo verde-petróleo */
+/* "O meu percurso." no estilo de "Vamos trabalhar juntos." (Contacto): letra cheia, na cor do texto da
+   secção */
 .trabalhos__titulo {
   font-family: var(--fonte-titulo);
   font-weight: var(--peso-negrito);
   font-size: var(--tamanho-titulo-trabalhos);
   line-height: 1;
   text-align: center;
-  color: transparent;
-  -webkit-text-stroke: var(--traco-palavra-fundo) var(--cor-palavra-fundo-clara);
 }
 
 /* ---------- Painéis das experiências ----------
@@ -540,12 +552,6 @@ a:not(.contacto__email, .contacto__rede, .botao, .menu__link, .experiencia__liga
   line-height: var(--entrelinha-paragrafo-contacto);
   text-align: center;
   text-wrap: balance;
-}
-
-/* Cada frase começa numa linha nova e é equilibrada sozinha (com um <br>, o "balance" tratava o
-   parágrafo inteiro e deixava "profissionais." sozinho na última linha) */
-.contacto__frase {
-  display: block;
 }
 
 .contacto__gmail {
@@ -1006,20 +1012,39 @@ html:not(.js) .redes,
 }
 
 /* ---------- Trabalhos ---------- */
-/* Ocupa o ecrã abaixo do cabeçalho e cabe nele: ao chegar à secção, vê-se ela inteira e só ela.
-   svh: cabe mesmo com a barra do navegador do telemóvel à vista. O espaço que sobra divide-se por
-   igual em cima do título, entre o título e os painéis e por baixo dos painéis (space-evenly, a
-   somar aos espaços mínimos, que são iguais no computador: --espaco-trabalhos e --espaco-titulo) */
-.palco--trabalhos {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: space-evenly;
-  min-height: calc(100vh - var(--altura-cabecalho));
-  min-height: calc(100svh - var(--altura-cabecalho));
-  padding-block: var(--espaco-trabalhos);
+/* O fundo ocupa o ecrã inteiro: ao chegar à secção pelo menu, ela começa no cimo do ecrã, por trás
+   do cabeçalho (que tem a mesma cor), e acaba no fundo. svh: cabe mesmo com a barra do navegador do
+   telemóvel à vista. O título e os painéis ficam juntos e centrados no ecrã, como o conteúdo do
+   Contacto: os vazios de cima e de baixo (::before e ::after) dividem por igual o espaço que sobra.
+   O de cima nunca é mais baixo do que o cabeçalho e --espaco-trabalhos, para o título não ficar por
+   baixo dele; o de baixo, do que --espaco-trabalhos. (Flex e não grelha: com min-height, a grelha
+   dava aos dois o maior dos mínimos, e no telemóvel a secção passava do ecrã.) */
+.trabalhos {
+  scroll-margin-top: calc(-1 * var(--altura-cabecalho)); /* anula o scroll-padding-top do html */
 }
 
-/* Os espaços à vista contam-se das letras de EXPERIÊNCIA (do topo das maiúsculas à linha de base,
+.palco--trabalhos {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.palco--trabalhos::before,
+.palco--trabalhos::after {
+  content: "";
+  flex: 1 1 0;
+}
+
+.palco--trabalhos::before {
+  min-height: calc(var(--altura-cabecalho) + var(--espaco-trabalhos));
+}
+
+.palco--trabalhos::after {
+  min-height: var(--espaco-trabalhos);
+}
+
+/* Os espaços à vista contam-se das letras de "O meu percurso." (do topo das maiúsculas à linha de base,
    sem as folgas da linha), não da caixa da linha */
 .trabalhos__titulo {
   text-box: trim-both cap alphabetic;
@@ -1045,15 +1070,16 @@ html:not(.js) .redes,
 
 .trabalhos .experiencias {
   row-gap: var(--espaco-paineis-trabalhos);
+  margin-top: var(--espaco-titulo-trabalhos);
 }
 
 .trabalhos .experiencia__imagem {
   aspect-ratio: auto;
   height: clamp(var(--altura-minima-painel),
-    (100vh - var(--altura-cabecalho) - 2 * var(--espaco-trabalhos) - var(--tamanho-titulo-trabalhos) - var(--espaco-titulo) - (var(--paineis-em-coluna) - 1) * var(--espaco-paineis-trabalhos)) / var(--paineis-em-coluna),
+    (100vh - var(--altura-cabecalho) - 2 * var(--espaco-trabalhos) - var(--tamanho-titulo-trabalhos) - var(--espaco-titulo-trabalhos) - (var(--paineis-em-coluna) - 1) * var(--espaco-paineis-trabalhos)) / var(--paineis-em-coluna),
     var(--largura-painel) * 2 / 3);
   height: clamp(var(--altura-minima-painel),
-    (100svh - var(--altura-cabecalho) - 2 * var(--espaco-trabalhos) - var(--tamanho-titulo-trabalhos) - var(--espaco-titulo) - (var(--paineis-em-coluna) - 1) * var(--espaco-paineis-trabalhos)) / var(--paineis-em-coluna),
+    (100svh - var(--altura-cabecalho) - 2 * var(--espaco-trabalhos) - var(--tamanho-titulo-trabalhos) - var(--espaco-titulo-trabalhos) - (var(--paineis-em-coluna) - 1) * var(--espaco-paineis-trabalhos)) / var(--paineis-em-coluna),
     var(--largura-painel) * 2 / 3);
 }
 
@@ -1263,7 +1289,8 @@ html:not(.js) .redes,
          .sobre--ola      3. a frase sai; "Olá, sou Elton…" sobe palavra a palavra e o texto
                              acende-se, palavra a palavra, à medida que se desliza
          .sobre--fim      4. os botões (no telemóvel e no tablet, sempre à vista: ver o fim desta secção)
-     - o progresso, de 0 a 1: --progresso (a cena toda) e --progresso-texto (o texto a acender-se).
+     - o progresso, de 0 a 1: --progresso-mercado e --progresso-pessoas (dentro dos actos 1 e 2: as
+       palavras do fundo) e --progresso-texto (o texto a acender-se).
    As mudanças de acto são transições com tempo próprio; só o texto que se acende e as palavras do
    fundo seguem o deslizar. A frase "Comunicar…" e a apresentação ficam na mesma célula da grelha,
    uma por cima da outra. */
@@ -1280,7 +1307,7 @@ html:not(.js) .redes,
 }
 
 .sobre--cena .palco--sobre {
-  position: relative; /* por cima das palavras do fundo */
+  position: relative; /* as palavras do fundo põem-se na grelha dele */
   display: grid;
   grid-template-rows: minmax(0, 1fr);
   justify-items: center;
@@ -1296,33 +1323,49 @@ html:not(.js) .redes,
 }
 
 /* ---------- Palavras do fundo: MERCADO no acto 1, PESSOAS no acto 2 ----------
-   Só o contorno, maiores do que o ecrã, e a andar de lado (em sentidos opostos) com o deslizar */
+   Só o contorno, por trás de "Comunicar para…" e centradas com a frase: ocupam a mesma zona da
+   grelha que ela (no telemóvel, as linhas do título e do texto, ver o fim desta secção) e o meio das
+   maiúsculas fica no meio dessa zona. Ao longo do seu acto, cada uma anda devagar de lado, em
+   sentidos opostos, como MARKETING e RELAÇÕES no hero: MERCADO para a esquerda, PESSOAS para a
+   direita (--deriva-palavra-fundo para um lado do meio no início, outro tanto para o outro no fim);
+   a meio do acto, fica centrada com a frase. Do tamanho que a deixa inteira à vista, quase de ponta
+   a ponta, também nos extremos do movimento. */
 .sobre--cena .sobre__fundo {
   display: block;
   position: absolute;
+  grid-area: 1 / 1 / 2 / 2; /* as quatro linhas: num elemento absoluto, as que faltam iam até ao padding */
   inset: 0;
+  z-index: -1; /* por trás do texto da cena */
   pointer-events: none;
 }
 
 .sobre__palavra {
-  --sentido: -1;
   position: absolute;
-  top: 45%;
+  top: 50%;
   left: 50%;
   font-family: var(--fonte-titulo);
   font-weight: var(--peso-negrito);
   font-size: var(--tamanho-palavra-fundo);
   line-height: 1;
+  text-box: trim-both cap alphabetic; /* a caixa vai do topo das maiúsculas à linha de base */
   white-space: nowrap;
   color: transparent;
   -webkit-text-stroke: var(--traco-palavra-fundo) var(--cor-palavra-fundo);
   opacity: 0;
-  translate: calc(-50% + var(--sentido) * (var(--progresso, 0) - 0.4) * var(--deriva-palavra-fundo)) -50%;
+  translate: calc(-50% + var(--acerto-palavra) + var(--sentido) * (var(--progresso-palavra) - 0.5) * 2 * var(--deriva-palavra-fundo)) -50%;
   transition: opacity var(--duracao-cena) var(--curva-cena);
+}
+
+.sobre__palavra--mercado {
+  --sentido: -1;
+  --progresso-palavra: var(--progresso-mercado, 0.5);
+  --acerto-palavra: var(--acerto-mercado);
 }
 
 .sobre__palavra--pessoas {
   --sentido: 1;
+  --progresso-palavra: var(--progresso-pessoas, 0.5);
+  --acerto-palavra: var(--acerto-pessoas);
 }
 
 .sobre--mercado:not(.sobre--pessoas) .sobre__palavra--mercado,
@@ -1485,7 +1528,7 @@ html:not(.js) .redes,
 @media (width < 64rem) {
   .sobre--cena .palco--sobre {
     grid-template-rows: minmax(0, 1fr) auto auto auto minmax(0, 1fr);
-    /* a coluna não alarga com o título: num ecrã estreito, "Elton C. Muthombene." (que não se
+    /* a coluna não alarga com o título: num ecrã estreito, "Elton Muthombene." (que não se
        parte) sai igual dos dois lados, como fora da grelha, e não só para a direita */
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1495,7 +1538,8 @@ html:not(.js) .redes,
   }
 
   /* (todos na mesma coluna: sem ela, o título e o texto iam para uma coluna nova ao lado da frase) */
-  .sobre--cena .sobre__comunicar {
+  .sobre--cena .sobre__comunicar,
+  .sobre--cena .sobre__fundo {
     grid-area: 2 / 1 / 4;
   }
 
