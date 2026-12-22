@@ -2,7 +2,7 @@
   "name": "elton-cm-portfolio",
   "private": true,
   "version": "1.0.0",
-  "description": "Portfólio de Elton C. Muthombene (recriação do design do Canva)",
+  "description": "Portfolio of Elton C. Muthombene",
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -5,132 +5,113 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Elton C. M. | Marketing e Relações Públicas</title>
   <meta name="description" content="Portfólio de Elton C. Muthombene: Marketing, Relações Públicas e Produção Criativa.">
-  <!-- Ícones quadrados com o logótipo inteiro e centrado (o logo-ecm.webp é largo e ficava espremido no separador) -->
   <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="assets/img/favicon-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Os tipos de letra do site da Mozilla Foundation: Mozilla Headline (títulos) e Mozilla Text (o resto) -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mozilla+Headline:wght@600..700&family=Mozilla+Text:wght@400..600&display=swap">
 
   <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/style.css">
 
-  <!-- Antes da primeira pintura: com JavaScript, o logótipo do cabeçalho começa escondido (ver js/cabecalho.js) -->
   <script>document.documentElement.classList.add('js');</script>
-  <script type="module" src="js/cabecalho.js"></script>
-  <script type="module" src="js/sobre.js"></script>
-  <script type="module" src="js/barra-deslocamento.js"></script>
-  <script type="module" src="js/manter-lugar.js"></script>
+  <script type="module" src="js/header.js"></script>
+  <script type="module" src="js/about.js"></script>
+  <script type="module" src="js/scrollbar.js"></script>
+  <script type="module" src="js/keep-position.js"></script>
 </head>
-<body id="topo">
-  <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+<body id="top">
+  <a class="skip-link" href="#content">Saltar para o conteúdo</a>
 
-  <!-- Cabeçalho -->
-  <header class="cabecalho">
-    <div class="cabecalho__palco">
-      <a class="cabecalho__logo" href="#topo" aria-label="Elton C. Muthombene — início">
+  <header class="header">
+    <div class="header__container">
+      <a class="header__logo" href="#top" aria-label="Elton C. Muthombene — início">
         <img src="assets/img/logo-ecm.webp" alt="" width="204" height="124">
       </a>
       <nav class="menu" aria-label="Principal">
-        <ul class="menu__lista">
-          <li><a class="menu__link menu__link--sobre" href="#sobre">Conheça o Elton</a></li>
-          <li><a class="menu__link menu__link--trabalho" href="#trabalhos">Trabalho</a></li>
-          <li><a class="menu__link menu__link--contacto" href="#contacto">Contacto</a></li>
+        <ul class="menu__list">
+          <li><a class="menu__link" href="#about">Conheça o Elton</a></li>
+          <li><a class="menu__link" href="#work">Trabalho</a></li>
+          <li><a class="menu__link" href="#contact">Contacto</a></li>
         </ul>
       </nav>
-      <!-- Ícones dourados: o degradê do logótipo recortado com a forma de cada ícone (ver .redes__icone em estilo.css) -->
-      <ul class="redes" aria-label="Redes sociais">
+      <ul class="socials" aria-label="Redes sociais">
         <li>
-          <a class="redes__link redes__link--instagram" href="https://www.instagram.com/elton_muthombene" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-            <span class="redes__icone"></span>
+          <a class="socials__link socials__link--instagram" href="https://www.instagram.com/elton_muthombene" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <span class="socials__icon"></span>
           </a>
         </li>
         <li>
-          <a class="redes__link redes__link--whatsapp" href="https://wa.me/258833716348" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-            <span class="redes__icone"></span>
+          <a class="socials__link socials__link--whatsapp" href="https://wa.me/258833716348" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+            <span class="socials__icon"></span>
           </a>
         </li>
         <li>
-          <a class="redes__link redes__link--linkedin" href="https://www.linkedin.com/in/elton-crist%C3%B3v%C3%A3o-315334269" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-            <span class="redes__icone"></span>
+          <a class="socials__link socials__link--linkedin" href="https://www.linkedin.com/in/elton-crist%C3%B3v%C3%A3o-315334269" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <span class="socials__icon"></span>
           </a>
         </li>
       </ul>
     </div>
   </header>
 
-  <main id="conteudo">
-    <h1 class="visualmente-oculto">Elton C. Muthombene — Marketing e Relações Públicas</h1>
+  <main id="content">
+    <h1 class="visually-hidden">Elton C. Muthombene — Marketing e Relações Públicas</h1>
 
-    <!-- 1. Hero -->
-    <section class="banda banda--hero hero" aria-label="Apresentação">
-      <div class="palco palco--hero">
-        <!-- Arte: as duas áreas em contorno gigante, uma palavra por linha, como MERCADO e PESSOAS no
-             Sobre (Marketing é comunicar para o mercado, Relações Públicas para pessoas) e na cor do
-             cabeçalho. À vista, fazem de títulos dos textos (os títulos verdadeiros, h2, ficam só para
-             os leitores de ecrã) e passam por trás do Elton. Andam de lado quando o hero sai do ecrã. -->
-        <div class="hero__arte" aria-hidden="true">
-          <span class="hero__palavra hero__palavra--marketing">MARKETING</span>
-          <span class="hero__palavra hero__palavra--relacoes">RELAÇÕES</span>
-          <span class="hero__palavra hero__palavra--publicas">PÚBLICAS</span>
+    <section class="band band--hero" aria-label="Apresentação">
+      <div class="container container--hero">
+        <div class="hero__art" aria-hidden="true">
+          <span class="hero__word hero__word--marketing">MARKETING</span>
+          <span class="hero__word hero__word--relations">RELAÇÕES</span>
+          <span class="hero__word hero__word--public">PÚBLICAS</span>
         </div>
 
         <div class="hero__area hero__area--marketing">
-          <h2 class="visualmente-oculto">Marketing</h2>
-          <p class="hero__texto hero__texto--marketing">Estratégia, posicionamento e comunicação <br class="quebra">que aproxima marcas que crescem.</p>
+          <h2 class="visually-hidden">Marketing</h2>
+          <p class="hero__text">Estratégia, posicionamento e comunicação <br class="break">que aproxima marcas que crescem.</p>
         </div>
-        <div class="hero__area hero__area--relacoes">
-          <h2 class="visualmente-oculto">Relações Públicas</h2>
-          <p class="hero__texto hero__texto--relacoes">Transformo comunicação em relacionamentos <br class="quebra">e relacionamentos em confiança.</p>
+        <div class="hero__area hero__area--relations">
+          <h2 class="visually-hidden">Relações Públicas</h2>
+          <p class="hero__text">Transformo interacções em relacionamentos <br class="break">e relacionamentos em confiança.</p>
         </div>
 
-        <img class="hero__foto" src="assets/img/foto-perfil.webp" alt="Elton C. Muthombene, de blazer verde-petróleo e t-shirt branca" width="500" height="753" fetchpriority="high">
+        <img class="hero__photo" src="assets/img/profile-photo.webp" alt="Elton C. Muthombene, de blazer verde-petróleo e t-shirt branca" width="500" height="753" fetchpriority="high">
       </div>
     </section>
 
-    <!-- 2. Sobre (no menu: "Conheça o Elton")
-         Uma cena presa ao ecrã que avança com o deslizar da página (js/sobre.js): 1) "Comunicar para o
-         Mercado", 2) o texto roda para "Comunicar para Pessoas", 3) "Olá, sou Elton…" e o
-         texto, que se acende palavra a palavra, 4) os botões. Sem JavaScript, ou com menos movimento
-         pedido no sistema, fica tudo à vista, pela mesma ordem. -->
-    <section class="banda banda--sobre sobre" id="sobre" aria-labelledby="sobre-titulo" data-cabecalho-claro>
-      <div class="sobre__cena">
-        <div class="palco palco--sobre">
-          <!-- Palavras grandes, só decorativas, por trás de "Comunicar para…" e centradas com a frase
-               (só na cena) -->
-          <div class="sobre__fundo" aria-hidden="true">
-            <span class="sobre__palavra sobre__palavra--mercado">MERCADO</span>
-            <span class="sobre__palavra sobre__palavra--pessoas">PESSOAS</span>
+    <section class="band band--about about" id="about" aria-labelledby="about-title" data-light-header>
+      <div class="about__scene">
+        <div class="container container--about">
+          <div class="about__backdrop" aria-hidden="true">
+            <span class="about__word about__word--market">MERCADO</span>
+            <span class="about__word about__word--people">PESSOAS</span>
           </div>
 
-          <!-- "Comunicar para o Mercado / para Pessoas": na cena, "Comunicar" fica e o resto roda -->
-          <ul class="sobre__comunicar">
-            <li class="comunicar comunicar--mercado">
-              <span class="comunicar__verbo">Comunicar</span>
-              <span class="comunicar__destino">para o Mercado</span>
+          <ul class="about__communicate">
+            <li class="communicate communicate--market">
+              <span class="communicate__verb">Comunicar</span>
+              <span class="communicate__target">para o Mercado</span>
             </li>
-            <li class="comunicar comunicar--pessoas">
-              <span class="comunicar__verbo">Comunicar</span>
-              <span class="comunicar__destino">para Pessoas</span>
+            <li class="communicate communicate--people">
+              <span class="communicate__verb">Comunicar</span>
+              <span class="communicate__target">para Pessoas</span>
             </li>
           </ul>
 
-          <div class="sobre__apresentacao">
-            <h2 class="sobre__ola" id="sobre-titulo">Olá, sou o Elton&nbsp;Muthombene.</h2>
-            <p class="sobre__texto">Ajudo marcas a comunicar, conectar-se com pessoas e transformar ideias em experiências.</p>
+          <div class="about__intro">
+            <h2 class="about__hello" id="about-title">Olá, sou o Elton&nbsp;Muthombene.</h2>
+            <p class="about__text">Ajudo marcas a comunicar, conectar-se com pessoas e transformar ideias em experiências.</p>
 
-            <!-- Como os botões do portfólio do Filipe: ícones de traço (Lucide: file-text e arrow-right) -->
-            <div class="sobre__botoes">
-              <a class="botao" href="assets/docs/cv-elton-muthombene.pdf" target="_blank" rel="noopener">
-                <svg class="botao__icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
-                Ver CV<span class="visualmente-oculto"> (abre num novo separador)</span>
+            <div class="about__buttons">
+              <a class="button" href="assets/docs/cv-elton-muthombene.pdf" target="_blank" rel="noopener">
+                <svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+                Ver CV<span class="visually-hidden"> (abre num novo separador)</span>
               </a>
-              <a class="botao" href="tel:+258874217116">
+              <a class="button" href="tel:+258874217116">
                 Entrar em contacto
-                <svg class="botao__icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                <svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </a>
             </div>
           </div>
@@ -138,73 +119,69 @@
       </div>
     </section>
 
-    <!-- 3. Trabalhos -->
-    <section class="banda banda--trabalhos trabalhos" id="trabalhos" aria-labelledby="trabalhos-titulo">
-      <div class="palco palco--trabalhos">
-        <h2 class="trabalhos__titulo" id="trabalhos-titulo">O meu percurso.</h2>
+    <section class="band works" id="work" aria-labelledby="works-title">
+      <div class="container container--works">
+        <h2 class="works__title" id="works-title">O meu percurso.</h2>
 
-        <!-- Cada experiência: uma imagem e o nome, que abre a página (trabalho/…). O
-             painel inteiro abre a página (a ligação está no nome e estende-se por cima do painel) -->
-        <ul class="experiencias">
-          <li class="experiencia">
-            <div class="experiencia__imagem">
-              <img src="assets/img/trabalho/dia-da-cultura-800.webp"
-                srcset="assets/img/trabalho/dia-da-cultura-800.webp 800w, assets/img/trabalho/dia-da-cultura-1400.webp 1400w"
+        <ul class="experiences">
+          <li class="experience">
+            <div class="experience__image">
+              <img src="assets/img/work/culture-day-800.webp"
+                srcset="assets/img/work/culture-day-800.webp 800w, assets/img/work/culture-day-1400.webp 1400w"
                 sizes="(min-width: 64rem) calc((min(100vw, 85.375rem) - 9rem) / 3), min(100vw - 2.5rem, 42rem)"
                 alt="" width="800" height="533" loading="lazy">
             </div>
-            <h3 class="experiencia__nome">
-              <a class="experiencia__ligacao" href="trabalho/fotografia-e-video/">Fotógrafo &amp; Videomaker<svg class="experiencia__seta" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            <h3 class="experience__name">
+              <a class="experience__link" href="work/photography-and-video/">Fotógrafo &amp; Videomaker<svg class="experience__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
             </h3>
           </li>
-          <li class="experiencia">
-            <div class="experiencia__imagem">
-              <img src="assets/img/trabalho/certificado-uem-800.webp"
-                srcset="assets/img/trabalho/certificado-uem-800.webp 800w, assets/img/trabalho/certificado-uem-1400.webp 1400w"
+          <li class="experience">
+            <div class="experience__image">
+              <img src="assets/img/work/uem-certificate-800.webp"
+                srcset="assets/img/work/uem-certificate-800.webp 800w, assets/img/work/uem-certificate-1400.webp 1400w"
                 sizes="(min-width: 64rem) calc((min(100vw, 85.375rem) - 9rem) / 3), min(100vw - 2.5rem, 42rem)"
                 alt="" width="800" height="532" loading="lazy">
             </div>
-            <h3 class="experiencia__nome">
-              <a class="experiencia__ligacao" href="trabalho/tecnico-de-comunicacao/">Técnico de Comunicação<svg class="experiencia__seta" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            <h3 class="experience__name">
+              <a class="experience__link" href="work/communication-technician/">Técnico de Comunicação<svg class="experience__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
             </h3>
           </li>
-          <li class="experiencia">
-            <div class="experiencia__imagem experiencia__imagem--logotipo">
-              <img src="assets/img/trabalho/vodacom-m-pesa.webp" alt="" width="900" height="347" loading="lazy">
+          <li class="experience">
+            <div class="experience__image experience__image--logo">
+              <img src="assets/img/work/vodacom-m-pesa.webp" alt="" width="900" height="347" loading="lazy">
             </div>
-            <h3 class="experiencia__nome">
-              <a class="experiencia__ligacao" href="trabalho/promotor-de-vendas/">Promotor de Vendas<svg class="experiencia__seta" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            <h3 class="experience__name">
+              <a class="experience__link" href="work/sales-promoter/">Promotor de Vendas<svg class="experience__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
             </h3>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- 4. Contacto -->
-    <section class="banda banda--contacto contacto" id="contacto" aria-labelledby="contacto-titulo" data-cabecalho-claro>
-      <div class="palco palco--contacto">
-        <h2 class="contacto__titulo" id="contacto-titulo">Vamos trabalhar juntos.</h2>
-        <p class="contacto__texto">Tem um projeto em mente ou uma oportunidade para discutir? Envie-me uma mensagem.</p>
+    <section class="band band--contact" id="contact" aria-labelledby="contact-title" data-light-header>
+      <div class="container container--contact">
+        <h2 class="contact__title" id="contact-title">E se o próximo da sua equipa estiver aqui?</h2>
+        <p class="contact__text">Se procura alguém com visão, criatividade e iniciativa, <br class="break">encontrou! Envie-me uma mensagem.</p>
 
-        <a class="contacto__email" href="mailto:eltoncristovao4@gmail.com">
-          <img class="contacto__gmail" src="assets/img/icone-gmail.webp" alt="" width="138" height="103" loading="lazy">
-          <span class="contacto__endereco">eltoncristovao4@gmail.com</span>
+        <a class="contact__email" href="mailto:eltoncristovao4@gmail.com">
+          <img class="contact__gmail" src="assets/img/icon-gmail.webp" alt="" width="138" height="103" loading="lazy">
+          <span class="contact__address">eltoncristovao4@gmail.com</span>
         </a>
 
-        <ul class="contacto__redes" aria-label="Redes sociais">
+        <ul class="contact__socials" aria-label="Redes sociais">
           <li>
-            <a class="contacto__rede contacto__rede--whatsapp" href="https://wa.me/258833716348" target="_blank" rel="noopener noreferrer">
-              <img src="assets/img/icone-whatsapp-contacto.webp" alt="WhatsApp" width="148" height="148" loading="lazy">
+            <a class="contact__social contact__social--whatsapp" href="https://wa.me/258833716348" target="_blank" rel="noopener noreferrer">
+              <img src="assets/img/icon-whatsapp-contact.webp" alt="WhatsApp" width="148" height="148" loading="lazy">
             </a>
           </li>
           <li>
-            <a class="contacto__rede contacto__rede--instagram" href="https://www.instagram.com/elton_muthombene" target="_blank" rel="noopener noreferrer">
-              <img src="assets/img/icone-instagram-contacto.webp" alt="Instagram" width="277" height="277" loading="lazy">
+            <a class="contact__social contact__social--instagram" href="https://www.instagram.com/elton_muthombene" target="_blank" rel="noopener noreferrer">
+              <img src="assets/img/icon-instagram-contact.webp" alt="Instagram" width="277" height="277" loading="lazy">
             </a>
           </li>
           <li>
-            <a class="contacto__rede contacto__rede--linkedin" href="https://www.linkedin.com/in/elton-crist%C3%B3v%C3%A3o-315334269" target="_blank" rel="noopener noreferrer">
-              <img src="assets/img/icone-linkedin-contacto.svg" alt="LinkedIn" width="69" height="69" loading="lazy">
+            <a class="contact__social contact__social--linkedin" href="https://www.linkedin.com/in/elton-crist%C3%B3v%C3%A3o-315334269" target="_blank" rel="noopener noreferrer">
+              <img src="assets/img/icon-linkedin-contact.svg" alt="LinkedIn" width="69" height="69" loading="lazy">
             </a>
           </li>
         </ul>
@@ -212,11 +189,10 @@
     </section>
   </main>
 
-  <!-- Rodapé -->
-  <footer class="banda banda--rodape rodape">
-    <div class="palco palco--rodape">
-      <p class="rodape__copyright">© 2026 Elton Muthombene</p>
-      <p class="rodape__local">Maputo, Moçambique</p>
+  <footer class="band band--footer footer">
+    <div class="container container--footer">
+      <p class="footer__copyright">© 2026 Elton Muthombene</p>
+      <p class="footer__location">Maputo, Moçambique</p>
     </div>
   </footer>
 </body>

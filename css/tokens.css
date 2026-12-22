@@ -1,337 +1,234 @@
-/*
- * tokens.css — variáveis do design (extraídas de design/Portfolio.pdf, Canva)
- * Todo o CSS do site usa estas variáveis; nunca valores soltos.
- * Detalhe de cada valor e onde se usa: ver DESIGN.md.
- *
- * Unidade "rem fluido" (--rem):
- *   - computador (>= 1024px): --rem = 16px a partir de 1366px de largura (igual ao Canva) e
- *     encolhe em proporção abaixo disso, para a composição caber sem mudar;
- *   - telemóvel/tablet (< 1024px): --rem = 1rem, com tamanhos próprios (ver o fim do ficheiro).
- *   Os tamanhos escrevem-se como "N rem" multiplicados por --rem, por exemplo 3.1667 * --rem = 50,67px no design.
- */
-
 :root {
-  /* ───────────── Cores (ordenadas por frequência de uso no PDF) ───────────── */
-  --cor-texto-principal: #000000;   /* quase todos os textos */
-  --cor-fundo-cabecalho: #004958;   /* barra do cabeçalho: o verde-petróleo do fato do Elton (tom do meio do blazer na foto-perfil.webp) */
-  --cor-texto-menu: var(--cor-fundo-hero); /* menu do cabeçalho: o mesmo branco do fundo do hero */
-  --cor-fundo-pagina: #FFFFFF;      /* fundo da página */
-  /* Trabalhos, por agora simples: só o verde-petróleo do cabeçalho, com os textos no branco do menu */
-  --cor-fundo-trabalhos: var(--cor-fundo-cabecalho);
-  --cor-texto-trabalhos: var(--cor-texto-menu);
-  --cor-fundo-sobre: var(--cor-fundo-contacto); /* secção Sobre: o mesmo fundo do Contacto */
-  /* Botões "Ver CV" e "Entrar em contacto" (iguais): o próprio fundo do Sobre, com um contorno fino */
-  --cor-botao-sobre: transparent;                           /* deixa ver o fundo da secção... */
-  --cor-contorno-botao: rgb(0 0 0 / 0.28);                  /* ...com um contorno fino... */
-  --cor-contorno-botao-rato: rgb(0 0 0 / 0.6);              /* ...que escurece ao passar o rato */
-  --cor-texto-botao-sobre: var(--cor-texto-principal);
-  /* Os mesmos botões nos Trabalhos, sobre o verde: o contorno em branco, com as mesmas opacidades */
-  --cor-contorno-botao-claro: rgb(255 255 255 / 0.28);
-  --cor-contorno-botao-claro-rato: rgb(255 255 255 / 0.6);
-  --cor-fundo-hero: #FBFCFD;        /* fundo do hero: o branco da t-shirt do Elton (tom do meio da t-shirt na foto-perfil.webp) */
-  --cor-fundo-contacto: #D9D9D9;    /* fundo da secção Contacto + rodapé */
-  --cor-linha-rodape: rgb(0 0 0 / 0.12); /* linha fina entre o Contacto e o rodapé */
-  --cor-foco-escuro: #000000;       /* contorno de foco (teclado) em fundos claros */
-  --cor-foco-claro: #FFFFFF;        /* contorno de foco (teclado) no verde-petróleo (cabeçalho e Trabalhos) */
-  /* Palavras gigantes do fundo, só o contorno (MARKETING e RELAÇÕES PÚBLICAS no hero, MERCADO e
-     PESSOAS no Sobre): o verde-petróleo do cabeçalho, transparente. É o fio que liga as três partes */
-  --cor-palavra-fundo: color-mix(in srgb, var(--cor-fundo-cabecalho) 35%, transparent);
-  /* Barra de deslocamento da página (só a bolinha, sem trilho: js/barra-deslocamento.js): verde, como
-     o cabeçalho, e escurece ao passar o rato; sobre fundos escuros (os Trabalhos), é clara e escurece
-     um pouco */
-  --cor-barra-deslocamento: var(--cor-fundo-cabecalho);
-  --cor-barra-deslocamento-rato: color-mix(in srgb, var(--cor-fundo-cabecalho), #000000 30%);
-  --cor-barra-deslocamento-clara: var(--cor-texto-menu);
-  --cor-barra-deslocamento-clara-rato: color-mix(in srgb, var(--cor-texto-menu), var(--cor-fundo-cabecalho) 25%);
-  /* Páginas dos trabalhos (trabalho/…) */
-  --cor-titulo-pagina: var(--cor-texto-trabalhos);          /* contorno do título, no verde-petróleo */
-  --cor-migalhas: color-mix(in srgb, var(--cor-texto-trabalhos) 72%, transparent); /* "Experiência / …" */
-  --cor-texto-secundario: rgb(0 0 0 / 0.62);                 /* legendas e datas */
-  --cor-espera-imagem: color-mix(in srgb, var(--cor-fundo-cabecalho) 9%, transparent); /* fundo das fotografias enquanto carregam */
-  --cor-traco-mao: var(--cor-fundo-cabecalho);               /* desenhos à mão no fundo claro (setas, linhas) */
-  --cor-fundo-logo: color-mix(in srgb, var(--cor-fundo-contacto) 45%, var(--cor-fundo-hero)); /* caixa do logótipo de um cliente */
-  /* Painéis das experiências: o nome, branco, por cima do fundo da imagem, num véu que escurece para
-     baixo (o verde-petróleo do cabeçalho, mais escuro), para se ler em qualquer fotografia. O véu
-     cobre a imagem toda, mas só começa a escurecer a 40% da altura (acompanha painéis mais baixos) */
-  --cor-nome-experiencia: var(--cor-texto-menu);
-  --veu-nome-experiencia: linear-gradient(rgb(0 40 48 / 0) 40%, rgb(0 40 48 / 0.5) 70%, rgb(0 40 48 / 0.9));
+  --color-text: #000000;
+  --color-header-bg: #004958;
+  --color-menu-text: var(--color-hero-bg);
+  --color-page-bg: #FFFFFF;
+  --color-works-bg: var(--color-header-bg);
+  --color-works-text: var(--color-menu-text);
+  --color-about-bg: var(--color-contact-bg);
+  --color-about-button-bg: transparent;
+  --color-button-border: rgb(0 0 0 / 0.28);
+  --color-button-border-hover: rgb(0 0 0 / 0.6);
+  --color-about-button-text: var(--color-text);
+  --color-hero-bg: #FBFCFD;
+  --color-contact-bg: #D9D9D9;
+  --color-footer-line: rgb(0 0 0 / 0.12);
+  --color-focus-dark: #000000;
+  --color-focus-light: #FFFFFF;
+  --color-backdrop-word: color-mix(in srgb, var(--color-header-bg) 35%, transparent);
+  --color-scrollbar: var(--color-header-bg);
+  --color-scrollbar-hover: color-mix(in srgb, var(--color-header-bg), #000000 30%);
+  --color-scrollbar-light: var(--color-menu-text);
+  --color-scrollbar-light-hover: color-mix(in srgb, var(--color-menu-text), var(--color-header-bg) 25%);
+  --color-page-title: var(--color-works-text);
+  --color-breadcrumbs: color-mix(in srgb, var(--color-works-text) 72%, transparent);
+  --color-text-secondary: rgb(0 0 0 / 0.62);
+  --color-image-placeholder: color-mix(in srgb, var(--color-header-bg) 9%, transparent);
+  --color-hand-drawn: var(--color-header-bg);
+  --color-logo-bg: color-mix(in srgb, var(--color-contact-bg) 45%, var(--color-hero-bg));
+  --color-experience-name: var(--color-menu-text);
+  --experience-name-overlay: linear-gradient(rgb(0 40 48 / 0) 40%, rgb(0 40 48 / 0.5) 70%, rgb(0 40 48 / 0.9));
 
-  /* ───────────── Tipos de letra ─────────────
-     Os do site da Mozilla Foundation (Google Fonts, licença SIL OFL), em vez das oito fontes do Canva:
-     duas famílias desenhadas para trabalhar juntas, sóbrias e muito legíveis. */
-  --fonte-titulo: "Mozilla Headline", "Helvetica Neue", Arial, sans-serif; /* MARKETING, RELAÇÕES PÚBLICAS, Olá…, O meu percurso., Vamos trabalhar juntos. */
-  --fonte-texto: "Mozilla Text", "Helvetica Neue", Arial, sans-serif;      /* menu, textos, botões, e-mail e rodapé */
+  --font-heading: "Mozilla Headline", "Helvetica Neue", Arial, sans-serif;
+  --font-text: "Mozilla Text", "Helvetica Neue", Arial, sans-serif;
 
-  --peso-normal: 400;
-  --peso-medio: 500;
-  --peso-semi: 600;
-  --peso-negrito: 700;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
 
-  /* ───────────── Entrelinhas (medidas entre linhas de base no PDF) ───────────── */
-  --entrelinha-subtitulo-hero: 1.368;      /* 31px / 22,67px */
-  --entrelinha-paragrafo-sobre: 1.398;     /* 41px / 29,33px */
-  --entrelinha-paragrafo-contacto: 1.388;  /* 37px / 26,67px */
-  --entrelinha-texto-trabalhos: 1.4;       /* 28px / 20px: textos dos projectos, nas páginas dos trabalhos */
+  --leading-hero-subtitle: 1.368;
+  --leading-about-paragraph: 1.398;
+  --leading-contact-paragraph: 1.388;
+  --leading-works-text: 1.4;
 
-  /* ───────────── Efeitos e transições ───────────── */
-  /* Dourado do logótipo ECM: cor média de cada sexto da altura do logo-ecm.webp, de cima para baixo.
-     Usado nos ícones das redes do cabeçalho */
-  --dourado-logo: linear-gradient(180deg, #C7B281, #BBA675, #B09866, #9D8454, #856C42, #725A33);
-  --transicao-botao: 150ms ease;           /* transições curtas nos botões e ligações */
-  --cor-sublinhado-email: rgb(0 0 0 / 0.35); /* linha por baixo do e-mail; fica preta ao passar o rato (como no portfólio do Filipe) */
-  /* Ícones das redes do Contacto, ao passar o rato: sobem 4px, crescem 8% e ganham uma sombra com a forma do ícone */
-  --elevacao-icone: translateY(-0.25rem) scale(1.08);
-  --sombra-icone: drop-shadow(0 0.375rem 0.5rem rgb(0 0 0 / 0.25));
-  --transicao-icone: 200ms ease-out;
-  /* Reflexo que desliza pelos ícones das redes do Contacto, para se ver que são clicáveis: uma luz
-     larga e difusa, misturada com as cores do ícone (soft-light), que só as aclara, como um reflexo */
-  --luz-brilho: linear-gradient(105deg, transparent 36%, rgb(255 255 255 / 0.95) 50%, transparent 64%);
-  --largura-luz: 340%;                     /* a imagem da luz tem 3,4 ícones de largura: em repouso fica toda fora do ícone */
-  --ciclo-brilho: 8s;                      /* o reflexo passa de 8 em 8 segundos... */
-  --passagem-brilho: 1.4s;                 /* ...demora 1,4s a atravessar cada ícone... */
-  --intervalo-brilho: 0.95s;               /* ...e chega ao ícone seguinte à mesma velocidade, como uma só luz a atravessar a fila */
-  --atraso-brilho: 2s;                     /* a primeira passagem, depois de a página abrir */
-  --passagem-brilho-rato: 1s;              /* ao passar o rato, o reflexo atravessa o ícone uma vez */
-  /* Cabeçalho (como no site da Mozilla Foundation): o menu desliza e o logótipo sobe em 0,3s;
-     ao aparecer, o logótipo espera 0,15s para subir depois de o menu lhe abrir espaço */
-  --duracao-cabecalho: 300ms;
-  --curva-cabecalho: ease-in-out;
-  --atraso-logo: 150ms;
+  --logo-gold: linear-gradient(180deg, #C7B281, #BBA675, #B09866, #9D8454, #856C42, #725A33);
+  --transition-button: 150ms ease;
+  --color-email-underline: rgb(0 0 0 / 0.35);
+  --icon-lift: translateY(-0.25rem) scale(1.08);
+  --icon-shadow: drop-shadow(0 0.375rem 0.5rem rgb(0 0 0 / 0.25));
+  --transition-icon: 200ms ease-out;
+  --shine-light: linear-gradient(105deg, transparent 36%, rgb(255 255 255 / 0.95) 50%, transparent 64%);
+  --shine-width: 340%;
+  --shine-cycle: 8s;
+  --shine-interval: 0.95s;
+  --shine-delay: 2s;
+  --shine-hover-duration: 1s;
+  --header-duration: 300ms;
+  --header-easing: ease-in-out;
+  --logo-delay: 150ms;
 
-  /* Conheça o Elton: a cena presa ao ecrã (js/sobre.js; ver o fim de estilo.css).
-     As mudanças de acto são transições com tempo próprio; só o texto que se acende e as palavras
-     do fundo seguem o deslizar da página. */
-  --altura-cena: calc(100svh - var(--altura-cabecalho)); /* a cena ocupa o ecrã por baixo do cabeçalho */
-  --comprimento-cena: 4;            /* a secção tem 4 alturas de cena: a cena fica presa durante 3 */
-  --curva-cena: cubic-bezier(0.22, 1, 0.36, 1);   /* sai depressa e assenta devagar */
-  --duracao-cena: 850ms;            /* movimentos grandes: as letras, o título, os textos */
-  --duracao-desvanecer: 450ms;      /* aparecer e desaparecer */
-  --atraso-entrada: 300ms;          /* o que entra espera que o que sai comece a sair */
-  --passo-letras: 22ms;             /* as letras de "Comunicar para o Mercado / para Pessoas" entram uma a uma... */
-  --passo-palavras: 75ms;           /* ...e as palavras do título também */
-  --opacidade-apagada: 0.22;        /* palavras do texto ainda por acender */
-  --palavras-a-acender: 4;          /* quantas palavras se acendem ao mesmo tempo (a frente da onda) */
-  --desfoque-saida: 8px;            /* a frase "Comunicar…" desfoca-se ao sair */
-  --deriva-palavra-hero: 15vw;      /* quanto as palavras do hero andam de lado enquanto o hero sai do ecrã (MARKETING para a esquerda, como MERCADO; RELAÇÕES PÚBLICAS para a direita, como PESSOAS) */
+  --scene-height: calc(100svh - var(--header-height));
+  --scene-length: 4;
+  --scene-easing: cubic-bezier(0.22, 1, 0.36, 1);
+  --scene-duration: 850ms;
+  --fade-duration: 450ms;
+  --enter-delay: 300ms;
+  --letter-stagger: 22ms;
+  --word-stagger: 75ms;
+  --dim-opacity: 0.22;
+  --lit-words: 4;
+  --exit-blur: 8px;
+  --hero-word-drift: 15vw;
 
-  /* Páginas dos trabalhos: a linha com o laço, desenhada à mão (da Mozilla), traça-se uma vez ao abrir */
-  --duracao-traco: 1.4s;
-  --atraso-traco: 250ms;
+  --draw-duration: 1.4s;
+  --draw-delay: 250ms;
 
-  /* ───────────── Telemóvel e tablet (< 1024px) ───────────── */
   --rem: 1rem;
 
-  /* Grelha: todo o conteúdo fica num contentor centrado, com a mesma margem dos dois lados */
-  --margem-lateral: 1.25rem;          /* 20px */
-  --largura-conteudo: 42rem;          /* 672px: uma coluna, também nos tablets */
-  --espaco-seccao: 4.5rem;            /* 72px em cima e em baixo de cada secção */
-  --espaco-titulo: 2rem;              /* 32px do título da secção ao conteúdo */
-  --espaco-grelha: 1rem;              /* 16px entre botões e caixas lado a lado */
+  --side-margin: 1.25rem;
+  --content-width: 42rem;
+  --section-space: 4.5rem;
+  --title-space: 2rem;
 
-  /* Cabeçalho: uma só linha (logótipo, menu e as redes: a partir de 576px as três, abaixo só o LinkedIn, no topo) */
-  --altura-cabecalho: 3.5rem;         /* 56px */
-  --largura-logo: 2.5rem;             /* 40 × 25px (mesma proporção do design, 73 × 45) */
-  --espaco-logo-menu: 1rem;           /* distância mínima do menu ao logótipo e às redes */
-  --espaco-menu: min(1.25rem, 3vw);   /* 20px; menos abaixo de 667px (10,8px a 360px), para o menu caber ao lado do logótipo */
-  --altura-icone-rede: 1.5rem;        /* 24px */
-  --espaco-redes: 0.75rem;
+  --header-height: 3.5rem;
+  --logo-width: 2.5rem;
+  --logo-menu-gap: 1rem;
+  --menu-gap: min(1.25rem, 3vw);
+  --social-icon-size: 1.5rem;
+  --socials-gap: 0.75rem;
 
-  /* Rodapé: só o © e a localização; abaixo de 640px, um por baixo do outro e centrados, como no
-     portfólio do Filipe (com a mesma altura e o mesmo espaço entre as linhas) */
-  --altura-rodape: 6.75rem;           /* 108px */
-  --espaco-linhas-rodape: 0.25rem;    /* 4px */
+  --footer-height: 6.75rem;
+  --footer-line-gap: 0.25rem;
 
-  /* Contacto: ocupa o que sobra do ecrã entre o cabeçalho e o rodapé, com o conteúdo centrado */
-  --espaco-contacto: 3rem;            /* 48px: espaço mínimo em cima e em baixo */
-  --tamanho-icone-contacto: 2.5rem;   /* 40px: ícones das redes */
-  --espaco-icones-contacto: 1.5rem;   /* 24px entre eles */
+  --contact-space: 3rem;
+  --contact-icon-size: 2.5rem;
+  --contact-icons-gap: 1.5rem;
 
-  --tamanho-titulo-trabalhos: var(--tamanho-titulo-contacto); /* O meu percurso.: o tamanho de "Vamos trabalhar juntos." */
-  --tamanho-titulo-contacto: calc(2.125 * var(--rem));     /* 34px */
-  --tamanho-ola: calc(1.625 * var(--rem));                 /* 26px */
-  --tamanho-subtitulo-trabalhos: calc(1.875 * var(--rem)); /* 30px */
-  --tamanho-botao-sobre: 0.9375rem;                        /* 15px, como no portfólio do Filipe */
-  --tamanho-paragrafo-sobre: calc(1.125 * var(--rem));     /* 18px */
-  --tamanho-email: calc(1.125 * var(--rem));               /* 18px */
-  --tamanho-paragrafo-contacto: calc(1.0625 * var(--rem)); /* 17px */
-  --tamanho-menu: min(0.9375rem, 3.75vw);                  /* 15px; menos abaixo de 400px (13,5px a 360px), para "Conheça o Elton" caber */
-  --tamanho-subtitulo-hero: min(1 * var(--rem), 4.4cqw);   /* 16px; menos abaixo de 364px (15px a 340px), para "relacionamentos e" caber em meia largura */
-  --tamanho-texto-trabalhos: calc(1 * var(--rem));         /* 16px: textos dos projectos, nas páginas dos trabalhos */
-  --tamanho-rodape: calc(0.875 * var(--rem));              /* 14px */
+  --size-works-title: var(--size-contact-title);
+  --size-contact-title: calc(2.125 * var(--rem));
+  --size-hello: calc(1.625 * var(--rem));
+  --size-works-subtitle: calc(1.875 * var(--rem));
+  --size-about-button: 0.9375rem;
+  --size-about-paragraph: calc(1.125 * var(--rem));
+  --size-email: calc(1.125 * var(--rem));
+  --size-contact-paragraph: calc(1.0625 * var(--rem));
+  --size-menu: min(0.9375rem, 3.75vw);
+  --size-hero-subtitle: min(1 * var(--rem), 4.4cqw);
+  --size-works-text: calc(1 * var(--rem));
+  --size-footer: calc(0.875 * var(--rem));
 
-  /* ───────────── Larguras, alturas e raios (valores do design × --rem) ───────────── */
-  /* Barra de deslocamento: um pouco mais estreita do que a do navegador (15px no Chrome), afastada
-     das bordas; em rem fixo, não no fluido: não deve encolher com a janela */
-  --largura-barra-deslocamento: 0.75rem;             /* 12px */
-  --folga-barra-deslocamento: 0.125rem;              /* 2px de cada lado */
-  --comprimento-minimo-barra-deslocamento: 2.5rem;   /* 40px: a barra nunca fica mais curta */
+  --scrollbar-width: 0.75rem;
+  --scrollbar-padding: 0.125rem;
+  --scrollbar-min-length: 2.5rem;
 
-  /* Hero: MARKETING, RELAÇÕES e PÚBLICAS em contorno, uma palavra por linha: os títulos à vista, cada
-     um por cima do seu texto, em duas colunas lado a lado (como no portfólio do Filipe) */
-  --espaco-colunas-hero: 1.5rem;                     /* 24px entre as duas colunas, como no portfólio do Filipe */
-  /* MARKETING (5,76 vezes o tamanho, a palavra mais larga) cabe em meia largura do conteúdo */
-  --tamanho-palavra-hero: calc((min(100cqw - 2 * var(--margem-lateral), var(--largura-conteudo)) - var(--espaco-colunas-hero)) / 2 / 5.8); /* 28px a 390px, 56px no tablet */
-  --entrelinha-palavra-hero: 0.8;                    /* só maiúsculas: a linha mais justa do que a letra */
-  --espaco-palavras-hero: 0.375rem;                  /* entre RELAÇÕES e PÚBLICAS */
-  /* O M tem 0,0625em de margem própria à esquerda (o E de "Estratégia" tem 0,0938em, e o contorno
-     sai meio traço para fora): MARKETING recua essa diferença, para a perna do M ficar alinhada com
-     o E do texto por baixo */
-  --acerto-marketing: calc(var(--tamanho-subtitulo-hero) * 0.0938 + var(--traco-palavra-fundo) / 2 - 0.0625em);
-  /* O mesmo à direita: o S tem 0,0272em de margem própria; RELAÇÕES e PÚBLICAS avançam essa margem
-     (menos meio traço), para o S acabar na margem do conteúdo, onde acabam o texto por baixo e os
-     ícones das redes do cabeçalho (o quadrado do LinkedIn enche a caixa até essa margem) */
-  --acerto-relacoes: calc(var(--traco-palavra-fundo) / 2 - 0.0272em);
-  /* E no cabeçalho, no topo da página: o C de "Conheça o Elton" tem 0,0469em de margem própria, menos
-     do que o E de "Estratégia" (0,0938em); o menu avança a diferença, para o C ficar alinhado com o E
-     e o M de MARKETING */
-  --acerto-menu: calc(var(--tamanho-subtitulo-hero) * 0.0938 - var(--tamanho-menu) * 0.0469);
+  --hero-column-gap: 1.5rem;
+  --size-hero-word: calc((min(100cqw - 2 * var(--side-margin), var(--content-width)) - var(--hero-column-gap)) / 2 / 5.8);
+  --leading-hero-word: 0.8;
+  --hero-word-gap: 0.375rem;
+  --marketing-offset: calc(var(--size-hero-subtitle) * 0.0938 + var(--backdrop-word-stroke) / 2 - 0.0625em);
+  --relations-offset: calc(var(--backdrop-word-stroke) / 2 - 0.0272em);
+  --menu-offset: calc(var(--size-hero-subtitle) * 0.0938 - var(--size-menu) * 0.0469);
 
-  /* Conheça o Elton: "Comunicar para o Mercado / para Pessoas" */
-  --tamanho-comunicar: calc(1.5 * var(--rem));       /* 24px, sem a cena */
-  --tamanho-comunicar-cena: min(2.75rem, 11vw);      /* 44px; menos abaixo de 400px, para "para o Mercado" caber */
+  --size-communicate: calc(1.5 * var(--rem));
+  --size-communicate-scene: min(2.75rem, 11vw);
 
-  /* Conheça o Elton, na cena */
-  --tamanho-ola-cena: calc(1.875 * var(--rem));      /* 30px: o título, maior do que sem a cena */
-  /* MERCADO e PESSOAS no fundo: andam de lado --deriva-palavra-fundo para cada lado do meio, ao longo
-     do seu acto. As letras de MERCADO, a mais larga (4,7 vezes o tamanho da letra, sem as folgas da
-     fonte dos lados), cabem inteiras no ecrã também nos extremos, a um sexto da margem do bordo */
-  --deriva-palavra-fundo: 2cqw;
-  --tamanho-palavra-fundo: calc((100cqw - var(--margem-lateral) / 3 - 2 * var(--deriva-palavra-fundo)) / 4.72);
-  /* Acertos para as letras ficarem ao centro: a fonte deixa mais folga à esquerda do M do que à
-     direita do O (MERCADO ficava 0,016em para a direita), e o contrário em PESSOAS */
-  --acerto-mercado: -0.016em;
-  --acerto-pessoas: 0.011em;
-  --traco-palavra-fundo: 1px;
-  --espaco-cena: 1.25rem;                            /* em cima e em baixo da cena */
+  --size-hello-scene: calc(1.875 * var(--rem));
+  --backdrop-word-drift: 2cqw;
+  --size-backdrop-word: calc((100cqw - var(--side-margin) / 3 - 2 * var(--backdrop-word-drift)) / 4.72);
+  --market-offset: -0.016em;
+  --people-offset: 0.011em;
+  --backdrop-word-stroke: 1px;
+  --scene-space: 1.25rem;
 
-  --raio-logo: calc(1.4 * var(--rem));               /* 22,4px — recorte do logótipo */
-  --raio-pilula: 999px;                              /* pílula completa: botões do Sobre e dos Trabalhos */
-  --raio-gmail: calc(1.1688 * var(--rem));           /* 18,7px */
+  --radius-logo: calc(1.4 * var(--rem));
+  --radius-pill: 999px;
+  --radius-gmail: calc(1.1688 * var(--rem));
 
-  /* ───────────── Páginas dos trabalhos (trabalho/…) ─────────────
-     Título no contorno das palavras do hero, em duas linhas ("Fotógrafo &" / "Videomaker"). A linha
-     mais comprida das três páginas, "COMUNICAÇÃO", tem 7,21 vezes o tamanho da letra (com o traço e
-     uma folga, 7,35): o título cabe sempre na largura do conteúdo (48px a 390px), até 8 × --rem no
-     computador (128px a 1366px) */
-  --tamanho-titulo-pagina: min(8 * var(--rem), min(100cqw - 2 * var(--margem-lateral), var(--largura-conteudo)) / 7.35);
-  --traco-titulo-pagina: 1px;
-  --entrelinha-titulo-pagina: 0.92;
-  --tamanho-entrada: 1.125rem;          /* 18px: a frase por baixo do título */
-  --entrelinha-entrada: 1.45;
-  --tamanho-migalhas: 0.875rem;         /* 14px */
-  --largura-raios: 5rem;                /* 80 × 45px, como no site da Mozilla */
-  --altura-linha-laco: 2.8125rem;       /* 45px, como no site da Mozilla */
-  --espaco-topo-pagina: 1.5rem;         /* do cabeçalho às migalhas */
-  --espaco-titulo-pagina: 4.5rem;       /* das migalhas ao título (os raios ficam por cima dele) */
-  --espaco-projectos: 5rem;             /* entre dois projectos */
-  --tamanho-titulo-passo: 1.375rem;     /* 22px: O desafio, A minha contribuição, O que aprendi */
-  --tamanho-legenda: 0.9375rem;         /* 15px */
-  --tamanho-etiqueta: 0.875rem;         /* 14px */
-  --raio-imagem: 1.5rem;                /* o canto redondo das imagens (só o de baixo, à esquerda, como na Mozilla) */
+  --size-page-title: min(8 * var(--rem), min(100cqw - 2 * var(--side-margin), var(--content-width)) / 7.35);
+  --page-title-stroke: 1px;
+  --leading-page-title: 0.92;
+  --size-lead: 1.125rem;
+  --leading-lead: 1.45;
+  --size-breadcrumbs: 0.875rem;
+  --rays-width: 5rem;
+  --loop-line-height: 2.8125rem;
+  --page-top-space: 1.5rem;
+  --page-title-space: 4.5rem;
+  --projects-gap: 5rem;
+  --size-step-title: 1.375rem;
+  --size-caption: 0.9375rem;
+  --size-tag: 0.875rem;
+  --radius-image: 1.5rem;
 
-  /* Painéis das experiências (Experiência na página inicial e "Outras experiências" nas dos trabalhos):
-     a imagem e o nome */
-  --tamanho-nome-experiencia: 1.5rem;   /* 24px */
-  --espaco-experiencias: 2.5rem;        /* 40px entre painéis, um por baixo do outro */
-  --zoom-imagem-experiencia: 1.04;      /* a imagem aproxima-se um pouco ao passar o rato */
-  --duracao-imagem-experiencia: 700ms;
-  /* A secção Experiência cabe no ecrã, por baixo do cabeçalho: no telemóvel, os três painéis (um por
-     baixo do outro) dividem a altura que sobra */
-  --espaco-trabalhos: 1.5rem;           /* 24px: o espaço mínimo em cima e em baixo da secção */
-  --espaco-titulo-trabalhos: 2.5rem;    /* 40px de "O meu percurso." aos painéis */
-  --espaco-paineis-trabalhos: 1rem;     /* 16px entre os painéis, um por baixo do outro */
-  --altura-minima-painel: 7rem;         /* 112px: num ecrã mais baixo (telemóvel deitado), a secção passa do ecrã */
+  --size-experience-name: 1.5rem;
+  --experiences-gap: 2.5rem;
+  --experience-image-zoom: 1.04;
+  --experience-image-duration: 700ms;
+  --works-space: 1.5rem;
+  --works-title-space: 2.5rem;
+  --works-panels-gap: 1rem;
+  --panel-min-height: 7rem;
 
-  /* Vídeos das páginas dos trabalhos: o fundo preto do próprio vídeo */
-  --cor-fundo-video: #000000;
+  --color-video-bg: #000000;
 }
 
-/* ───────────── A partir de 640px: o rodapé numa só linha (como no portfólio do Filipe) ───────────── */
 @media (min-width: 40rem) {
   :root {
-    --altura-rodape: var(--altura-cabecalho); /* a mesma altura do cabeçalho: 56px, 60px no computador */
+    --footer-height: var(--header-height);
   }
 }
 
-/* ───────────── Computador (>= 1024px): valores do Canva ───────────── */
 @media (min-width: 64rem) {
   :root {
-    --rem: min(1rem, 100cqw / 85.375);       /* 16px a 1366px; proporcional abaixo (cqw: largura útil da página) */
+    --rem: min(1rem, 100cqw / 85.375);
 
-    --margem-lateral: calc(2.5 * var(--rem));       /* 40px */
-    --largura-conteudo: calc(80 * var(--rem));      /* 1280px: 43px de margem a 1366px; centrado em ecrãs largos */
-    --espaco-seccao: calc(7 * var(--rem));          /* 112px */
-    --espaco-titulo: calc(3.5 * var(--rem));        /* 56px */
-    --espaco-grelha: calc(1.5 * var(--rem));        /* 24px */
-    /* O hero ocupa o ecrã (como no design, 768px a 1366 × 768), entre 640px e 928px de altura */
-    --altura-hero: clamp(calc(40 * var(--rem)), 100svh, 58rem);
+    --side-margin: calc(2.5 * var(--rem));
+    --content-width: calc(80 * var(--rem));
+    --section-space: calc(7 * var(--rem));
+    --title-space: calc(3.5 * var(--rem));
+    --hero-height: clamp(calc(40 * var(--rem)), 100svh, 58rem);
 
-    /* Cabeçalho mais baixo do que no design (76px): tudo encolhe na mesma proporção (~0,79).
-       Abaixo de 1366px não fica mais pequeno do que no telemóvel (max) */
-    --altura-cabecalho: max(3.5rem, 3.75 * var(--rem));  /* 60px */
-    --largura-logo: max(2.5rem, 3.5 * var(--rem));       /* 56 × 34,5px (no design 73 × 45) */
-    --espaco-logo-menu: calc(2 * var(--rem));            /* 32px */
-    --espaco-menu: calc(2 * var(--rem));                 /* 32px, igual entre os três (no design: 53 e 30px) */
-    --altura-icone-rede: max(1.5rem, 1.75 * var(--rem)); /* 28px (no design 36px) */
-    --espaco-redes: calc(1 * var(--rem));                /* 16px */
+    --header-height: max(3.5rem, 3.75 * var(--rem));
+    --logo-width: max(2.5rem, 3.5 * var(--rem));
+    --logo-menu-gap: calc(2 * var(--rem));
+    --menu-gap: calc(2 * var(--rem));
+    --social-icon-size: max(1.5rem, 1.75 * var(--rem));
+    --socials-gap: calc(1 * var(--rem));
 
-    --espaco-contacto: calc(3.5 * var(--rem));           /* 56px */
-    --tamanho-icone-contacto: calc(3 * var(--rem));      /* 48px (no design 69px) */
-    --espaco-icones-contacto: calc(2 * var(--rem));      /* 32px (no design 56px) */
+    --contact-space: calc(3.5 * var(--rem));
+    --contact-icon-size: calc(3 * var(--rem));
+    --contact-icons-gap: calc(2 * var(--rem));
 
-    --tamanho-titulo-contacto: calc(3.6667 * var(--rem));      /* 58,67px — Vamos trabalhar juntos. */
-    --tamanho-ola: calc(2.6667 * var(--rem));                  /* 42,67px — Olá, sou o Elton Muthombene. */
-    --tamanho-subtitulo-trabalhos: calc(2.6667 * var(--rem));  /* 42,67px — títulos dos projectos (páginas dos trabalhos) */
-    --tamanho-botao-sobre: max(0.9375rem, 1.125 * var(--rem)); /* 18px — Ver CV, Entrar em contacto; nunca menos dos 15px do Filipe */
-    --tamanho-paragrafo-sobre: calc(1.8333 * var(--rem));      /* 29,33px */
-    --tamanho-email: calc(1.8333 * var(--rem));                /* 29,33px */
-    --tamanho-paragrafo-contacto: calc(1.6667 * var(--rem));   /* 26,67px */
-    --tamanho-menu: max(0.9375rem, 1.125 * var(--rem));         /* 18px; 15px a 1024px (25,33px no design, com o cabeçalho de 76px) */
-    --tamanho-subtitulo-hero: calc(1.25 * var(--rem));         /* 20px (22,67px no design: a Mozilla Text é mais larga e os textos tocariam na foto) */
-    --tamanho-texto-trabalhos: calc(1.25 * var(--rem));        /* 20px */
-    --tamanho-rodape: max(0.875rem, 0.9375 * var(--rem));      /* 15px (13,33px no design); nunca menos de 14px, como no telemóvel */
+    --size-contact-title: calc(3.6667 * var(--rem));
+    --size-hello: calc(2.6667 * var(--rem));
+    --size-works-subtitle: calc(2.6667 * var(--rem));
+    --size-about-button: max(0.9375rem, 1.125 * var(--rem));
+    --size-about-paragraph: calc(1.8333 * var(--rem));
+    --size-email: calc(1.8333 * var(--rem));
+    --size-contact-paragraph: calc(1.6667 * var(--rem));
+    --size-menu: max(0.9375rem, 1.125 * var(--rem));
+    --size-hero-subtitle: calc(1.25 * var(--rem));
+    --size-works-text: calc(1.25 * var(--rem));
+    --size-footer: max(0.875rem, 0.9375 * var(--rem));
 
-    /* Hero: MARKETING à esquerda e RELAÇÕES / PÚBLICAS à direita, com o Elton entre os dois.
-       Com este tamanho, o G de MARKETING (que passa por trás do pescoço) fica à vista nos portáteis */
-    --tamanho-palavra-hero: calc(6 * var(--rem));              /* 96px */
-    /* Foto a encostar ao fim da secção (608px de altura a 1366 × 768, como no design).
-       Acompanha a altura do ecrã (88% do hero), mas não passa de 46 × --rem: em ecrãs mais estreitos
-       (1024 × 768) ficaria maior do que os textos e chegaria ao bloco da direita; nem de 47rem (a
-       resolução da foto) */
-    --altura-foto-hero: min(0.88 * (var(--altura-hero) - var(--altura-cabecalho)), 46 * var(--rem), 47rem);
-    /* A foto sai do centro da página para a direita até o Elton ficar à mesma distância dos dois
-       blocos (do G de MARKETING e do texto da direita): nos portáteis, isso dá 2 × --rem (32px).
-       Nos ecrãs em que a foto é larga demais para caber entre os dois (os mais altos), fica a 1 × --rem
-       do texto da direita: com a foto ao centro, essa folga é 7,9 × --rem − 0,128 × a altura da foto
-       (0,128: onde acaba o ombro na foto) */
-    --desvio-foto-hero: min(2 * var(--rem), 6.9 * var(--rem) - 0.128 * var(--altura-foto-hero));
-    --espaco-palavras-hero: calc(1 * var(--rem));              /* 16px: entre as linhas e da palavra ao texto */
+    --size-hero-word: calc(6 * var(--rem));
+    --hero-photo-height: min(0.88 * (var(--hero-height) - var(--header-height)), 46 * var(--rem), 47rem);
+    --hero-photo-shift: min(2 * var(--rem), 6.9 * var(--rem) - 0.128 * var(--hero-photo-height));
+    --hero-word-gap: calc(1 * var(--rem));
 
-    /* Conheça o Elton, na cena */
-    --tamanho-comunicar: calc(2.25 * var(--rem));              /* 36px, sem a cena */
-    --tamanho-comunicar-cena: calc(7 * var(--rem));            /* 112px */
-    --tamanho-ola-cena: calc(3.5 * var(--rem));                /* 56px */
-    --traco-palavra-fundo: 1.5px;
-    --espaco-cena: calc(2 * var(--rem));                       /* 32px */
+    --size-communicate: calc(2.25 * var(--rem));
+    --size-communicate-scene: calc(7 * var(--rem));
+    --size-hello-scene: calc(3.5 * var(--rem));
+    --backdrop-word-stroke: 1.5px;
+    --scene-space: calc(2 * var(--rem));
 
-    /* Páginas dos trabalhos */
-    --traco-titulo-pagina: 1.5px;
-    --tamanho-entrada: calc(1.5 * var(--rem));                 /* 24px */
-    --tamanho-migalhas: max(0.875rem, 1 * var(--rem));         /* 16px */
-    --largura-raios: calc(8.625 * var(--rem));                 /* 138 × 77px, como no site da Mozilla */
-    --altura-linha-laco: calc(3.5 * var(--rem));               /* 56px */
-    --espaco-topo-pagina: calc(2 * var(--rem));                /* 32px */
-    --espaco-titulo-pagina: calc(8 * var(--rem));              /* 128px */
-    --espaco-projectos: calc(9 * var(--rem));                  /* 144px */
-    --tamanho-titulo-passo: calc(1.75 * var(--rem));           /* 28px */
-    --tamanho-legenda: max(0.875rem, 1 * var(--rem));          /* 16px */
-    --tamanho-etiqueta: max(0.875rem, 0.9375 * var(--rem));    /* 15px */
-    --raio-imagem: calc(2 * var(--rem));                       /* 32px, como no site da Mozilla */
+    --page-title-stroke: 1.5px;
+    --size-lead: calc(1.5 * var(--rem));
+    --size-breadcrumbs: max(0.875rem, 1 * var(--rem));
+    --rays-width: calc(8.625 * var(--rem));
+    --loop-line-height: calc(3.5 * var(--rem));
+    --page-top-space: calc(2 * var(--rem));
+    --page-title-space: calc(8 * var(--rem));
+    --projects-gap: calc(9 * var(--rem));
+    --size-step-title: calc(1.75 * var(--rem));
+    --size-caption: max(0.875rem, 1 * var(--rem));
+    --size-tag: max(0.875rem, 0.9375 * var(--rem));
+    --radius-image: calc(2 * var(--rem));
 
-    /* Painéis das experiências: três lado a lado */
-    --tamanho-nome-experiencia: calc(1.75 * var(--rem));       /* 28px */
-    --espaco-experiencias: calc(2 * var(--rem));               /* 32px */
-    --espaco-trabalhos: calc(3.5 * var(--rem));                /* 56px, como o Contacto */
-    --espaco-titulo-trabalhos: calc(6.5 * var(--rem));         /* 104px de "O meu percurso." aos painéis */
+    --size-experience-name: calc(1.75 * var(--rem));
+    --experiences-gap: calc(2 * var(--rem));
+    --works-space: calc(3.5 * var(--rem));
+    --works-title-space: calc(6.5 * var(--rem));
   }
 }
