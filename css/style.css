@@ -1083,55 +1083,63 @@ html:not(.js) .socials,
   }
 }
 
-.contact__social::after {
-  content: "";
+.contact__shine {
   position: absolute;
   inset: 0;
-  background: var(--shine-light) 100% 0 / var(--shine-width) 100% no-repeat;
+  overflow: hidden;
   mix-blend-mode: soft-light;
   pointer-events: none;
   -webkit-mask: center / contain no-repeat;
   mask: center / contain no-repeat;
 }
 
-.contact__social--whatsapp::after {
+.contact__shine::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--shine-width);
+  background: var(--shine-light);
+  translate: var(--shine-start) 0;
+}
+
+.contact__social--whatsapp .contact__shine {
   -webkit-mask-image: url("../assets/img/icon-whatsapp-contact.webp");
   mask-image: url("../assets/img/icon-whatsapp-contact.webp");
 }
 
-.contact__social--instagram::after {
+.contact__social--instagram .contact__shine {
   -webkit-mask-image: url("../assets/img/icon-instagram-contact.webp");
   mask-image: url("../assets/img/icon-instagram-contact.webp");
 }
 
-.contact__social--linkedin::after {
+.contact__social--linkedin .contact__shine {
   -webkit-mask-image: url("../assets/img/icon-linkedin-contact.svg");
   mask-image: url("../assets/img/icon-linkedin-contact.svg");
 }
 
 @keyframes shine-pass {
   from {
-    background-position: 100% 0;
+    translate: var(--shine-start) 0;
   }
 
   to {
-    background-position: 0 0;
+    translate: 0 0;
   }
 }
 
 @keyframes shine-cycle {
   0% {
-    background-position: 100% 0;
+    translate: var(--shine-start) 0;
   }
 
   17.5%,
   100% {
-    background-position: 0 0;
+    translate: 0 0;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .contact__social::after {
+  .contact__shine::before {
     animation: shine-cycle var(--shine-cycle) linear calc(var(--shine-delay) + var(--shine-order, 0) * var(--shine-interval)) infinite;
   }
 
@@ -1143,8 +1151,8 @@ html:not(.js) .socials,
     --shine-order: 2;
   }
 
-  .contact__social:hover::after,
-  .contact__social:focus-visible::after {
+  .contact__social:hover .contact__shine::before,
+  .contact__social:focus-visible .contact__shine::before {
     animation: shine-pass var(--shine-hover-duration) ease-out;
   }
 }
@@ -1157,7 +1165,7 @@ html:not(.js) .socials,
 }
 
 @media (forced-colors: active) {
-  .contact__social::after {
+  .contact__shine {
     display: none;
   }
 }

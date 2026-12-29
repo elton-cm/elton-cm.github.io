@@ -1,4 +1,5 @@
 const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+const saveData = navigator.connection?.saveData === true;
 const pausedByScript = new WeakSet();
 const pausedByUser = new WeakSet();
 
@@ -17,7 +18,7 @@ const play = async (video) => {
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(({ target: video, isIntersecting, intersectionRatio }) => {
     if (intersectionRatio >= 0.5) {
-      if (!motion.matches || !video.paused || video.ended || pausedByUser.has(video)) return;
+      if (saveData || !motion.matches || !video.paused || video.ended || pausedByUser.has(video)) return;
       pausedByScript.delete(video);
       play(video);
     } else if (!isIntersecting && !video.paused) {

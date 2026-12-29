@@ -47,6 +47,7 @@
   --transition-icon: 200ms ease-out;
   --shine-light: linear-gradient(105deg, transparent 36%, rgb(255 255 255 / 0.95) 50%, transparent 64%);
   --shine-width: 340%;
+  --shine-start: calc(100% / 3.4 - 100%);
   --shine-cycle: 8s;
   --shine-interval: 0.95s;
   --shine-delay: 2s;
@@ -126,7 +127,7 @@
   --market-offset: -0.016em;
   --people-offset: 0.011em;
   --backdrop-word-stroke: 1px;
-  --hero-word-stroke: 1.15px;
+  --hero-word-stroke: 1.1px;
   --scene-space: 1.25rem;
 
   --radius-logo: calc(1.4 * var(--rem));
@@ -209,7 +210,7 @@
     --size-communicate-scene: calc(7 * var(--rem));
     --size-hello-scene: calc(3.5 * var(--rem));
     --backdrop-word-stroke: 1.5px;
-    --hero-word-stroke: 1.75px;
+    --hero-word-stroke: 1.65px;
     --scene-space: calc(2 * var(--rem));
 
     --page-title-stroke: 1.5px;
