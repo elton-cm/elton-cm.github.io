@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 140" preserveAspectRatio="none">
+  <filter id="brush" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.3 0.009" numOctaves="2" seed="7" result="streak-noise"/>
+    <feColorMatrix in="streak-noise" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  12 0 0 0 -6.3" result="streaks"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.01 0.025" numOctaves="2" seed="11" result="dry-noise"/>
+    <feColorMatrix in="dry-noise" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  7 0 0 0 -3.3" result="dry"/>
+    <feComposite in="streaks" in2="dry" operator="in" result="gaps"/>
+    <feFlood flood-color="#004958"/>
+    <feComposite in2="gaps" operator="out"/>
+  </filter>
+  <rect x="-200" y="-200" width="920" height="540" transform="rotate(12 260 70)" filter="url(#brush)"/>
+</svg>

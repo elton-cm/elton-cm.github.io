@@ -1,14 +1,37 @@
 const header = document.querySelector('.header');
+const lightSections = document.querySelectorAll('[data-light-header]');
 const marketingArea = document.querySelector('.hero__area--marketing');
 const photo = document.querySelector('.hero__photo');
-const lightSections = document.querySelectorAll('[data-light-header]');
 const HAIR_TOP = 40 / 753;
 
-if (header && 'IntersectionObserver' in window) {
+let height = header.offsetHeight;
+let lightMargin = '';
+let lightObserver;
+const underHeader = new Set();
+
+const observeLightSections = () => {
+  const margin = `-${height + 1}px 0px -${Math.max(0, window.innerHeight - height - 2)}px 0px`;
+  if (margin === lightMargin) return;
+  lightMargin = margin;
+
+  lightObserver?.disconnect();
+  underHeader.clear();
+  lightObserver = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (isIntersecting) underHeader.add(target);
+      else underHeader.delete(target);
+    });
+    header.classList.toggle('header--light', underHeader.size > 0);
+  }, { rootMargin: margin });
+  lightSections.forEach((section) => lightObserver.observe(section));
+};
+
+const setUpHeroLogo = () => {
   const container = header.querySelector('.header__container');
   const logo = header.querySelector('.header__logo');
   const menu = header.querySelector('.menu');
   const socials = header.querySelector('.socials');
+  let logoLine = Infinity;
 
   const centerMenu = () => {
     const width = container.clientWidth;
@@ -21,70 +44,40 @@ if (header && 'IntersectionObserver' in window) {
     header.style.setProperty('--menu-center', `${center.toFixed(1)}px`);
   };
 
-  let height = 0;
-  let logoFrame = 0;
-
-  const hairLine = () => {
-    if (!photo) return Infinity;
-    const box = photo.getBoundingClientRect();
-    return box.top + box.height * HAIR_TOP;
-  };
-
   const updateLogo = () => {
-    logoFrame = 0;
-    const marketingEnd = marketingArea.getBoundingClientRect().bottom;
-    header.classList.toggle('header--with-logo', Math.min(marketingEnd, hairLine()) <= height);
+    header.classList.toggle('header--with-logo', window.scrollY >= logoLine);
   };
 
-  const requestLogoUpdate = () => {
-    if (!logoFrame) logoFrame = requestAnimationFrame(updateLogo);
+  const findLogoLine = () => {
+    const box = photo.getBoundingClientRect();
+    const hairLine = box.top + box.height * HAIR_TOP;
+    logoLine = window.scrollY + Math.min(marketingArea.getBoundingClientRect().bottom, hairLine) - height;
+    updateLogo();
   };
 
-  let lightObserver;
-  let band = '';
-  const underHeader = new Set();
+  const heroObserver = new ResizeObserver(findLogoLine);
+  [marketingArea, photo.parentElement].forEach((element) => heroObserver.observe(element));
 
-  const observeLightSections = () => {
-    if (!lightSections.length) return;
-    const margin = `-${height + 1}px 0px -${Math.max(0, window.innerHeight - height - 2)}px 0px`;
-    if (margin === band) return;
-    band = margin;
+  const menuObserver = new ResizeObserver(centerMenu);
+  [menu, socials].forEach((element) => menuObserver.observe(element));
 
-    lightObserver?.disconnect();
-    underHeader.clear();
-    lightObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) underHeader.add(entry.target);
-          else underHeader.delete(entry.target);
-        });
-        header.classList.toggle('header--light', underHeader.size > 0);
-      },
-      { rootMargin: margin },
-    );
-    lightSections.forEach((section) => lightObserver.observe(section));
-  };
+  window.addEventListener('scroll', updateLogo, { passive: true });
+  document.fonts.ready.then(findLogoLine);
 
-  const measure = () => {
+  return () => {
     centerMenu();
-    height = header.offsetHeight;
-    if (marketingArea) updateLogo();
-    observeLightSections();
+    findLogoLine();
   };
+};
 
-  if (marketingArea) {
-    window.addEventListener('scroll', requestLogoUpdate, { passive: true });
-    window.addEventListener('resize', requestLogoUpdate, { passive: true });
-    document.fonts?.ready.then(requestLogoUpdate);
-  } else {
-    header.classList.add('header--with-logo');
-  }
-  measure();
+const measureHeroLogo = marketingArea && photo ? setUpHeroLogo() : () => {};
 
-  new ResizeObserver(measure).observe(header);
-  [menu, socials].forEach((element) => new ResizeObserver(centerMenu).observe(element));
+const measure = () => {
+  height = header.offsetHeight;
+  measureHeroLogo();
+  observeLightSections();
+};
 
-  window.addEventListener('resize', observeLightSections, { passive: true });
-} else {
-  document.documentElement.classList.remove('js');
-}
+measure();
+new ResizeObserver(measure).observe(header);
+window.addEventListener('resize', measure, { passive: true });

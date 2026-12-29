@@ -2,8 +2,6 @@ import { cpSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 
-let outDir = 'dist';
-
 export default defineConfig({
   build: {
     rolldownOptions: {
@@ -19,11 +17,8 @@ export default defineConfig({
     {
       name: 'copy-docs',
       apply: 'build',
-      configResolved(config) {
-        outDir = resolve(config.root, config.build.outDir);
-      },
-      closeBundle() {
-        cpSync('assets/docs', `${outDir}/assets/docs`, { recursive: true });
+      writeBundle({ dir }) {
+        cpSync('assets/docs', resolve(dir, 'assets/docs'), { recursive: true });
       },
     },
   ],

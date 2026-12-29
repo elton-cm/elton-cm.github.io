@@ -6,10 +6,8 @@
   --color-works-bg: var(--color-header-bg);
   --color-works-text: var(--color-menu-text);
   --color-about-bg: var(--color-contact-bg);
-  --color-about-button-bg: transparent;
   --color-button-border: rgb(0 0 0 / 0.28);
   --color-button-border-hover: rgb(0 0 0 / 0.6);
-  --color-about-button-text: var(--color-text);
   --color-hero-bg: #FBFCFD;
   --color-contact-bg: #D9D9D9;
   --color-footer-line: rgb(0 0 0 / 0.12);
@@ -32,7 +30,6 @@
   --font-heading: "Mozilla Headline", "Helvetica Neue", Arial, sans-serif;
   --font-text: "Mozilla Text", "Helvetica Neue", Arial, sans-serif;
 
-  --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
   --weight-bold: 700;
