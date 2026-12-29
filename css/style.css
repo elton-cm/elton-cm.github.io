@@ -342,7 +342,7 @@ html:not(.js) .socials,
   line-height: var(--leading-hero-word);
   white-space: nowrap;
   color: transparent;
-  -webkit-text-stroke: var(--backdrop-word-stroke) var(--color-backdrop-word);
+  -webkit-text-stroke: var(--hero-word-stroke) var(--color-backdrop-word);
   pointer-events: none;
 }
 

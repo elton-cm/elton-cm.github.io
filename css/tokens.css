@@ -113,8 +113,8 @@
   --size-hero-word: calc((min(100cqw - 2 * var(--side-margin), var(--content-width)) - var(--hero-column-gap)) / 2 / 5.8);
   --leading-hero-word: 0.8;
   --hero-word-gap: 0.375rem;
-  --marketing-offset: calc(var(--size-hero-subtitle) * 0.0938 + var(--backdrop-word-stroke) / 2 - 0.0625em);
-  --relations-offset: calc(var(--backdrop-word-stroke) / 2 - 0.0272em);
+  --marketing-offset: calc(var(--size-hero-subtitle) * 0.0938 + var(--hero-word-stroke) / 2 - 0.0625em);
+  --relations-offset: calc(var(--hero-word-stroke) / 2 - 0.0272em);
   --menu-offset: calc(var(--size-hero-subtitle) * 0.0938 - var(--size-menu) * 0.0469);
 
   --size-communicate: calc(1.5 * var(--rem));
@@ -126,6 +126,7 @@
   --market-offset: -0.016em;
   --people-offset: 0.011em;
   --backdrop-word-stroke: 1px;
+  --hero-word-stroke: 1.15px;
   --scene-space: 1.25rem;
 
   --radius-logo: calc(1.4 * var(--rem));
@@ -208,6 +209,7 @@
     --size-communicate-scene: calc(7 * var(--rem));
     --size-hello-scene: calc(3.5 * var(--rem));
     --backdrop-word-stroke: 1.5px;
+    --hero-word-stroke: 1.75px;
     --scene-space: calc(2 * var(--rem));
 
     --page-title-stroke: 1.5px;
