@@ -2,7 +2,7 @@
   "name": "elton-cm-portfolio",
   "private": true,
   "version": "1.0.0",
-  "description": "Portfolio of Elton C. Muthombene",
+  "description": "Portfolio of Elton Muthombene",
   "type": "module",
   "scripts": {
     "dev": "vite",
